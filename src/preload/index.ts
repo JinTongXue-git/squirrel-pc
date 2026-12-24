@@ -1,0 +1,40 @@
+import { contextBridge, ipcRenderer } from 'electron'
+
+const nima = {
+  listVaults: () => ipcRenderer.invoke('vaults:list'),
+  createVault: (input: { name: string; color?: string }) => ipcRenderer.invoke('vaults:create', input),
+  updateVault: (id: string, patch: { name?: string; color?: string }) => ipcRenderer.invoke('vaults:update', id, patch),
+  deleteVault: (id: string) => ipcRenderer.invoke('vaults:delete', id),
+
+  getVault: (vaultId: string) => ipcRenderer.invoke('vault:get', vaultId),
+  createCategory: (vaultId: string, input: { name: string }) => ipcRenderer.invoke('category:create', vaultId, input),
+  updateCategory: (vaultId: string, id: string, patch: { name?: string; sortOrder?: number }) =>
+    ipcRenderer.invoke('category:update', vaultId, id, patch),
+  deleteCategory: (vaultId: string, id: string, opts: { moveEntriesTo?: string; withEntries?: boolean }) =>
+    ipcRenderer.invoke('category:delete', vaultId, id, opts),
+
+  createEntry: (vaultId: string, input: unknown) => ipcRenderer.invoke('entry:create', vaultId, input),
+  updateEntry: (vaultId: string, id: string, patch: unknown) => ipcRenderer.invoke('entry:update', vaultId, id, patch),
+  deleteEntry: (vaultId: string, id: string) => ipcRenderer.invoke('entry:delete', vaultId, id),
+  restoreVersion: (vaultId: string, entryId: string, versionId: string) =>
+    ipcRenderer.invoke('entry:restore-version', vaultId, entryId, versionId),
+
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: (patch: unknown) => ipcRenderer.invoke('settings:save', patch),
+  pickVideo: () => ipcRenderer.invoke('video:pick'),
+  getApiInfo: () => ipcRenderer.invoke('api:info'),
+
+  winMinimize: () => ipcRenderer.send('win:minimize'),
+  winToggleMaximize: () => ipcRenderer.send('win:toggle-maximize'),
+  winClose: () => ipcRenderer.send('win:close'),
+
+  onChanged: (callback: () => void) => {
+    const listener = () => callback()
+    ipcRenderer.on('nima:changed', listener)
+    return () => {
+      ipcRenderer.removeListener('nima:changed', listener)
+    }
+  },
+}
+
+contextBridge.exposeInMainWorld('nima', nima)

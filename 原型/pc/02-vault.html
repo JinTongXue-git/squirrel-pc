@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松鼠 · 密码库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ink:#0f172a;
+    --ink-2:rgba(15,23,42,.64);
+    --ink-3:rgba(15,23,42,.44);
+    --hair:rgba(15,23,42,.075);
+    --blue:#2f7bff;
+    --blue-2:#5aa0ff;
+    --green:#22c55e;
+    --amber:#f59e0b;
+    --red:#ef4444;
+    --mono:"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,monospace;
+    --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22180%22 height%3D%22180%22%3E %3Cfilter id%3D%22n%22%3E %3CfeTurbulence type%3D%22fractalNoise%22 baseFrequency%3D%220.85%22 numOctaves%3D%222%22 stitchTiles%3D%22stitch%22%2F%3E %3CfeColorMatrix values%3D%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0%22%2F%3E %3C%2Ffilter%3E %3Crect width%3D%22100%25%22 height%3D%22100%25%22 filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;padding:32px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    font:13px/1.5 var(--sans);color:var(--ink);background:#151246;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";position:fixed;inset:-15%;z-index:0;
+    background:
+      radial-gradient(42% 46% at 14% 20%, #3b82f6 0%, rgba(59,130,246,0) 62%),
+      radial-gradient(40% 44% at 86% 12%, #9b6bff 0%, rgba(155,107,255,0) 62%),
+      radial-gradient(46% 50% at 80% 88%, #ff6b8b 0%, rgba(255,107,139,0) 62%),
+      radial-gradient(40% 42% at 18% 86%, #ffb454 0%, rgba(255,180,84,0) 60%),
+      linear-gradient(140deg,#151a4a 0%,#3b1d8f 38%,#7a1f6a 68%,#b0472a 100%);
+    filter:saturate(1.12);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:var(--grain) repeat;opacity:.13;mix-blend-mode:overlay;
+  }
+  @keyframes drift{
+    from{transform:scale(1.02) translate(0,0);}
+    to{transform:scale(1.08) translate(-1.5%,1.5%);}
+  }
+
+  /* ===== 窗口外壳 ===== */
+  .win{
+    position:relative;z-index:1;
+    width:min(1280px,100%,calc((100vh - 64px) * 16 / 9));
+    aspect-ratio:16 / 9;
+    display:flex;flex-direction:column;overflow:hidden;border-radius:12px;
+    background:rgba(244,246,252,.5);
+    -webkit-backdrop-filter:blur(46px) saturate(180%);
+    backdrop-filter:blur(46px) saturate(180%);
+    box-shadow:
+      0 70px 120px -40px rgba(10,6,40,.7),
+      0 30px 50px -20px rgba(10,6,40,.45),
+      0 0 0 1px rgba(255,255,255,.28),
+      inset 0 1px 0 rgba(255,255,255,.6);
+    animation:winIn .55s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes winIn{
+    from{opacity:0;transform:translateY(14px) scale(.98);}
+    to{opacity:1;transform:none;}
+  }
+
+  /* ===== 窗口控制（Windows 风格，右上角） ===== */
+  .titlebar{height:36px;flex:none;display:flex;align-items:stretch;user-select:none;}
+  .tb-drag{flex:1;}
+  .wctrl{display:flex;}
+  .wc{
+    width:46px;height:36px;border:0;background:transparent;color:rgba(15,23,42,.6);
+    display:grid;place-items:center;cursor:pointer;transition:background .12s,color .12s;padding:0;
+  }
+  .wc:hover{background:rgba(15,23,42,.07);color:var(--ink);}
+  .wc.close:hover{background:#e81123;color:#fff;}
+  .wctrl .wc:last-child{border-top-right-radius:12px;}
+  .wc svg{width:13px;height:13px;}
+
+  /* ===== 三栏 ===== */
+  .body{flex:1;display:grid;grid-template-columns:236px 322px 1fr;min-height:0;}
+
+  /* 左侧：分类 */
+  .side{
+    display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;
+    padding:14px 12px 12px;border-right:1px solid var(--hair);background:rgba(255,255,255,.22);
+  }
+  .vault-head{display:flex;align-items:center;gap:10px;padding:2px 4px 6px;}
+  .vault-ic{
+    width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#5aa0ff,#2f6bff 60%,#5b4bff);
+    box-shadow:0 6px 14px -4px rgba(47,107,255,.6),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .vault-ic svg{width:18px;height:18px;}
+  .vault-meta{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+  .vault-meta b{font-size:13.5px;font-weight:700;letter-spacing:-.1px;}
+  .vault-meta span{font-size:11px;color:var(--ink-3);}
+  .vault-chev{margin-left:auto;color:var(--ink-3);width:14px;height:14px;flex:none;}
+
+  .side-label{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 6px 2px;font-size:10.5px;font-weight:600;letter-spacing:.6px;color:var(--ink-3);
+  }
+  .side-label button{
+    width:20px;height:20px;border-radius:6px;border:0;background:rgba(15,23,42,.05);
+    color:var(--ink-2);display:grid;place-items:center;cursor:pointer;
+  }
+  .side-label button:hover{background:rgba(47,123,255,.14);color:var(--blue);}
+  .side-label button svg{width:12px;height:12px;}
+
+  .cats{display:flex;flex-direction:column;gap:3px;}
+  .cat{
+    display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border-radius:12px;
+    border:1px solid transparent;background:transparent;cursor:pointer;font:inherit;color:var(--ink);
+    text-align:left;transition:background .15s,box-shadow .15s,transform .15s;
+  }
+  .cat:hover{background:rgba(255,255,255,.58);}
+  .cat.active{
+    background:linear-gradient(140deg,#5aa0ff,#2f6bff);color:#fff;
+    box-shadow:0 10px 18px -10px rgba(47,107,255,.75),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .c-ic{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px -3px rgba(15,23,42,.25);
+  }
+  .c-ic svg{width:14px;height:14px;}
+  .c-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .c-n{font:600 10.5px var(--mono);color:var(--ink-3);flex:none;}
+  .cat.active .c-n{color:rgba(255,255,255,.82);}
+
+  .side-btn{
+    display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 9px;border-radius:11px;
+    border:0;background:transparent;cursor:pointer;font:500 12.5px/1 var(--sans);color:var(--ink-2);text-align:left;
+  }
+  .side-btn:hover{background:rgba(255,255,255,.55);color:var(--ink);}
+  .side-btn svg{width:15px;height:15px;opacity:.7;flex:none;}
+  .side-btn .n{margin-left:auto;font:600 10.5px var(--mono);color:var(--ink-3);}
+
+  .side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px;}
+  .mcp-card{
+    display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:15px;
+    background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 16px -12px rgba(15,23,42,.22);cursor:pointer;
+    transition:transform .15s,background .15s;
+  }
+  .mcp-card:hover{transform:translateY(-1px);background:rgba(255,255,255,.82);}
+  .mcp-ic{
+    width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#a78bfa,#7c3aed 60%,#5b4bff);
+    box-shadow:0 5px 10px -4px rgba(124,58,237,.55),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .mcp-ic svg{width:15px;height:15px;}
+  .mcp-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
+  .mcp-tx b{font-size:12px;font-weight:700;}
+  .mcp-tx span{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mcp-tx span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:4px;vertical-align:1px;box-shadow:0 0 0 3px rgba(34,197,94,.15);}
+  .mcp-n{font:600 10px var(--mono);color:var(--ink-3);flex:none;}
+
+  /* 中间：二级列表 */
+  .mid{
+    display:flex;flex-direction:column;min-height:0;min-width:0;
+    border-right:1px solid var(--hair);background:rgba(255,255,255,.14);
+  }
+  .mid-head{display:flex;align-items:center;gap:10px;padding:16px 16px 10px;}
+  .mid-head .t{flex:1;min-width:0;}
+  .mid-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.3px;display:inline;}
+  .mid-head .cnt{margin-left:8px;font:500 11px var(--mono);color:var(--ink-3);}
+  .mid-ops{display:flex;align-items:center;gap:6px;flex:none;}
+  .icon-btn{
+    width:30px;height:30px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.8);
+    background:rgba(255,255,255,.55);color:rgba(15,23,42,.55);display:grid;place-items:center;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.92);color:var(--ink);}
+  .icon-btn svg{width:15px;height:15px;}
+  .add-btn{
+    width:30px;height:30px;border-radius:10px;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;
+    background:linear-gradient(180deg,#4b90ff,#2f6bff);box-shadow:0 8px 14px -8px rgba(47,107,255,.8);
+  }
+  .add-btn:hover{filter:brightness(1.05);}
+  .add-btn svg{width:16px;height:16px;}
+
+  .search{
+    margin:0 16px 10px;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;
+    border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+  }
+  .search svg{width:14px;height:14px;color:rgba(15,23,42,.38);flex:none;}
+  .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font:12.5px var(--sans);color:var(--ink);}
+  .search input::placeholder{color:rgba(15,23,42,.36);}
+  .search kbd{font:500 10px var(--mono);color:var(--ink-3);background:rgba(15,23,42,.06);border-radius:5px;padding:2px 5px;}
+
+  .items{flex:1;min-height:0;overflow-y:auto;padding:0 10px 12px;display:flex;flex-direction:column;gap:3px;}
+  .item{
+    display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:14px;border:0;background:transparent;
+    cursor:pointer;font:inherit;color:var(--ink);text-align:left;width:100%;transition:background .14s;
+  }
+  .item:hover{background:rgba(255,255,255,.55);}
+  .item.active{
+    background:linear-gradient(140deg,#5aa0ff,#2f6bff);color:#fff;
+    box-shadow:0 12px 20px -12px rgba(47,107,255,.8),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .it-av{
+    width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;
+    font:700 13px var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 8px -4px rgba(15,23,42,.3);
+  }
+  .it-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
+  .it-tx b{font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .it-tx span{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .item.active .it-tx span{color:rgba(255,255,255,.78);}
+  .it-time{font-size:10.5px;color:var(--ink-3);flex:none;}
+  .item.active .it-time{color:rgba(255,255,255,.75);}
+
+  /* 右侧：详情 */
+  .detail{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;overflow-y:auto;padding:18px 22px 14px;}
+  .d-head{display:flex;align-items:center;gap:14px;}
+  .d-av{
+    width:54px;height:54px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;
+    font:800 22px var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 20px -10px rgba(15,23,42,.4);
+  }
+  .d-title{flex:1;min-width:0;}
+  .d-title h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .d-title p{margin:3px 0 0;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .d-acts{display:flex;align-items:center;gap:6px;flex:none;}
+  .btn{
+    height:30px;padding:0 13px;border-radius:10px;border:1px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.6);font:600 12px/1 var(--sans);color:var(--ink);cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:background .15s,transform .15s;
+  }
+  .btn:hover{background:#fff;transform:translateY(-1px);}
+  .btn svg{width:13px;height:13px;}
+  .btn.primary{background:linear-gradient(180deg,#4b90ff,#2f6bff);border-color:transparent;color:#fff;box-shadow:0 10px 18px -10px rgba(47,107,255,.8);}
+  .btn.primary:hover{filter:brightness(1.05);background:linear-gradient(180deg,#4b90ff,#2f6bff);}
+  .btn.danger{color:var(--red);}
+  .icon-btn.star.on{color:var(--amber);background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.3);}
+  .icon-btn.star.on svg{fill:currentColor;}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;
+    font-size:11px;font-weight:500;color:var(--ink-2);background:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.85);
+  }
+  .chip i{width:6px;height:6px;border-radius:50%;background:var(--blue);}
+
+  .card{
+    border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 18px -14px rgba(15,23,42,.22);
+  }
+  .fields{padding:1px 14px;}
+  .row{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--hair);}
+  .row:last-child{border-bottom:0;}
+  .lab{width:62px;flex:none;font-size:11.5px;color:var(--ink-3);}
+  .val{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .val.mono{font-family:var(--mono);font-size:12px;letter-spacing:.1px;}
+  .val.dots{letter-spacing:2px;}
+  .val a{color:var(--blue);text-decoration:none;}
+  .rbtn{
+    width:28px;height:28px;flex:none;border-radius:8px;border:0;background:transparent;
+    color:rgba(15,23,42,.42);display:grid;place-items:center;cursor:pointer;transition:background .14s,color .14s;
+  }
+  .rbtn:hover{background:rgba(15,23,42,.06);color:var(--ink);}
+  .rbtn svg{width:15px;height:15px;}
+
+  .note{padding:11px 14px 12px;}
+  .note .lab{width:auto;margin-bottom:3px;}
+  .note p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.65;}
+
+  /* 历史版本时间线 */
+  .hist{padding:12px 14px 14px;}
+  .hist-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+  .hist-head b{font-size:13px;font-weight:700;}
+  .hist-head .pill{
+    font:600 10.5px var(--mono);color:var(--blue);background:rgba(47,123,255,.1);
+    border-radius:999px;padding:2px 8px;
+  }
+  .hist-head a{margin-left:auto;font-size:11.5px;color:var(--blue);cursor:pointer;text-decoration:none;}
+  .chain{display:flex;align-items:flex-start;overflow-x:auto;padding:2px 2px 4px;}
+  .node{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none;width:52px;cursor:pointer;}
+  .node .dot{
+    width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font:600 10px var(--mono);color:var(--ink-2);background:rgba(255,255,255,.85);
+    border:1px solid rgba(15,23,42,.1);transition:transform .15s,box-shadow .15s;
+  }
+  .node:hover .dot{transform:scale(1.1);box-shadow:0 6px 12px -6px rgba(15,23,42,.3);}
+  .node .nl{font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap;}
+  .node .nd{font:500 9.5px var(--mono);color:var(--ink-3);white-space:nowrap;}
+  .node.cur .dot{
+    background:linear-gradient(180deg,#4b90ff,#2f6bff);color:#fff;border-color:transparent;
+    box-shadow:0 8px 14px -6px rgba(47,107,255,.8);
+  }
+  .node.cur .nl{color:var(--blue);font-weight:700;}
+  .link{
+    flex:1;min-width:10px;height:2px;margin-top:11px;border-radius:2px;position:relative;
+    background:linear-gradient(90deg,rgba(15,23,42,.14),rgba(15,23,42,.24));
+  }
+  .link::after{
+    content:"";position:absolute;right:-1px;top:-3px;border-left:5px solid rgba(15,23,42,.24);
+    border-top:4px solid transparent;border-bottom:4px solid transparent;
+  }
+
+  .d-foot{display:flex;gap:8px;margin-top:2px;padding-bottom:4px;}
+  .d-foot .btn{height:34px;padding:0 16px;}
+
+  /* 状态栏 */
+  .statusbar{
+    flex:none;height:34px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 16px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--ink-3);
+  }
+  .statusbar .st{display:inline-flex;align-items:center;gap:7px;}
+  .statusbar .st i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18);}
+  .statusbar .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:.2px;}
+
+  /* 弹层 */
+  .modal{
+    position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+    background:rgba(15,23,42,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .modal.show{display:flex;}
+  .sheet{
+    width:min(460px,calc(100vw - 40px));max-height:calc(100vh - 60px);overflow-y:auto;
+    border-radius:22px;padding:20px 22px 18px;background:rgba(250,251,255,.94);
+    box-shadow:0 40px 80px -30px rgba(10,6,40,.65),0 0 0 1px rgba(255,255,255,.7);
+    animation:winIn .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .sheet-head h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;}
+  .form{display:flex;flex-direction:column;gap:10px;}
+  .form label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink-3);}
+  .form input,.form select,.form textarea{
+    width:100%;border-radius:11px;border:1px solid rgba(15,23,42,.1);background:#fff;
+    padding:9px 11px;font:13px var(--sans);color:var(--ink);outline:none;resize:vertical;
+  }
+  .form input:focus,.form select:focus,.form textarea:focus{border-color:rgba(47,123,255,.6);box-shadow:0 0 0 3px rgba(47,123,255,.14);}
+  .form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sheet-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(10px);z-index:99;
+    background:rgba(15,23,42,.86);color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .items::-webkit-scrollbar,.detail::-webkit-scrollbar,.side::-webkit-scrollbar,.chain::-webkit-scrollbar{width:8px;height:8px;}
+  .items::-webkit-scrollbar-thumb,.detail::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb,.chain::-webkit-scrollbar-thumb{
+    background:rgba(15,23,42,.14);border-radius:8px;border:2px solid transparent;background-clip:content-box;
+  }
+  .items,.detail,.side,.chain{scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.18) transparent;}
+
+  @media (max-width:1080px){
+    .side{display:none;}
+    .body{grid-template-columns:300px 1fr;}
+  }
+  @media (max-width:860px){
+    .win{width:100vw;height:100vh;border-radius:0;}
+    body{padding:0;}
+    .body{grid-template-columns:1fr;}
+    .mid{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="titlebar">
+    <div class="tb-drag"></div>
+    <div class="wctrl">
+      <button class="wc" id="wcMin" title="最小化"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      <button class="wc" id="wcMax" title="最大化"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.2"/></svg></button>
+      <button class="wc close" id="wcClose" title="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- 左：一级分类（用户自建） -->
+    <aside class="side">
+      <div class="vault-head">
+        <div class="vault-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="vault-meta"><b>尼玛密码库</b><span>vault.db · 已解锁</span></div>
+        <svg class="vault-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+
+      <div class="side-label">分类 <button id="addCat" title="新建分类"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="cats" id="cats"></div>
+
+      <div class="side-label">其他</div>
+      <button class="side-btn" id="trashBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2A2 2 0 009.3 21h5.4a2 2 0 002-1.8L17.5 7"/></svg>
+        回收站 <span class="n">2</span>
+      </button>
+
+      <div class="side-bottom">
+        <div class="mcp-card" id="mcpCard" title="本地 API 状态">
+          <div class="mcp-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5.5l-3 13"/></svg>
+          </div>
+          <div class="mcp-tx"><b>本地 API</b><span><i></i>运行中 · 127.0.0.1:38470</span></div>
+          <span class="mcp-n">HTTP</span>
+        </div>
+        <button class="side-btn" id="lockBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+          锁定 <span class="n">⌘L</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 中：二级列表（当前分类下的密码项） -->
+    <section class="mid">
+      <div class="mid-head">
+        <div class="t"><h2 id="catName">游戏账号</h2><span class="cnt" id="catCount">5 项</span></div>
+        <div class="mid-ops">
+          <button class="icon-btn" id="sortBtn" title="排序">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+          </button>
+          <button class="add-btn" id="addItem" title="新建密码项">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="searchInput" placeholder="搜索此分类…">
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="items" id="items"></div>
+    </section>
+
+    <!-- 右：详情 -->
+    <section class="detail" id="detail">
+      <div class="d-head">
+        <div class="d-av" id="dAv">S</div>
+        <div class="d-title">
+          <h2 id="dTitle">Steam</h2>
+          <p id="dSub">store.steampowered.com · 2 分钟前更新</p>
+        </div>
+        <div class="d-acts">
+          <button class="icon-btn star on" id="starBtn" title="收藏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8L12 3.6z"/></svg>
+          </button>
+          <button class="btn" id="editBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l.8-4.2L16.3 4.3a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.2 19.2 4 20z"/><path d="M14.5 6.1l3.4 3.4"/></svg>
+            编辑
+          </button>
+          <button class="icon-btn" id="moreBtn" title="更多">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="chips" id="dChips"><span class="chip"><i></i>游戏</span><span class="chip">个人</span></div>
+
+      <div class="card fields">
+        <div class="row">
+          <span class="lab">账号</span>
+          <span class="val mono" id="dAccount">player@example.com</span>
+          <button class="rbtn" data-copy="dAccount" title="复制账号">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8.5" width="11" height="11.5" rx="2.6"/><path d="M5.5 15.5V6.8A2.3 2.3 0 017.8 4.5h7.7"/></svg>
+          </button>
+        </div>
+        <div class="row">
+          <span class="lab">密码</span>
+          <span class="val mono dots" id="dPass" data-real="Nima@2026!">••••••••••••</span>
+          <button class="rbtn eye" data-eye="dPass" title="显示 / 隐藏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="rbtn" data-copy="dPass" title="复制密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8.5" width="11" height="11.5" rx="2.6"/><path d="M5.5 15.5V6.8A2.3 2.3 0 017.8 4.5h7.7"/></svg>
+          </button>
+        </div>
+        <div class="row">
+          <span class="lab">官网</span>
+          <span class="val" id="dUrl"><a href="https://store.steampowered.com" target="_blank" rel="noopener">store.steampowered.com</a></span>
+          <button class="rbtn" title="打开官网">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M17.5 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8.5a2 2 0 012-2h4"/></svg>
+          </button>
+        </div>
+        <div class="row" id="rowSecond">
+          <span class="lab">二级密码</span>
+          <span class="val mono dots" id="dPass2" data-real="8842">••••••</span>
+          <button class="rbtn eye" data-eye="dPass2" title="显示 / 隐藏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button class="rbtn" data-copy="dPass2" title="复制二级密码">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8.5" width="11" height="11.5" rx="2.6"/><path d="M5.5 15.5V6.8A2.3 2.3 0 017.8 4.5h7.7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="card note">
+        <div class="lab">备注</div>
+        <p id="dNote">主账号，绑定邮箱和手机令牌。家庭共享已开启。</p>
+      </div>
+
+      <div class="card hist">
+        <div class="hist-head">
+          <b>历史版本</b><span class="pill" id="histCount">6 个节点</span>
+          <a id="histAll">查看全部 →</a>
+        </div>
+        <div class="chain" id="chain">
+          <div class="node" data-v="1"><span class="dot">1</span><span class="nl">创建</span><span class="nd">12-14</span></div>
+          <span class="link"></span>
+          <div class="node" data-v="2"><span class="dot">2</span><span class="nl">改密码</span><span class="nd">12-16</span></div>
+          <span class="link"></span>
+          <div class="node" data-v="3"><span class="dot">3</span><span class="nl">改账号</span><span class="nd">12-18</span></div>
+          <span class="link"></span>
+          <div class="node" data-v="4"><span class="dot">4</span><span class="nl">改密码</span><span class="nd">12-19</span></div>
+          <span class="link"></span>
+          <div class="node" data-v="5"><span class="dot">5</span><span class="nl">改备注</span><span class="nd">12-20</span></div>
+          <span class="link"></span>
+          <div class="node cur" data-v="6"><span class="dot">6</span><span class="nl">当前</span><span class="nd">12-20</span></div>
+        </div>
+      </div>
+
+      <div class="d-foot">
+        <button class="btn primary" id="editBtn2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l.8-4.2L16.3 4.3a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.2 19.2 4 20z"/></svg>
+          编辑
+        </button>
+        <button class="btn danger" id="delBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2A2 2 0 009.3 21h5.4a2 2 0 002-1.8L17.5 7"/></svg>
+          删除
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="statusbar">
+    <span class="st"><i></i>已解锁 · 4:58 后自动锁定</span>
+    <span class="mono">AES-256-GCM · Argon2id · 离线存储</span>
+  </div>
+</div>
+
+<!-- 新建 / 编辑密码项 -->
+<div class="modal" id="modalItem">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="itemModalTitle">新建密码项</h3><button class="icon-btn" id="closeItem">✕</button></div>
+    <div class="form">
+      <div class="two">
+        <label>标题<input id="fTitle" placeholder="例如：Steam"></label>
+        <label>所属分类<select id="fCat"></select></label>
+      </div>
+      <label>账号<input id="fAcc" placeholder="账号 / 邮箱 / 手机号"></label>
+      <div class="two">
+        <label>密码<input id="fPw" placeholder="密码"></label>
+        <label>二级密码（可选）<input id="fPw2" placeholder="支付密码 / 二次验证码"></label>
+      </div>
+      <label>官网<input id="fUrl" placeholder="https://"></label>
+      <label>备注（可选）<textarea id="fNote" rows="2" placeholder="补充说明"></textarea></label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="cancelItem">取消</button>
+      <button class="btn primary" id="saveItem">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 新建分类 -->
+<div class="modal" id="modalCat">
+  <div class="sheet" style="width:min(360px,calc(100vw - 40px));">
+    <div class="sheet-head"><h3>新建分类</h3><button class="icon-btn" id="closeCat">✕</button></div>
+    <div class="form"><label>分类名称<input id="fCatName" placeholder="例如：游戏账号" maxlength="30"></label></div>
+    <div class="sheet-foot">
+      <button class="btn" id="cancelCat">取消</button>
+      <button class="btn primary" id="saveCat">创建</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  /* ===== 图标 ===== */
+  const SVG = (p, sw) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  const IC = {
+    gamepad: SVG('<rect x="3" y="8" width="18" height="10" rx="4.5"/><path d="M7.5 11.5v3M6 13h3M15.5 12.2h.01M18 14h.01" stroke-width="2.2"/>'),
+    mail: SVG('<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/>'),
+    briefcase: SVG('<rect x="3.5" y="7.5" width="17" height="12" rx="3"/><path d="M9 7.5V6a2 2 0 012-2h2a2 2 0 012 2v1.5M3.5 12.5h17"/>'),
+    card: SVG('<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 14.5h4"/>'),
+    bag: SVG('<path d="M5.5 8.5h13l1 11.5h-15l1-11.5z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>'),
+    chat: SVG('<path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v7a2.5 2.5 0 01-2.5 2.5H11l-4.5 3.5V16H6.5A2.5 2.5 0 014 13.5v-7z"/>'),
+    trash: SVG('<path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2A2 2 0 009.3 21h5.4a2 2 0 002-1.8L17.5 7"/>'),
+    lock: SVG('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
+    eye: SVG('<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+    eyeOff: SVG('<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c6 0 9.5 6 9.5 6a16 16 0 01-3 3.8M6.6 6.7A15.6 15.6 0 002.5 12S6 18 12 18a9 9 0 003.5-.7M9.9 9.9a3 3 0 004.2 4.2"/>')
+  };
+
+  /* ===== 数据（原型演示用） ===== */
+  const CAT_DEFS = [
+    { name: '游戏账号', icon: 'gamepad', color: 'linear-gradient(140deg,#5aa0ff,#2f6bff)' },
+    { name: '邮箱', icon: 'mail', color: 'linear-gradient(140deg,#34d399,#0d9488)' },
+    { name: '工作', icon: 'briefcase', color: 'linear-gradient(140deg,#818cf8,#6366f1)' },
+    { name: '银行', icon: 'card', color: 'linear-gradient(140deg,#fb7185,#e11d48)' },
+    { name: '购物', icon: 'bag', color: 'linear-gradient(140deg,#fb923c,#ea580c)' },
+    { name: '社交', icon: 'chat', color: 'linear-gradient(140deg,#f472b6,#db2777)' }
+  ];
+
+  const DB = {
+    '游戏账号': [
+      { t: 'Steam', a: 'player@example.com', u: 'https://store.steampowered.com', p: 'Nima@2026!', p2: '8842', note: '主账号，绑定邮箱和手机令牌。家庭共享已开启。', time: '2 分钟前', av: 'linear-gradient(140deg,#1b2838,#3d7bb8)', tags: ['游戏', '个人'], star: true },
+      { t: 'Epic Games', a: 'player@example.com', u: 'https://store.epicgames.com', p: 'Epic#2025', p2: '', note: '每周四领免费游戏。', time: '1 天前', av: 'linear-gradient(140deg,#2b2b2b,#5a5a5a)', tags: ['游戏'] },
+      { t: 'Nintendo', a: 'nima_switch', u: 'https://accounts.nintendo.com', p: 'Switch-8899', p2: '', note: '日服账号。', time: '3 天前', av: 'linear-gradient(140deg,#ef4444,#b91c1c)', tags: ['游戏'] },
+      { t: 'Battle.net', a: 'nima#5123', u: 'https://account.battle.net', p: 'Blizz@rd77', p2: '2207', note: '战网，绑定了安全令。', time: '1 周前', av: 'linear-gradient(140deg,#0e7490,#164e63)', tags: ['游戏'] },
+      { t: 'Minecraft', a: 'nima_craft', u: 'https://www.minecraft.net', p: 'Craft@2024', p2: '', note: '微软账号登录。', time: '2 周前', av: 'linear-gradient(140deg,#65a30d,#3f6212)', tags: ['游戏'] }
+    ],
+    '邮箱': [
+      { t: 'QQ 邮箱', a: '3209****@qq.com', u: 'https://mail.qq.com', p: 'Qqmail@2026', p2: '', note: '常用邮箱，授权码单独记在安全笔记。', time: '5 天前', av: 'linear-gradient(140deg,#38bdf8,#0284c7)', tags: ['邮箱', '个人'] },
+      { t: 'Gmail', a: 'nima.dev@gmail.com', u: 'https://mail.google.com', p: 'Gm@il-2026', p2: '102938', note: '两步验证已开。', time: '1 周前', av: 'linear-gradient(140deg,#f87171,#dc2626)', tags: ['邮箱'] },
+      { t: 'Outlook', a: 'nima_work@outlook.com', u: 'https://outlook.live.com', p: 'Outlook#88', p2: '', note: '工作备用邮箱。', time: '2 周前', av: 'linear-gradient(140deg,#60a5fa,#1d4ed8)', tags: ['邮箱', '工作'] },
+      { t: 'Proton Mail', a: 'nima.pm', u: 'https://mail.proton.me', p: 'Pr0ton!2025', p2: '', note: '注册海外服务用。', time: '1 个月前', av: 'linear-gradient(140deg,#8b5cf6,#5b21b6)', tags: ['邮箱'] }
+    ],
+    '工作': [
+      { t: 'GitHub', a: 'liu-cocye', u: 'https://github.com', p: 'Gh@2026-dev', p2: '448 120', note: '代码仓库，已开 2FA。', time: '3 小时前', av: 'linear-gradient(140deg,#334155,#0f172a)', tags: ['工作', '开发'], star: true },
+      { t: 'Gitee', a: 'liu-cocye', u: 'https://gitee.com', p: 'Gitee@2026', p2: '', note: '松鼠仓库托管在这里。', time: '昨天', av: 'linear-gradient(140deg,#ef4444,#991b1b)', tags: ['工作', '开发'] },
+      { t: '腾讯云', a: 'nima-cloud', u: 'https://cloud.tencent.com', p: 'Txcloud@99', p2: '551203', note: '服务器和域名都在这个账号下。', time: '4 天前', av: 'linear-gradient(140deg,#38bdf8,#0369a1)', tags: ['工作'] },
+      { t: '公司 VPN', a: 'nima', u: 'https://vpn.example.com', p: 'Vpn#2026', p2: '667821', note: '动态口令在手机 App 里。', time: '2 周前', av: 'linear-gradient(140deg,#818cf8,#4338ca)', tags: ['工作'] }
+    ],
+    '银行': [
+      { t: '招商银行', a: '6225 **** **** 1234', u: 'https://www.cmbchina.com', p: 'Cmb#8899', p2: '330219', note: '查询密码与取款密码分开记。', time: '1 周前', av: 'linear-gradient(140deg,#f43f5e,#9f1239)', tags: ['银行', '金融'] },
+      { t: '工商银行', a: '6222 **** **** 5678', u: 'https://www.icbc.com.cn', p: 'Icbc@2026', p2: '774105', note: '', time: '3 周前', av: 'linear-gradient(140deg,#dc2626,#7f1d1d)', tags: ['银行'] },
+      { t: '支付宝', a: '3209****@qq.com', u: 'https://www.alipay.com', p: 'Ali@pay2026', p2: '884213', note: '支付密码单独记。', time: '2 周前', av: 'linear-gradient(140deg,#3b82f6,#1e40af)', tags: ['银行', '支付'] }
+    ],
+    '购物': [
+      { t: '淘宝', a: 'nima_taobao', u: 'https://www.taobao.com', p: 'Tb@2026buy', p2: '', note: '', time: '1 周前', av: 'linear-gradient(140deg,#fb923c,#c2410c)', tags: ['购物'] },
+      { t: '京东', a: 'nima_jd', u: 'https://www.jd.com', p: 'Jd@2026shop', p2: '550318', note: '支付密码。', time: '2 周前', av: 'linear-gradient(140deg,#ef4444,#991b1b)', tags: ['购物'] },
+      { t: 'Steam 商店', a: 'player@example.com', u: 'https://store.steampowered.com', p: 'Nima@2026!', p2: '', note: '与游戏账号同一个。', time: '1 个月前', av: 'linear-gradient(140deg,#1b2838,#3d7bb8)', tags: ['购物', '游戏'] }
+    ],
+    '社交': [
+      { t: '微信', a: 'nima_wx', u: 'https://wx.qq.com', p: 'Wx@2026chat', p2: '661028', note: '支付密码。', time: '1 周前', av: 'linear-gradient(140deg,#22c55e,#15803d)', tags: ['社交'] },
+      { t: 'QQ', a: '3209****', u: 'https://im.qq.com', p: 'Qq@2026im', p2: '', note: '', time: '3 周前', av: 'linear-gradient(140deg,#38bdf8,#1d4ed8)', tags: ['社交'] },
+      { t: '小红书', a: 'nima_xhs', u: 'https://www.xiaohongshu.com', p: 'Xhs@2026', p2: '', note: '', time: '1 个月前', av: 'linear-gradient(140deg,#f43f5e,#be123c)', tags: ['社交'] }
+    ]
+  };
+
+  const state = { cat: '游戏账号', idx: 0, query: '' };
+
+  /* ===== 渲染：分类 ===== */
+  function renderCats() {
+    $('cats').innerHTML = CAT_DEFS.map((c) => {
+      const n = (DB[c.name] || []).length;
+      return '<button class="cat' + (c.name === state.cat ? ' active' : '') + '" data-cat="' + c.name + '">'
+        + '<span class="c-ic" style="background:' + c.color + '">' + IC[c.icon] + '</span>'
+        + '<span class="c-name">' + c.name + '</span><span class="c-n">' + n + '</span></button>';
+    }).join('');
+    document.querySelectorAll('.cat').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.cat = el.dataset.cat; state.idx = 0; state.query = '';
+        $('searchInput').value = '';
+        renderCats(); renderItems(); renderDetail();
+      });
+    });
+  }
+
+  /* ===== 渲染：条目列表 ===== */
+  function filtered() {
+    const list = DB[state.cat] || [];
+    const q = state.query.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((it) => (it.t + ' ' + it.a).toLowerCase().includes(q));
+  }
+
+  function renderItems() {
+    const list = filtered();
+    $('catName').textContent = state.cat;
+    $('catCount').textContent = list.length + ' 项';
+    if (!list.length) {
+      $('items').innerHTML = '<div style="padding:26px 12px;text-align:center;font-size:12px;color:var(--ink-3);">没有找到匹配的密码项</div>';
+      return;
+    }
+    $('items').innerHTML = list.map((it, i) => {
+      const active = i === state.idx;
+      return '<button class="item' + (active ? ' active' : '') + '" data-i="' + i + '">'
+        + '<span class="it-av" style="background:' + it.av + '">' + it.t.slice(0, 1).toUpperCase() + '</span>'
+        + '<span class="it-tx"><b>' + it.t + '</b><span>' + it.a + '</span></span>'
+        + '<span class="it-time">' + it.time + '</span></button>';
+    }).join('');
+    document.querySelectorAll('.item').forEach((el) => {
+      el.addEventListener('click', () => {
+        state.idx = Number(el.dataset.i);
+        renderItems(); renderDetail();
+      });
+    });
+  }
+
+  /* ===== 渲染：详情 ===== */
+  function renderDetail() {
+    const it = filtered()[state.idx];
+    if (!it) return;
+    $('dAv').textContent = it.t.slice(0, 1).toUpperCase();
+    $('dAv').style.background = it.av;
+    $('dTitle').textContent = it.t;
+    $('dSub').textContent = it.u.replace(/^https?:\/\//, '') + ' · ' + it.time + '更新';
+    $('dAccount').textContent = it.a;
+    const p = $('dPass');
+    p.dataset.real = it.p; p.textContent = '•'.repeat(Math.max(8, Math.min(14, it.p.length))); p.classList.add('dots');
+    const p2 = $('dPass2');
+    p2.dataset.real = it.p2; p2.textContent = '•'.repeat(Math.max(6, it.p2.length)); p2.classList.add('dots');
+    $('rowSecond').style.display = it.p2 ? '' : 'none';
+    $('dUrl').innerHTML = '<a href="' + it.u + '" target="_blank" rel="noopener">' + it.u.replace(/^https?:\/\//, '') + '</a>';
+    $('dNote').textContent = it.note || '（无备注）';
+    $('dChips').innerHTML = it.tags.map((t, i) => '<span class="chip">' + (i === 0 ? '<i></i>' : '') + t + '</span>').join('');
+    $('starBtn').classList.toggle('on', !!it.star);
+  }
+
+  /* ===== 交互：显示/隐藏、复制 ===== */
+  document.querySelectorAll('.rbtn.eye').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = $(btn.dataset.eye);
+      const show = el.classList.contains('dots');
+      el.textContent = show ? el.dataset.real : '•'.repeat(Math.max(8, Math.min(14, el.dataset.real.length)));
+      el.classList.toggle('dots', !show);
+      btn.innerHTML = show ? IC.eyeOff : IC.eye;
+    });
+  });
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const el = $(btn.dataset.copy);
+      const isPw = el.classList.contains('dots');
+      toast(isPw ? '已复制密码，30 秒后自动清除' : '已复制');
+    });
+  });
+
+  $('starBtn').addEventListener('click', () => {
+    const it = filtered()[state.idx];
+    if (it) { it.star = !it.star; $('starBtn').classList.toggle('on', it.star); }
+  });
+
+  $('moreBtn').addEventListener('click', () => toast('更多：移动分类 / 复制条目 / 查看版本'));
+  $('sortBtn').addEventListener('click', () => toast('排序：按更新时间 / 按标题'));
+  $('histAll').addEventListener('click', () => toast('原型演示：打开完整版本链'));
+  $('trashBtn').addEventListener('click', () => toast('原型演示：回收站（2 项）'));
+  $('mcpCard').addEventListener('click', () => toast('本地 API：运行中，127.0.0.1:38470，脚本可读写（原型演示）'));
+
+  document.querySelectorAll('.node').forEach((n) => {
+    n.addEventListener('click', () => toast('查看版本 v' + n.dataset.v + ' 的快照（原型演示）'));
+  });
+
+  $('lockBtn').addEventListener('click', () => { location.href = '01-unlock.html'; });
+  $('wcMin').addEventListener('click', () => toast('最小化（原型演示）'));
+  $('wcMax').addEventListener('click', () => toast('最大化 / 还原（原型演示）'));
+  $('wcClose').addEventListener('click', () => toast('关闭窗口（原型演示）'));
+
+  /* ===== 搜索 ===== */
+  $('searchInput').addEventListener('input', (e) => {
+    state.query = e.target.value; state.idx = 0;
+    renderItems(); renderDetail();
+  });
+
+  /* ===== 新建 / 编辑密码项 ===== */
+  function openItemModal(mode) {
+    $('itemModalTitle').textContent = mode === 'edit' ? '编辑密码项' : '新建密码项';
+    $('fCat').innerHTML = CAT_DEFS.map((c) => '<option' + (c.name === state.cat ? ' selected' : '') + '>' + c.name + '</option>').join('');
+    const it = mode === 'edit' ? filtered()[state.idx] : null;
+    $('fTitle').value = it ? it.t : '';
+    $('fAcc').value = it ? it.a : '';
+    $('fPw').value = it ? it.p : '';
+    $('fPw2').value = it ? it.p2 : '';
+    $('fUrl').value = it ? it.u : '';
+    $('fNote').value = it ? it.note : '';
+    $('modalItem').classList.add('show');
+    $('fTitle').focus();
+  }
+  $('addItem').addEventListener('click', () => openItemModal('new'));
+  $('editBtn').addEventListener('click', () => openItemModal('edit'));
+  $('editBtn2').addEventListener('click', () => openItemModal('edit'));
+  $('closeItem').addEventListener('click', () => $('modalItem').classList.remove('show'));
+  $('cancelItem').addEventListener('click', () => $('modalItem').classList.remove('show'));
+  $('saveItem').addEventListener('click', () => {
+    if (!$('fTitle').value.trim()) { toast('请填写标题'); $('fTitle').focus(); return; }
+    $('modalItem').classList.remove('show');
+    toast('已保存，并追加了一个新版本节点（原型演示）');
+  });
+
+  /* ===== 新建分类 ===== */
+  $('addCat').addEventListener('click', () => { $('fCatName').value = ''; $('modalCat').classList.add('show'); $('fCatName').focus(); });
+  $('closeCat').addEventListener('click', () => $('modalCat').classList.remove('show'));
+  $('cancelCat').addEventListener('click', () => $('modalCat').classList.remove('show'));
+  $('saveCat').addEventListener('click', () => {
+    if (!$('fCatName').value.trim()) { toast('请输入分类名称'); return; }
+    $('modalCat').classList.remove('show');
+    toast('已创建分类（原型演示）');
+  });
+
+  $('delBtn').addEventListener('click', () => toast('已移入回收站（原型演示）'));
+
+  /* ===== 启动 ===== */
+  renderCats();
+  renderItems();
+  renderDetail();
+})();
+</script>
+</body>
+</html>

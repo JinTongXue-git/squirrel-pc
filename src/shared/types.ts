@@ -1,0 +1,145 @@
+export type VersionSource = 'create' | 'manual' | 'api' | 'import' | 'sync' | 'rollback'
+
+export type BackgroundMode = 'aurora' | 'flow' | 'nebula' | 'video'
+
+export interface VaultMeta {
+  id: string
+  name: string
+  color: string
+  createdAt: number
+  updatedAt: number
+}
+
+export interface Category {
+  id: string
+  name: string
+  sortOrder: number
+  createdAt: number
+  updatedAt: number
+  deletedAt: number | null
+}
+
+export interface EntrySnapshot {
+  title: string
+  account: string
+  url: string
+  password: string
+  secondaryPassword: string | null
+  note: string
+}
+
+export interface Entry extends EntrySnapshot {
+  id: string
+  categoryId: string
+  createdAt: number
+  updatedAt: number
+  deletedAt: number | null
+  currentVersionId: string
+}
+
+export interface EntryVersion {
+  id: string
+  entryId: string
+  seq: number
+  prevId: string | null
+  nextId: string | null
+  createdAt: number
+  source: VersionSource
+  changedFields: string[]
+  snapshot: EntrySnapshot
+}
+
+export interface VaultData {
+  categories: Category[]
+  entries: Entry[]
+}
+
+export type VersionsData = Record<string, EntryVersion[]>
+
+export interface Settings {
+  background: BackgroundMode
+  videoPath: string
+  entryPassword: string
+  autoStart: boolean
+}
+
+export interface EntryInput {
+  categoryId: string
+  title: string
+  account?: string
+  password?: string
+  secondaryPassword?: string | null
+  url?: string
+  note?: string
+}
+
+export interface EntryPatch {
+  categoryId?: string
+  title?: string
+  account?: string
+  password?: string
+  secondaryPassword?: string | null
+  url?: string
+  note?: string
+}
+
+export interface VaultSnapshot {
+  meta: VaultMeta
+  data: VaultData
+  versions: VersionsData
+}
+
+export interface ApiInfo {
+  port: number
+  url: string
+  running: boolean
+}
+
+export const VAULT_COLORS = [
+  'linear-gradient(150deg,#5aa0ff,#2f6bff 58%,#5b4bff)',
+  'linear-gradient(140deg,#818cf8,#6366f1)',
+  'linear-gradient(140deg,#34d399,#0d9488)',
+  'linear-gradient(140deg,#fb923c,#ea580c)',
+  'linear-gradient(140deg,#fb7185,#e11d48)',
+  'linear-gradient(140deg,#a78bfa,#7c3aed)',
+]
+
+export const CATEGORY_ICONS = ['gamepad', 'mail', 'briefcase', 'card', 'bag', 'chat'] as const
+
+export const CATEGORY_COLORS = [
+  'linear-gradient(140deg,#5aa0ff,#2f6bff)',
+  'linear-gradient(140deg,#34d399,#0d9488)',
+  'linear-gradient(140deg,#818cf8,#6366f1)',
+  'linear-gradient(140deg,#fb7185,#e11d48)',
+  'linear-gradient(140deg,#fb923c,#ea580c)',
+  'linear-gradient(140deg,#f472b6,#db2777)',
+]
+
+/** 窗口 → 主进程 的接口（由 preload 暴露为 window.nima） */
+export interface NimaApi {
+  listVaults(): Promise<VaultMeta[]>
+  createVault(input: { name: string; color?: string }): Promise<VaultMeta>
+  updateVault(id: string, patch: { name?: string; color?: string }): Promise<VaultMeta>
+  deleteVault(id: string): Promise<void>
+
+  getVault(vaultId: string): Promise<VaultSnapshot>
+  createCategory(vaultId: string, input: { name: string }): Promise<Category>
+  updateCategory(vaultId: string, id: string, patch: { name?: string; sortOrder?: number }): Promise<Category>
+  deleteCategory(vaultId: string, id: string, opts: { moveEntriesTo?: string; withEntries?: boolean }): Promise<void>
+
+  createEntry(vaultId: string, input: EntryInput): Promise<Entry>
+  updateEntry(vaultId: string, id: string, patch: EntryPatch): Promise<Entry>
+  deleteEntry(vaultId: string, id: string): Promise<void>
+  restoreVersion(vaultId: string, entryId: string, versionId: string): Promise<Entry>
+
+  getSettings(): Promise<Settings>
+  saveSettings(patch: Partial<Settings>): Promise<Settings>
+  pickVideo(): Promise<string | null>
+  getApiInfo(): Promise<ApiInfo>
+
+  winMinimize(): void
+  winToggleMaximize(): void
+  winClose(): void
+
+  onChanged(callback: () => void): () => void
+}

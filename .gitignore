@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+dist/
+release/
+out/
+build/
+*.log
+
+# 本地工具与配置
+.workbuddy/
+.workbuddy-ai/
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松鼠 · 保险库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --ink:#0f172a;
+    --ink-2:rgba(15,23,42,.64);
+    --ink-3:rgba(15,23,42,.44);
+    --hair:rgba(15,23,42,.075);
+    --blue:#2f7bff;
+    --blue-2:#5aa0ff;
+    --green:#22c55e;
+    --amber:#f59e0b;
+    --red:#ef4444;
+    --mono:"SF Mono","JetBrains Mono","Cascadia Mono",Consolas,monospace;
+    --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22180%22 height%3D%22180%22%3E %3Cfilter id%3D%22n%22%3E %3CfeTurbulence type%3D%22fractalNoise%22 baseFrequency%3D%220.85%22 numOctaves%3D%222%22 stitchTiles%3D%22stitch%22%2F%3E %3CfeColorMatrix values%3D%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0%22%2F%3E %3C%2Ffilter%3E %3Crect width%3D%22100%25%22 height%3D%22100%25%22 filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;padding:32px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    font:13px/1.5 var(--sans);color:var(--ink);background:#0a0d24;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+
+  /* ===== 背景层：渐变 / 动态画布 / 视频 ===== */
+  .bg{position:fixed;inset:-15%;z-index:0;overflow:hidden;}
+  .bg canvas,.bg video{position:absolute;inset:0;width:100%;height:100%;display:none;}
+  body[data-bg="aurora"] .bg{
+    background:
+      radial-gradient(42% 46% at 14% 20%, #3b82f6 0%, rgba(59,130,246,0) 62%),
+      radial-gradient(40% 44% at 86% 12%, #9b6bff 0%, rgba(155,107,255,0) 62%),
+      radial-gradient(46% 50% at 80% 88%, #ff6b8b 0%, rgba(255,107,139,0) 62%),
+      radial-gradient(40% 42% at 18% 86%, #ffb454 0%, rgba(255,180,84,0) 60%),
+      linear-gradient(140deg,#151a4a 0%,#3b1d8f 38%,#7a1f6a 68%,#b0472a 100%);
+    filter:saturate(1.12);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  body[data-bg="flow"] .bg,body[data-bg="nebula"] .bg{background:#0a0d24;}
+  body[data-bg="flow"] #bgCanvas,body[data-bg="nebula"] #bgCanvas{display:block;filter:blur(46px) saturate(1.25);}
+  body[data-bg="video"] .bg{background:#000;}
+  body[data-bg="video"] #bgVideo{display:block;object-fit:cover;}
+  @keyframes drift{
+    from{transform:scale(1.02) translate(0,0);}
+    to{transform:scale(1.08) translate(-1.5%,1.5%);}
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:var(--grain) repeat;opacity:.13;mix-blend-mode:overlay;
+  }
+
+  /* ===== 窗口外壳 ===== */
+  .win{
+    position:relative;z-index:2;
+    width:min(1040px,100%,calc((100vh - 64px) * 16 / 9));
+    aspect-ratio:16 / 9;
+    display:flex;flex-direction:column;overflow:hidden;border-radius:12px;
+    background:rgba(244,246,252,.5);
+    -webkit-backdrop-filter:blur(46px) saturate(180%);
+    backdrop-filter:blur(46px) saturate(180%);
+    box-shadow:
+      0 70px 120px -40px rgba(10,6,40,.7),
+      0 30px 50px -20px rgba(10,6,40,.45),
+      0 0 0 1px rgba(255,255,255,.28),
+      inset 0 1px 0 rgba(255,255,255,.6);
+    animation:winIn .55s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes winIn{
+    from{opacity:0;transform:translateY(14px) scale(.98);}
+    to{opacity:1;transform:none;}
+  }
+
+  /* ===== Windows 风格窗口控制（右上角） ===== */
+  .titlebar{height:36px;flex:none;display:flex;align-items:stretch;user-select:none;position:relative;z-index:40;}
+  .tb-drag{flex:1;}
+  .wctrl{display:flex;}
+  .wc{
+    width:46px;height:36px;border:0;background:transparent;color:rgba(15,23,42,.6);
+    display:grid;place-items:center;cursor:pointer;transition:background .12s,color .12s;padding:0;
+  }
+  .wc:hover{background:rgba(15,23,42,.07);color:var(--ink);}
+  .wc.close:hover{background:#e81123;color:#fff;}
+  .wctrl .wc:last-child{border-top-right-radius:12px;}
+  .wc svg{width:13px;height:13px;}
+
+  /* ===== 主体 ===== */
+  .body{flex:1;display:flex;min-height:0;position:relative;overflow:hidden;}
+
+  /* 左：保险库列表 */
+  .main{
+    flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;
+    padding:0 64px;transition:padding-right .34s cubic-bezier(.2,.8,.2,1);
+  }
+  .win.drawer-open .main{padding-right:392px;}
+
+  .main-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .brand-ic{
+    width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#5aa0ff,#2f6bff 58%,#5b4bff);
+    box-shadow:0 12px 22px -10px rgba(47,107,255,.65),inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .brand-ic svg{width:21px;height:21px;}
+  .head-tx{display:flex;flex-direction:column;line-height:1.3;}
+  .head-tx b{font-size:15px;font-weight:800;letter-spacing:-.2px;}
+  .head-tx span{font-size:11px;color:var(--ink-3);}
+
+  .vault-list{display:flex;flex-direction:column;gap:9px;max-height:320px;overflow-y:auto;padding:2px;}
+  .vault-card{
+    display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:15px;
+    background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 18px -12px rgba(15,23,42,.22);
+    cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s;
+  }
+  .vault-card:hover{
+    transform:translateY(-1px);background:rgba(255,255,255,.86);
+    box-shadow:0 2px 4px rgba(15,23,42,.05),0 14px 24px -14px rgba(15,23,42,.28);
+  }
+  .v-ic{
+    width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;
+    font:800 16px var(--sans);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -5px rgba(15,23,42,.3);
+  }
+  .v-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
+  .v-tx b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .v-tx span{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .v-ops{display:none;gap:4px;flex:none;}
+  .vault-card:hover .v-ops{display:flex;}
+  .v-op{
+    width:30px;height:30px;border-radius:9px;border:0;background:rgba(15,23,42,.05);
+    color:var(--ink-2);display:grid;place-items:center;cursor:pointer;transition:background .14s,color .14s;
+  }
+  .v-op:hover{background:rgba(47,123,255,.14);color:var(--blue);}
+  .v-op.danger:hover{background:rgba(239,68,68,.12);color:var(--red);}
+  .v-op svg{width:15px;height:15px;}
+  .v-arrow{width:16px;height:16px;flex:none;color:rgba(15,23,42,.28);transition:transform .16s,color .16s;}
+  .vault-card:hover .v-arrow{transform:translateX(2px);color:rgba(15,23,42,.5);}
+
+  .vault-new{
+    margin-top:10px;height:46px;border-radius:15px;border:1.5px dashed rgba(47,123,255,.38);
+    background:rgba(255,255,255,.32);color:var(--blue);font:600 12.5px/1 var(--sans);
+    display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .vault-new:hover{background:rgba(255,255,255,.62);border-color:rgba(47,123,255,.65);transform:translateY(-1px);}
+  .vault-new svg{width:14px;height:14px;}
+
+  .vault-empty{
+    padding:26px 14px;border-radius:15px;text-align:center;font-size:12px;color:var(--ink-3);
+    background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);
+  }
+
+  /* ===== 右侧：扫描附近设备（默认收起，边缘探出） ===== */
+  .edge-zone{position:absolute;right:0;top:0;bottom:0;width:26px;z-index:32;}
+  .edge-tab{
+    position:absolute;right:0;top:50%;z-index:33;border:0;cursor:pointer;padding:13px 7px 13px 9px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    border-radius:13px 0 0 13px;background:rgba(255,255,255,.74);
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    box-shadow:-8px 0 22px -12px rgba(10,6,40,.35),inset 1px 0 0 rgba(255,255,255,.8);
+    color:var(--ink-2);font:600 11.5px/1 var(--sans);letter-spacing:2px;
+    writing-mode:vertical-rl;
+    transform:translateY(-50%) translateX(calc(100% - 26px));
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),background .18s;
+  }
+  .edge-tab:hover,.win.edge-peek .edge-tab{transform:translateY(-50%) translateX(0);background:rgba(255,255,255,.92);}
+  .edge-tab svg{width:15px;height:15px;color:var(--blue);transform:rotate(90deg);}
+  .win.drawer-open .edge-tab{transform:translateY(-50%) translateX(120%);pointer-events:none;}
+
+  .scan-drawer{
+    position:absolute;top:0;right:0;bottom:0;width:340px;z-index:30;
+    display:flex;flex-direction:column;padding:14px 18px 16px;min-height:0;
+    background:rgba(244,246,252,.76);
+    -webkit-backdrop-filter:blur(38px) saturate(170%);backdrop-filter:blur(38px) saturate(170%);
+    border-left:1px solid var(--hair);
+    box-shadow:-30px 0 56px -28px rgba(10,6,40,.4);
+    transform:translateX(104%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  }
+  .win.drawer-open .scan-drawer{transform:translateX(0);}
+
+  .dev-head{display:flex;align-items:center;gap:8px;padding-top:6px;}
+  .dev-head h2{margin:0;font-size:14px;font-weight:700;letter-spacing:-.1px;display:flex;align-items:center;gap:7px;}
+  .dev-head h2 svg{width:15px;height:15px;opacity:.55;}
+  .q-btn{
+    width:19px;height:19px;border-radius:50%;border:1px solid rgba(15,23,42,.18);
+    background:rgba(255,255,255,.5);color:rgba(15,23,42,.55);font:700 11px/1 var(--sans);
+    display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s,border-color .15s;
+  }
+  .q-btn:hover{background:#fff;color:var(--blue);border-color:rgba(47,123,255,.45);}
+  .dev-head .sp{flex:1;}
+  .icon-btn{
+    width:28px;height:28px;flex:none;border-radius:8px;border:1px solid rgba(255,255,255,.8);
+    background:rgba(255,255,255,.55);color:rgba(15,23,42,.55);display:grid;place-items:center;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.95);color:var(--ink);}
+  .icon-btn svg{width:14px;height:14px;}
+
+  .dev-list{margin-top:14px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;min-height:0;}
+  .dev-card{
+    display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;
+    background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.85);
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 18px -12px rgba(15,23,42,.2);
+    transition:transform .16s,background .16s;
+  }
+  .dev-card:hover{transform:translateY(-1px);background:rgba(255,255,255,.88);}
+  .dev-ic{
+    width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(150deg,#34d399,#0d9488);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -5px rgba(13,148,136,.55);
+  }
+  .dev-ic svg{width:19px;height:19px;}
+  .dev-meta{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
+  .dev-meta b{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dev-meta span{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dev-meta span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px;box-shadow:0 0 0 3px rgba(34,197,94,.16);}
+  .connect{
+    flex:none;height:30px;padding:0 14px;border-radius:999px;border:0;cursor:pointer;
+    font:600 12px/1 var(--sans);color:#fff;
+    background:linear-gradient(180deg,#4b90ff,#2f6bff);
+    box-shadow:0 8px 16px -8px rgba(47,107,255,.8);transition:filter .15s,transform .15s;
+  }
+  .connect:hover{filter:brightness(1.05);transform:translateY(-1px);}
+
+  .pair{display:none;margin-top:14px;padding:20px 16px 16px;border-radius:15px;text-align:center;
+    background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.88);
+    box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 26px -18px rgba(15,23,42,.28);
+  }
+  .pair.show{display:block;}
+  .pair .who{font-size:12px;color:var(--ink-2);}
+  .pair .who b{color:var(--ink);}
+  .pair .code{margin:12px 0 6px;font:700 28px/1 var(--mono);letter-spacing:6px;color:var(--blue);}
+  .pair .wait{font-size:11.5px;color:var(--ink-3);display:inline-flex;align-items:center;gap:7px;}
+  .pair .wait i{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 1.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.25;transform:scale(.8);}50%{opacity:1;transform:scale(1.15);}}
+  .pair .ops{margin-top:14px;display:flex;justify-content:center;gap:8px;}
+
+  .drawer-foot{margin-top:auto;padding-top:12px;font-size:11px;color:var(--ink-3);line-height:1.6;}
+
+  .btn{
+    height:32px;padding:0 14px;border-radius:9px;border:1px solid rgba(15,23,42,.1);
+    background:rgba(255,255,255,.6);font:600 12px/1 var(--sans);color:var(--ink-2);cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;transition:background .15s,transform .15s;
+  }
+  .btn:hover{background:#fff;color:var(--ink);}
+  .btn.primary{background:linear-gradient(180deg,#4b90ff,#2f6bff);border-color:transparent;color:#fff;box-shadow:0 10px 18px -10px rgba(47,107,255,.8);}
+  .btn.primary:hover{filter:brightness(1.05);background:linear-gradient(180deg,#4b90ff,#2f6bff);}
+  .btn.danger{background:linear-gradient(180deg,#f87171,#ef4444);border-color:transparent;color:#fff;box-shadow:0 10px 18px -10px rgba(239,68,68,.7);}
+  .btn.danger:hover{filter:brightness(1.05);background:linear-gradient(180deg,#f87171,#ef4444);}
+
+  /* ===== 页脚栏 ===== */
+  .footerbar{flex:none;height:46px;display:flex;align-items:center;padding:0 10px;border-top:1px solid var(--hair);position:relative;z-index:40;}
+  .gear{
+    width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:rgba(15,23,42,.52);
+    display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s;
+  }
+  .gear:hover{background:rgba(15,23,42,.06);color:var(--ink);}
+  .gear svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .gear:hover svg{transform:rotate(45deg);}
+
+  /* ===== 弹层 ===== */
+  .modal{
+    position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+    background:rgba(15,23,42,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .modal.show{display:flex;}
+  .sheet{
+    width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 60px);overflow-y:auto;
+    border-radius:18px;padding:20px 22px 18px;background:rgba(250,251,255,.95);
+    box-shadow:0 40px 80px -30px rgba(10,6,40,.65),0 0 0 1px rgba(255,255,255,.7);
+    animation:winIn .3s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .sheet-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.2px;}
+  .sheet-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
+
+  .help-list{display:flex;flex-direction:column;gap:11px;}
+  .help-item{display:flex;flex-direction:column;gap:2px;}
+  .help-item b{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px;}
+  .help-item b::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);flex:none;}
+  .help-item p{margin:0;padding-left:11px;font-size:12px;color:var(--ink-2);line-height:1.65;}
+
+  .form{display:flex;flex-direction:column;gap:12px;}
+  .form label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--ink-3);}
+  .form input{
+    width:100%;border-radius:11px;border:1px solid rgba(15,23,42,.1);background:#fff;
+    padding:10px 12px;font:13.5px var(--sans);color:var(--ink);outline:none;
+  }
+  .form input:focus{border-color:rgba(47,123,255,.6);box-shadow:0 0 0 3px rgba(47,123,255,.14);}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;}
+  .swatch{
+    width:28px;height:28px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s;
+  }
+  .swatch:hover{transform:scale(1.08);}
+  .swatch.on{border-color:#fff;box-shadow:0 0 0 2px var(--blue),inset 0 1px 0 rgba(255,255,255,.35);}
+  .del-text{font-size:12.5px;color:var(--ink-2);line-height:1.7;}
+  .del-text b{color:var(--ink);}
+
+  .set-sec{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--ink-3);margin:14px 0 8px;}
+  .set-sec:first-of-type{margin-top:2px;}
+  .bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .bg-card{
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 6px 8px;border-radius:12px;
+    border:1.5px solid transparent;background:rgba(15,23,42,.035);cursor:pointer;font:inherit;
+    transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .bg-card:hover{background:rgba(15,23,42,.06);}
+  .bg-card.on{border-color:var(--blue);background:rgba(47,123,255,.06);box-shadow:0 0 0 3px rgba(47,123,255,.12);}
+  .bg-card .thumb{width:100%;height:46px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);}
+  .bg-card b{font-size:11px;font-weight:600;color:var(--ink-2);}
+  .th-aurora{background:radial-gradient(60% 80% at 20% 20%,#3b82f6,transparent 70%),radial-gradient(60% 70% at 85% 20%,#9b6bff,transparent 70%),radial-gradient(70% 80% at 80% 90%,#ff6b8b,transparent 70%),radial-gradient(60% 70% at 15% 90%,#ffb454,transparent 70%),#2b1a6e;}
+  .th-flow{background:radial-gradient(55% 65% at 25% 30%,#3b82f6,transparent 70%),radial-gradient(55% 65% at 75% 25%,#a855f7,transparent 70%),radial-gradient(65% 70% at 70% 85%,#fb7185,transparent 70%),radial-gradient(50% 60% at 20% 85%,#22d3ee,transparent 70%),#0b1030;}
+  .th-nebula{background:radial-gradient(55% 65% at 25% 35%,#10b981,transparent 70%),radial-gradient(55% 65% at 80% 25%,#6366f1,transparent 70%),radial-gradient(65% 70% at 65% 85%,#ec4899,transparent 70%),#050816;}
+  .th-video{background:linear-gradient(140deg,#111827,#1f2937);}
+  .set-hint{margin:8px 2px 0;font-size:11px;color:var(--ink-3);line-height:1.6;}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink);}
+  .switch{width:38px;height:22px;border-radius:999px;border:0;background:rgba(15,23,42,.16);position:relative;cursor:pointer;transition:background .18s;padding:0;flex:none;}
+  .switch::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s;}
+  .switch.on{background:var(--green);}
+  .switch.on::after{transform:translateX(16px);}
+
+  /* Toast */
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translateX(-50%) translateY(10px);z-index:99;
+    background:rgba(15,23,42,.86);color:#fff;padding:9px 18px;border-radius:999px;font-size:12.5px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  .vault-list::-webkit-scrollbar,.dev-list::-webkit-scrollbar{width:8px;}
+  .vault-list::-webkit-scrollbar-thumb,.dev-list::-webkit-scrollbar-thumb{
+    background:rgba(15,23,42,.14);border-radius:8px;border:2px solid transparent;background-clip:content-box;
+  }
+  .vault-list,.dev-list{scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.18) transparent;}
+</style>
+</head>
+<body data-bg="aurora">
+<!-- 背景层 -->
+<div class="bg" id="bg">
+  <canvas id="bgCanvas"></canvas>
+  <video id="bgVideo" muted loop playsinline></video>
+</div>
+
+<div class="win" id="win">
+  <!-- 顶部只保留 Windows 风格窗口控制 -->
+  <div class="titlebar">
+    <div class="tb-drag"></div>
+    <div class="wctrl">
+      <button class="wc" id="wcMin" title="最小化">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="wc" id="wcMax" title="最大化">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.2"/></svg>
+      </button>
+      <button class="wc close" id="wcClose" title="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- 左：保险库列表（增删改查） -->
+    <div class="main">
+      <div class="main-head">
+        <div class="brand-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="head-tx">
+          <b>保险库</b>
+          <span id="vaultCount">3 个保险库</span>
+        </div>
+      </div>
+
+      <div class="vault-list" id="vaultList"></div>
+
+      <button class="vault-new" id="newVault" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新建保险库
+      </button>
+    </div>
+
+    <!-- 右：扫描附近设备（默认收起，边缘探出） -->
+    <div class="edge-zone" id="edgeZone"></div>
+    <button class="edge-tab" id="edgeTab" type="button" title="扫描附近设备">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0114 0M8.2 15.7a5.4 5.4 0 017.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>扫描附近设备</span>
+    </button>
+
+    <div class="scan-drawer" id="drawer">
+      <div class="dev-head">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0114 0M8.2 15.7a5.4 5.4 0 017.6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+          附近的设备
+        </h2>
+        <button class="q-btn" id="helpBtn" type="button" title="这是什么？">?</button>
+        <span class="sp"></span>
+        <button class="icon-btn" id="refreshBtn" title="重新扫描">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 10-2.6 5.9M20 4.5V10h-5.5"/></svg>
+        </button>
+        <button class="icon-btn" id="drawerClose" title="收起">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div class="dev-list" id="devList">
+        <div class="dev-card">
+          <div class="dev-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.8 18.4h2.4"/></svg>
+          </div>
+          <div class="dev-meta">
+            <b>小米 25060RK16C</b>
+            <span><i></i>Android</span>
+          </div>
+          <button class="connect" id="connect" type="button">连接</button>
+        </div>
+      </div>
+
+      <div class="pair" id="pair">
+        <div class="who">正在连接 <b>小米 25060RK16C</b></div>
+        <div class="code">482 913</div>
+        <div class="wait"><i></i>等待手机端确认配对码…</div>
+        <div class="ops">
+          <button class="btn" id="cancelPair" type="button">取消连接</button>
+        </div>
+      </div>
+
+      <div class="drawer-foot">只走局域网或 USB，不经过服务器。</div>
+    </div>
+  </div>
+
+  <!-- 页脚栏：左下角齿轮（设置） -->
+  <div class="footerbar">
+    <button class="gear" id="gearBtn" title="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.2a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.2a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.2a1.7 1.7 0 001 1.5h.1a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.2a1.7 1.7 0 00-1.5 1z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- 新建 / 重命名保险库 -->
+<div class="modal" id="modalVault">
+  <div class="sheet" style="width:min(380px,calc(100vw - 40px));">
+    <div class="sheet-head"><h3 id="vaultModalTitle">新建保险库</h3><button class="icon-btn" id="closeVaultModal" type="button">✕</button></div>
+    <div class="form">
+      <label>保险库名称<input id="fVaultName" placeholder="例如：个人主力" maxlength="20"></label>
+      <label>图标颜色
+        <div class="swatches" id="swatches"></div>
+      </label>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="cancelVault" type="button">取消</button>
+      <button class="btn primary" id="saveVault" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认 -->
+<div class="modal" id="modalDel">
+  <div class="sheet" style="width:min(360px,calc(100vw - 40px));">
+    <div class="sheet-head"><h3>删除保险库</h3><button class="icon-btn" id="closeDel" type="button">✕</button></div>
+    <div class="del-text" id="delText">确定删除这个保险库吗？</div>
+    <div class="sheet-foot">
+      <button class="btn" id="cancelDel" type="button">取消</button>
+      <button class="btn danger" id="confirmDel" type="button">删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- 帮助弹层 -->
+<div class="modal" id="modalHelp">
+  <div class="sheet">
+    <div class="sheet-head"><h3>附近的设备</h3><button class="icon-btn" id="closeHelp" type="button">✕</button></div>
+    <div class="help-list">
+      <div class="help-item"><b>同一 WiFi</b><p>两台设备都打开松鼠，约 2 秒内会互相出现，不需要输入 IP 或扫码。</p></div>
+      <div class="help-item"><b>USB 数据线</b><p>不在同一个 WiFi 时，用数据线把手机和电脑连起来，同样能发现对方。</p></div>
+      <div class="help-item"><b>连接与配对</b><p>点「连接」后，对方会显示 6 位配对码，核对一致并确认，即建立一对一连接；同一时间只允许一台设备接入。</p></div>
+      <div class="help-item"><b>传输</b><p>连接后可以导入、导出或双向同步，数据是明文 JSON，只在这条一对一连接里传输。</p></div>
+      <div class="help-item"><b>入口</b><p>右侧面板默认收起：鼠标靠近窗口右边缘会探出「扫描附近设备」标签，点击即可展开。</p></div>
+    </div>
+    <div class="sheet-foot"><button class="btn primary" id="okHelp" type="button">知道了</button></div>
+  </div>
+</div>
+
+<!-- 设置弹层 -->
+<div class="modal" id="modalSet">
+  <div class="sheet" style="width:min(460px,calc(100vw - 40px));">
+    <div class="sheet-head"><h3>设置</h3><button class="icon-btn" id="closeSet" type="button">✕</button></div>
+
+    <div class="set-sec">登录页背景</div>
+    <div class="bg-grid">
+      <button class="bg-card" data-bg="aurora" type="button"><span class="thumb th-aurora"></span><b>默认渐变</b></button>
+      <button class="bg-card" data-bg="flow" type="button"><span class="thumb th-flow"></span><b>流光</b></button>
+      <button class="bg-card" data-bg="nebula" type="button"><span class="thumb th-nebula"></span><b>星云</b></button>
+      <button class="bg-card" data-bg="video" id="pickVideo" type="button"><span class="thumb th-video">▶</span><b>本地视频</b></button>
+    </div>
+    <p class="set-hint" id="videoHint">选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。</p>
+
+    <div class="set-sec">其他</div>
+    <div class="set-row">
+      <span>进入密码（仅门禁，不加密数据）</span>
+      <button class="switch" id="swPass" type="button" aria-pressed="false"></button>
+    </div>
+    <div class="set-row">
+      <span>开机自动启动</span>
+      <button class="switch" id="swAuto" type="button" aria-pressed="false"></button>
+    </div>
+
+    <div class="sheet-foot"><button class="btn primary" id="doneSet" type="button">完成</button></div>
+  </div>
+</div>
+
+<input type="file" id="videoFile" accept="video/*" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const win = $('win');
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+
+  /* ================= 图标 ================= */
+  const SVG = (p, sw) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+  const IC = {
+    pencil: SVG('<path d="M4 20l.8-4.2L16.3 4.3a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.2 19.2 4 20z"/><path d="M14.5 6.1l3.4 3.4"/>'),
+    trash: SVG('<path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2A2 2 0 009.3 21h5.4a2 2 0 002-1.8L17.5 7"/>')
+  };
+
+  /* ================= 保险库数据（原型演示） ================= */
+  const COLORS = [
+    'linear-gradient(150deg,#5aa0ff,#2f6bff 58%,#5b4bff)',
+    'linear-gradient(140deg,#818cf8,#6366f1)',
+    'linear-gradient(140deg,#34d399,#0d9488)',
+    'linear-gradient(140deg,#fb923c,#ea580c)',
+    'linear-gradient(140deg,#fb7185,#e11d48)',
+    'linear-gradient(140deg,#a78bfa,#7c3aed)'
+  ];
+
+  let vaults = [
+    { id: 'v1', name: '个人主力', color: COLORS[0], count: 23, updated: '2 天前更新' },
+    { id: 'v2', name: '工作', color: COLORS[1], count: 8, updated: '昨天更新' },
+    { id: 'v3', name: '测试库', color: COLORS[2], count: 4, updated: '1 周前更新' }
+  ];
+
+  function renderVaults() {
+    const list = $('vaultList');
+    $('vaultCount').textContent = vaults.length + ' 个保险库';
+    if (!vaults.length) {
+      list.innerHTML = '<div class="vault-empty">还没有保险库，点下面「新建保险库」开始</div>';
+      return;
+    }
+    list.innerHTML = vaults.map((v) => (
+      '<div class="vault-card" data-id="' + v.id + '">' +
+        '<div class="v-ic" style="background:' + v.color + '">' + v.name.slice(0, 1) + '</div>' +
+        '<div class="v-tx"><b>' + v.name + '</b><span>' + v.count + ' 个密码项 · ' + v.updated + '</span></div>' +
+        '<div class="v-ops">' +
+          '<button class="v-op" data-act="rename" title="重命名">' + IC.pencil + '</button>' +
+          '<button class="v-op danger" data-act="delete" title="删除">' + IC.trash + '</button>' +
+        '</div>' +
+        '<svg class="v-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
+      '</div>'
+    )).join('');
+
+    list.querySelectorAll('.vault-card').forEach((card) => {
+      const id = card.dataset.id;
+      card.addEventListener('click', (e) => {
+        const op = e.target.closest('.v-op');
+        if (op) {
+          e.stopPropagation();
+          if (op.dataset.act === 'rename') openVaultModal('rename', id);
+          if (op.dataset.act === 'delete') openDelModal(id);
+          return;
+        }
+        location.href = '02-vault.html';
+      });
+    });
+  }
+
+  /* ================= 新建 / 重命名保险库 ================= */
+  let editingId = null;
+  let pickedColor = COLORS[0];
+
+  function renderSwatches() {
+    $('swatches').innerHTML = COLORS.map((c) =>
+      '<button class="swatch' + (c === pickedColor ? ' on' : '') + '" type="button" data-c="' + c + '" style="background:' + c + '"></button>'
+    ).join('');
+    $('swatches').querySelectorAll('.swatch').forEach((s) => {
+      s.addEventListener('click', () => { pickedColor = s.dataset.c; renderSwatches(); });
+    });
+  }
+
+  function openVaultModal(mode, id) {
+    editingId = mode === 'rename' ? id : null;
+    $('vaultModalTitle').textContent = mode === 'rename' ? '重命名保险库' : '新建保险库';
+    if (mode === 'rename') {
+      const v = vaults.find((x) => x.id === id);
+      $('fVaultName').value = v ? v.name : '';
+      pickedColor = v ? v.color : COLORS[0];
+    } else {
+      $('fVaultName').value = '';
+      pickedColor = COLORS[vaults.length % COLORS.length];
+    }
+    renderSwatches();
+    $('modalVault').classList.add('show');
+    setTimeout(() => $('fVaultName').focus(), 60);
+  }
+
+  function saveVault() {
+    const name = $('fVaultName').value.trim();
+    if (!name) { toast('请输入保险库名称'); $('fVaultName').focus(); return; }
+    if (editingId) {
+      const v = vaults.find((x) => x.id === editingId);
+      if (v) { v.name = name; v.color = pickedColor; }
+      toast('已重命名');
+    } else {
+      vaults.push({ id: 'v' + Date.now(), name, color: pickedColor, count: 0, updated: '刚刚创建' });
+      toast('已创建保险库「' + name + '」');
+    }
+    $('modalVault').classList.remove('show');
+    renderVaults();
+  }
+
+  $('newVault').addEventListener('click', () => openVaultModal('new'));
+  $('closeVaultModal').addEventListener('click', () => $('modalVault').classList.remove('show'));
+  $('cancelVault').addEventListener('click', () => $('modalVault').classList.remove('show'));
+  $('saveVault').addEventListener('click', saveVault);
+  $('fVaultName').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveVault(); });
+
+  /* ================= 删除保险库 ================= */
+  let deletingId = null;
+  function openDelModal(id) {
+    deletingId = id;
+    const v = vaults.find((x) => x.id === id);
+    if (!v) return;
+    $('delText').innerHTML = '确定删除保险库 <b>' + v.name + '</b> 吗？<br>里面的 <b>' + v.count + ' 个密码项</b>会一起删除，且无法恢复。';
+    $('modalDel').classList.add('show');
+  }
+  $('closeDel').addEventListener('click', () => $('modalDel').classList.remove('show'));
+  $('cancelDel').addEventListener('click', () => $('modalDel').classList.remove('show'));
+  $('confirmDel').addEventListener('click', () => {
+    vaults = vaults.filter((x) => x.id !== deletingId);
+    $('modalDel').classList.remove('show');
+    renderVaults();
+    toast('已删除保险库');
+  });
+
+  /* ================= 右侧抽屉：扫描附近设备 ================= */
+  const edgeZone = $('edgeZone');
+  let leaveTimer = 0;
+
+  function peekOn() { clearTimeout(leaveTimer); win.classList.add('edge-peek'); }
+  function peekOff() { leaveTimer = setTimeout(() => win.classList.remove('edge-peek'), 260); }
+
+  edgeZone.addEventListener('mouseenter', peekOn);
+  edgeZone.addEventListener('mouseleave', peekOff);
+  $('edgeTab').addEventListener('mouseenter', peekOn);
+  $('edgeTab').addEventListener('mouseleave', peekOff);
+
+  $('edgeTab').addEventListener('click', () => {
+    win.classList.add('drawer-open');
+    win.classList.remove('edge-peek');
+  });
+  $('drawerClose').addEventListener('click', () => win.classList.remove('drawer-open'));
+
+  $('refreshBtn').addEventListener('click', () => {
+    const b = $('refreshBtn');
+    b.style.transition = 'transform .6s';
+    b.style.transform = 'rotate(360deg)';
+    setTimeout(() => { b.style.transition = ''; b.style.transform = ''; toast('已重新扫描附近设备'); }, 650);
+  });
+
+  /* 配对流程 */
+  const pair = $('pair'), devList = $('devList');
+  $('connect').addEventListener('click', () => {
+    devList.style.display = 'none';
+    pair.classList.add('show');
+  });
+  $('cancelPair').addEventListener('click', () => {
+    pair.classList.remove('show');
+    devList.style.display = '';
+  });
+
+  /* ================= 弹层开关 ================= */
+  function openModal(id) { $(id).classList.add('show'); }
+  function closeModal(id) { $(id).classList.remove('show'); }
+
+  $('helpBtn').addEventListener('click', () => openModal('modalHelp'));
+  $('closeHelp').addEventListener('click', () => closeModal('modalHelp'));
+  $('okHelp').addEventListener('click', () => closeModal('modalHelp'));
+
+  $('gearBtn').addEventListener('click', () => openModal('modalSet'));
+  $('closeSet').addEventListener('click', () => closeModal('modalSet'));
+  $('doneSet').addEventListener('click', () => closeModal('modalSet'));
+
+  ['modalHelp', 'modalSet', 'modalVault', 'modalDel'].forEach((mid) => {
+    $(mid).addEventListener('click', (e) => { if (e.target === $(mid)) closeModal(mid); });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    ['modalHelp', 'modalSet', 'modalVault', 'modalDel'].forEach(closeModal);
+    win.classList.remove('drawer-open');
+  });
+
+  /* ================= 窗口控制（原型演示） ================= */
+  $('wcMin').addEventListener('click', () => toast('最小化（原型演示）'));
+  $('wcMax').addEventListener('click', () => toast('最大化 / 还原（原型演示）'));
+  $('wcClose').addEventListener('click', () => toast('关闭窗口（原型演示）'));
+
+  /* ================= 背景系统 ================= */
+  const canvas = $('bgCanvas'), ctx = canvas.getContext('2d');
+  const video = $('bgVideo');
+  let animId = 0;
+
+  const PALETTES = {
+    flow: {
+      base: '#0b1030',
+      blobs: [[59, 130, 246], [155, 107, 255], [255, 107, 139], [255, 180, 84], [34, 211, 238]]
+    },
+    nebula: {
+      base: '#050816',
+      blobs: [[16, 185, 129], [99, 102, 241], [236, 72, 153], [59, 130, 246], [45, 212, 191]]
+    }
+  };
+
+  function sizeCanvas() {
+    canvas.width = Math.round(window.innerWidth * 0.62);
+    canvas.height = Math.round(window.innerHeight * 0.62);
+  }
+
+  function drawBg(ts) {
+    const p = PALETTES[document.body.dataset.bg];
+    if (!p) return;
+    const W = canvas.width, H = canvas.height, t = ts / 1000;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = p.base;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < p.blobs.length; i++) {
+      const c = p.blobs[i];
+      const cx = W * (0.5 + 0.4 * Math.sin(t * 0.07 + i * 1.7));
+      const cy = H * (0.5 + 0.38 * Math.cos(t * 0.055 + i * 2.3));
+      const rad = Math.max(W, H) * (0.34 + 0.08 * Math.sin(t * 0.11 + i));
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.8)');
+      g.addColorStop(0.55, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0.3)');
+      g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+    animId = requestAnimationFrame(drawBg);
+  }
+
+  function applyBg(mode) {
+    cancelAnimationFrame(animId);
+    document.body.dataset.bg = mode;
+    document.querySelectorAll('.bg-card').forEach((b) => b.classList.toggle('on', b.dataset.bg === mode));
+    if (PALETTES[mode]) {
+      sizeCanvas();
+      animId = requestAnimationFrame(drawBg);
+    }
+    if (mode === 'video') {
+      if (video.src) { video.play().catch(() => {}); }
+      else { $('videoHint').textContent = '还没选视频：点「本地视频」选一个 mp4 / webm 文件，静音循环播放。'; }
+    }
+    try { localStorage.setItem('nima.bg', mode); } catch (_) {}
+  }
+
+  document.querySelectorAll('.bg-card').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (b.dataset.bg === 'video') { $('videoFile').click(); return; }
+      applyBg(b.dataset.bg);
+    });
+  });
+
+  $('videoFile').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    video.src = URL.createObjectURL(f);
+    video.loop = true;
+    video.muted = true;
+    applyBg('video');
+    video.play().catch(() => {});
+    $('videoHint').textContent = '当前视频：' + f.name + '（本地循环播放，不上传）';
+    toast('已切换为视频背景');
+  });
+
+  window.addEventListener('resize', () => {
+    if (PALETTES[document.body.dataset.bg]) sizeCanvas();
+  });
+
+  $('swAuto').addEventListener('click', () => {
+    const on = $('swAuto').classList.toggle('on');
+    $('swAuto').setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $('swPass').addEventListener('click', () => {
+    const on = $('swPass').classList.toggle('on');
+    $('swPass').setAttribute('aria-pressed', on ? 'true' : 'false');
+    toast(on ? '已开启进入密码（原型演示）' : '已关闭进入密码（原型演示）');
+  });
+
+  let saved = 'aurora';
+  try { saved = localStorage.getItem('nima.bg') || 'aurora'; } catch (_) {}
+  if (saved === 'video') saved = 'aurora';
+  applyBg(saved);
+
+  /* ================= 启动 ================= */
+  renderVaults();
+})();
+</script>
+</body>
+</html>
