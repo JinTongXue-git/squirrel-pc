@@ -1,0 +1,5 @@
+{
+  "id": "BIOME",
+  "command": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\node_modules\\@biomejs\\cli-win32-x64\\biome.exe check src --max-diagnostics=100",
+  "exitCode": 1
+}

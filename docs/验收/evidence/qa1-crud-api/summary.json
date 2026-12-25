@@ -1,0 +1,7 @@
+{
+  "suite": "qa1-crud-api",
+  "total": 19,
+  "pass": 11,
+  "fail": 8,
+  "realDataUnchanged": true
+}

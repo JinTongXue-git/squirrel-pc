@@ -1,0 +1,193 @@
+{
+  "passCount": 5,
+  "total": 13,
+  "checks": [
+    {
+      "group": "A-版本链",
+      "name": "API 新建产生 source=create/api 节点与版本回滚追加 rollback 节点",
+      "pass": true,
+      "detail": {
+        "chainLen": 4,
+        "sources": [
+          "create",
+          "api",
+          "api",
+          "rollback"
+        ],
+        "afterRollbackAccount": "first@a.com",
+        "afterRollbackPasswordMatchesV1": true,
+        "uiNodesBefore": 3
+      },
+      "time": "2026-12-25T15:24:44.903Z"
+    },
+    {
+      "group": "A-版本链",
+      "name": "详情与版本弹层字段行类名（核查是否有差异高亮类）",
+      "pass": true,
+      "detail": {
+        "rowClasses": [
+          "row",
+          "row",
+          "row"
+        ]
+      },
+      "time": "2026-12-25T15:24:44.904Z"
+    },
+    {
+      "group": "B-快捷键",
+      "name": "Ctrl+K 聚焦搜索框（03 §8）",
+      "pass": false,
+      "detail": {
+        "tag": "BODY",
+        "ph": "",
+        "cls": ""
+      },
+      "time": "2026-12-25T15:24:46.801Z"
+    },
+    {
+      "group": "B-快捷键",
+      "name": "Ctrl+N 打开新建密码项弹层（03 §8）",
+      "pass": false,
+      "detail": {
+        "opened": false
+      },
+      "time": "2026-12-25T15:24:47.019Z"
+    },
+    {
+      "group": "B-搜索",
+      "name": "跨分类搜索命中标题与账号/官网（03 §7）",
+      "pass": false,
+      "detail": {
+        "currentCat": "甲类",
+        "items": [
+          "B B苹果 user1 刚刚"
+        ]
+      },
+      "time": "2026-12-25T15:24:47.530Z"
+    },
+    {
+      "group": "B-排序",
+      "name": "点击排序按钮可切换按标题排序（03 §3）",
+      "pass": false,
+      "detail": {
+        "orderBefore": [
+          "ZZZ标题",
+          "AAA标题"
+        ],
+        "orderAfter": [
+          "ZZZ标题",
+          "AAA标题"
+        ],
+        "toast": "已按更新时间排序"
+      },
+      "time": "2026-12-25T15:24:50.841Z"
+    },
+    {
+      "group": "C-弹层键盘",
+      "name": "Esc 关闭编辑弹层（03 §8）",
+      "pass": false,
+      "detail": {
+        "modalOpenAfterEsc": true
+      },
+      "time": "2026-12-25T15:24:52.730Z"
+    },
+    {
+      "group": "C-弹层键盘",
+      "name": "焦点陷阱不逃逸到背景（Tab 20 步检查）",
+      "pass": false,
+      "detail": {
+        "firstEscapeInfo": {
+          "escapedAfterTabs": 9,
+          "active": "<button class=\"wc\" type=\"button\" title=\"最小化\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width="
+        },
+        "roleDialogCount": 0
+      },
+      "time": "2026-12-25T15:24:52.730Z"
+    },
+    {
+      "group": "C-抽屉键盘",
+      "name": "Esc 收起右侧扫描抽屉（02 §2.2）",
+      "pass": false,
+      "detail": {
+        "drawerOpenBefore": true,
+        "drawerOpenAfterEsc": true
+      },
+      "time": "2026-12-25T15:25:00.439Z"
+    },
+    {
+      "group": "C-详情键盘",
+      "name": "Esc 关闭详情面板（03 §8）",
+      "pass": false,
+      "detail": {
+        "detailStillOpenAfterEsc": true
+      },
+      "time": "2026-12-25T15:25:00.439Z"
+    },
+    {
+      "group": "D-设备心跳",
+      "name": "10 秒无心跳移除设备、持续心跳保留（02 §2.2）",
+      "pass": true,
+      "detail": {
+        "offlineRemoved": true,
+        "onlineKept": true
+      },
+      "time": "2026-12-25T15:25:12.949Z"
+    },
+    {
+      "group": "D-边缘peek",
+      "name": "右边缘 26px 悬停探出竖标签、移开 0.26s 缩回（02 §2.2）",
+      "pass": true,
+      "detail": {
+        "peekDiag": {
+          "zone": {
+            "x": 1255.3333740234375,
+            "y": 36,
+            "w": 26,
+            "h": 640
+          },
+          "tab": {
+            "x": 1255.3333740234375,
+            "y": 302.5,
+            "w": 50.5,
+            "h": 107
+          },
+          "hitAtZoneCenter": "",
+          "hitAtTabCenter": ""
+        },
+        "peekAfterZoneMove": {
+          "cls": "body edge-peek",
+          "events": [
+            "main",
+            "edge-tab",
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]"
+          ]
+        },
+        "peekAfterTabMove": {
+          "cls": "body edge-peek",
+          "events": [
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]",
+            "[object SVGAnimatedString]",
+            "edge-tab",
+            "SPAN"
+          ]
+        },
+        "peekAfterLeave": "body"
+      },
+      "time": "2026-12-25T15:25:16.357Z"
+    },
+    {
+      "group": "E-备份目录",
+      "name": "写前备份文件确实存在且可读（保存 20 份）",
+      "pass": true,
+      "detail": {
+        "backupsCount": 9
+      },
+      "time": "2026-12-25T15:25:16.358Z"
+    }
+  ]
+}

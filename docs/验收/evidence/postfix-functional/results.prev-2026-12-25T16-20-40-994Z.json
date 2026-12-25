@@ -1,0 +1,315 @@
+{
+  "suite": "postfix-functional",
+  "runId": "postfix-functional-2026-12-25T16-14-49-514Z",
+  "updatedAt": "2026-12-25T16:15:00.302Z",
+  "results": [
+    {
+      "id": "F-01",
+      "title": "晨雾底色、创建保险库、卡片显示「N 个密码项」与删除确认写明数量",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:50.169Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createVaultUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:47:3)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:111:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:109:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-01.png",
+        "sha256": "f00bbe3487862bc3f45ff41bdff3d4903ce9fe2342e8ebcb3a83a518000fccfb",
+        "bytes": 29284
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。\n新建保险库\n库\n头像 / Logo\n可选内置 Logo、松鼠 Logo，或上传图片裁剪压缩\n上传图片\n松鼠密码\n钉钉\nQQ\n飞书\n京东\n抖音\n知乎\n闲鱼\n微信\nSteam\nGitHub\n哔哩哔哩\n百度\n淘宝\n支付宝\n微博\nApple\nGoogle\n微软\n亚马逊\nNotion\nEpic\nDocker\nSpotify\n网易云\nChatGPT\n保险库名称\n图标颜色（未选头像时的字母底色）\n取消\n保存",
+      "durationMs": 920,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-02",
+      "title": "分类创建、键盘可达 .cat-edit、分类排序上移/下移真实生效",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:51.090Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.vault-body')\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.vault-body')\u001b[22m\n\n    at suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa-postfix-func.mjs:144:39)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:141:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-02.png",
+        "sha256": "cc1709eda06a918aff06515fe5869aac3fc4474ce8c50f91316a809b85989760",
+        "bytes": 35527
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 4585,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-03",
+      "title": "密码表单默认掩码、显隐眼睛、20 位强密码生成器、复制按钮与自动清剪贴板",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:55.676Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "表单密码默认应为 type=password 掩码（非明文）：期望 \"password\"，实际 undefined",
+        "expected": "password",
+        "stack": "CheckError: 表单密码默认应为 type=password 掩码（非明文）：期望 \"password\"，实际 undefined\n    at assertEq (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:31:22)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:186:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:178:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-03.png",
+        "sha256": "b22e23bf196d84645e9e9e7c610fc1e60bcf1ce97ac9404c5e3fedd15798326c",
+        "bytes": 35542
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 408,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-04",
+      "title": "官网「复制」与「跳转」按钮并存，跳转走 http(s) 协议白名单",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:56.084Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "官网行应同时存在复制与跳转按钮：{\"copyUrl\":false,\"jumpUrl\":false}",
+        "stack": "CheckError: 官网行应同时存在复制与跳转按钮：{\"copyUrl\":false,\"jumpUrl\":false}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:245:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:237:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-04.png",
+        "sha256": "d5452d85b88f289e72c34d05e32564922230a3648435be3d4961ecef7709d89c",
+        "bytes": 35516
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 395,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-05",
+      "title": "Ctrl+K 聚焦搜索、输入关键词跨分类搜索、排序按钮真实改变顺序（初测 G-12/G-06 转 PASS）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:56.480Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「分类名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「分类名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createEntryUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:73:5)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:273:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:265:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-05.png",
+        "sha256": "781a57a92133609f8cce676a856bad65a855d3b63b54e9576604ad0d5282bb36",
+        "bytes": 35555
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 753,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-06",
+      "title": "历史版本预览弹层：默认掩码、显隐、复制、中文改动标签与行高亮、回滚生效（初测 G-03 转 PASS）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:57.233Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「备注」未找到/未能填写",
+        "stack": "CheckError: 表单字段「备注」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:329:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:319:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-06.png",
+        "sha256": "7409f0f1ac04a2ea606b3e58399ecf2a7f2efaab3a8279857c271a7bc883c919",
+        "bytes": 35500
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 603,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-07",
+      "title": "回收站完整闭环：删除进回收站 → 恢复 → 再删彻底删除（清版本链） → 清空回收站（初测 G-04 转 PASS）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:57.837Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「分类名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「分类名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createEntryUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:73:5)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:377:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:375:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-07.png",
+        "sha256": "39ba817c13cc69f97ceb12865122b397da933bbaf6e9f6c2b314116135ba0a66",
+        "bytes": 35529
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 556,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-08",
+      "title": "弹窗栈管理：Esc 只关最上层、Tab 焦点陷阱不逃逸、设置密码掩码、无叠弹窗卡死",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:58.393Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "设置进入密码输入框应默认掩码：{\"exists\":false,\"type\":null}",
+        "stack": "CheckError: 设置进入密码输入框应默认掩码：{\"exists\":false,\"type\":null}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:486:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:470:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-08.png",
+        "sha256": "1fa5cc3cb82d2c613f5534c22911019e94ed9e52e8adc7b958b5f514ba544fab",
+        "bytes": 41265
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。\n设置\n登录页背景\n默认渐变\n流光\n星云\n▶\n本地视频\n\n选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。\n\n其他\n进入密码（仅门禁，不加密数据）\n开机自动启动\n完成",
+      "durationMs": 531,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-09",
+      "title": "空态按钮可用、「更多」按钮打开分类切换且无占位 toast",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:58.925Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "点「更多」应打开真实编辑/分类弹层",
+        "stack": "CheckError: 点「更多」应打开真实编辑/分类弹层\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:572:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:561:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-09.png",
+        "sha256": "c4b0991432bc5d90c2dc3668d92ead1b49f8510fccbc9d8e45f3c412914da224",
+        "bytes": 35509
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 619,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-10",
+      "title": "头像：内置 Logo 与自定义图片裁剪极限压缩（≤12KB JPEG）与目标精确写入",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:59.544Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "自定义头像裁剪压缩失败：{\"error\":\"Error: Error invoking remote method 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\"}",
+        "stack": "CheckError: 自定义头像裁剪压缩失败：{\"error\":\"Error: Error invoking remote method 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\"}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:633:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:617:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-10.png",
+        "sha256": "e72969be859c73c2efbdd18a39a217a049cb4206731fc8e4ae1e8e1e27fd28c5",
+        "bytes": 35512
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798215299593,
+            "s": "Error occurred in handler for 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\n    at validateCropParams (D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:1599:86)\n    at applyAvatarProcess (D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:1609:2)\n    at D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:2294:18\n    at D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:2268:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 251,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    },
+    {
+      "id": "F-11",
+      "title": "进入密码门禁：设置密码掩码、错误密码拒绝、正确密码放行、自启写注册表被夹具拦截不外溢",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:14:59.796Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "点击设置进入密码按钮失败：{\"clicked\":null}",
+        "stack": "CheckError: 点击设置进入密码按钮失败：{\"clicked\":null}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:661:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:650:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional\\FAIL-F-11.png",
+        "sha256": "74884179d90d127fe7477018738a3698851043289c10330542c0e12e45832b23",
+        "bytes": 41261
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798215299593,
+            "s": "Error occurred in handler for 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\n    at validateCropParams (D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:1599:86)\n    at applyAvatarProcess (D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:1609:2)\n    at D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:2294:18\n    at D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\out\\main\\index.js:2268:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。\n设置\n登录页背景\n默认渐变\n流光\n星云\n▶\n本地视频\n\n选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。\n\n其他\n进入密码（仅门禁，不加密数据）\n开机自动启动\n完成",
+      "durationMs": 506,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-functional"
+    }
+  ]
+}

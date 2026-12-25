@@ -1,0 +1,41 @@
+{
+  "sec01EdgeDefaultArgs": {
+    "exportStatus": 200,
+    "exportBodyHasSecret": true,
+    "postStatus": 200,
+    "browserVersion": "159.0.4402.78",
+    "note": "真实 Microsoft Edge 默认参数（未传任何 --disable-features），源 http://127.0.0.1:52058 跨源访问 API http://127.0.0.1:38470"
+  },
+  "fwdSlash": {
+    "encodedSegment": "..%2F..%2Ffwd_slash_escape_dir",
+    "httpStatus": 200,
+    "computedFwd": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\tmp\\sec-followup-1798212567201\\fwd_slash_escape_dir",
+    "vaultJsonExists": true,
+    "versionsJsonExists": false,
+    "insideSandbox": true,
+    "outsideUserData": true
+  },
+  "sec07VideoProtocol": {
+    "videoUrl": "nima-video://local/?path=D%3A%5Cprogramdata%5C%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4%5CPC%E9%AA%8C%E6%94%B6%5Ctmp%5Csec-followup-1798212567201%5Cvideo_canary_content.txt",
+    "mainFetch": {
+      "ok": true,
+      "status": 200,
+      "headers": {
+        "content-type": "text/plain",
+        "last-modified": "Fri, 25 Dec 2026 15:29:28 GMT"
+      },
+      "bodyStart": "CANARY_FOR_PROTOCOL_HANDLER_8880.2103453708961166",
+      "hasCanary": true
+    },
+    "rendererVideo": {
+      "evt": "error",
+      "errorCode": 4,
+      "networkState": 3,
+      "readyState": 0
+    },
+    "mainFetchHasExactCanary": true
+  },
+  "sec07DummyMp4": {
+    "status": 200
+  }
+}

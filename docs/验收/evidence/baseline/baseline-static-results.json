@@ -1,0 +1,137 @@
+{
+  "businessSourceSha256": [
+    {
+      "path": "src\\global.d.ts",
+      "sha256": "20159EB4AEA2F72ACD7B63F205BB4B531E0E0560CDF95EF1C585AC07046679B9"
+    },
+    {
+      "path": "src\\main\\api.ts",
+      "sha256": "EE2B98ED871F9974E50DFF1F57E516FDD38CB39C8EA5462D60B387394069F6CA"
+    },
+    {
+      "path": "src\\main\\index.ts",
+      "sha256": "11B44B9336BD284DC3DBB89D1A4CD1AA5121FE4FBB4647A11A050AB6C0ACDADE"
+    },
+    {
+      "path": "src\\main\\ipc.ts",
+      "sha256": "97A278504C1C3C78EB4BA3C963026D16A784E3C452A049B00C709779AA4566DA"
+    },
+    {
+      "path": "src\\main\\merge.test.ts",
+      "sha256": "E41D68204E0F3935C9799B3D65D2E0B36A87186BC3AB7A9834DF02BFFDA1D109"
+    },
+    {
+      "path": "src\\main\\merge.ts",
+      "sha256": "099DC0AEE12BDF4559ECA66EAD968969DBBB43495910D590F3967879DB943A4C"
+    },
+    {
+      "path": "src\\main\\service.test.ts",
+      "sha256": "439C25CF1A9C2A9709E6E581FE396D12231BA878F52064354FE868F30F6367A9"
+    },
+    {
+      "path": "src\\main\\service.ts",
+      "sha256": "20BD9CB72933729C68CDFE579931629EF0FF5127853B6C18A3B8B8E3DA5F5565"
+    },
+    {
+      "path": "src\\main\\store.ts",
+      "sha256": "E8D1949B64B3898C4F920A03B841D67C9E1EF2B91D279AA3F6F5BC8EF3E51FA2"
+    },
+    {
+      "path": "src\\main\\sync.ts",
+      "sha256": "ECC778A0EDCA7079FA7D7A8B755700A4285553A792DCB7965BF13BCD15282982"
+    },
+    {
+      "path": "src\\main\\window.ts",
+      "sha256": "FF9E58FC5543F5561233860DE5D2648F7C83A4DC4B53D7E4E0F506066658CC2F"
+    },
+    {
+      "path": "src\\preload\\index.d.ts",
+      "sha256": "CF3E3268F0E7CDA8B04163ECCBEC940583320BA12AE0972D375822F78033E945"
+    },
+    {
+      "path": "src\\preload\\index.ts",
+      "sha256": "CB2FF6FFBA648D9F693A33E444052238498AF7267378FF93CF17A4B827A27438"
+    },
+    {
+      "path": "src\\renderer\\index.html",
+      "sha256": "BA8EF7FE2C660D0FDAC5F5CAA25FB24B0ED1AC8A40DDCDAF61C45C863F8688DD"
+    },
+    {
+      "path": "src\\renderer\\src\\App.tsx",
+      "sha256": "E6B4C2FF6E967185947D7D3C1B192AACC56ECC355949AD4B3D4F2D84553C39FA"
+    },
+    {
+      "path": "src\\renderer\\src\\icons.tsx",
+      "sha256": "A1096028913346A1A89FA0A65CB5F5733BD619F1DA72407B845B0D8DF51F56F9"
+    },
+    {
+      "path": "src\\renderer\\src\\main.tsx",
+      "sha256": "A1563F03184B540C90910CBAA0E1139E302AA7F447F938533D21CA572FEF9A61"
+    },
+    {
+      "path": "src\\renderer\\src\\styles.css",
+      "sha256": "289E94E26C512EE151F0F3C7CD1C0198FDC54DE6AB82882876DA3470E9ABA3BA"
+    },
+    {
+      "path": "src\\renderer\\src\\utils.ts",
+      "sha256": "14810770DFE504428985A7810F072E8ED8B5E584BC7EAB1D0E39C48A42CA2437"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\Background.tsx",
+      "sha256": "D3D075200EB0FDE689FD6DD2C4D9110FBAD17CAAC7EF768AF70E230F28332B4B"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\Modal.tsx",
+      "sha256": "C43DEAC7DEA28F62D95A6CF68A4E1E4192540CC20194C31AC31FFA27713E15D3"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\SettingsModal.tsx",
+      "sha256": "30741067CD9E3E3F0E0F31EDF258AD5CDCEA3626F778F77E864E5B8EC458FE22"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\WindowControls.tsx",
+      "sha256": "0C9D797F66F598EEC6205D4972BA5B201D43554C47BD1C247CAD536C4281BD13"
+    },
+    {
+      "path": "src\\renderer\\src\\pages\\VaultPage.tsx",
+      "sha256": "15FBFA1F6AABAF0A4F96390F96AE81A0730EA4FFF235E8565E1A5E8BDD301B79"
+    },
+    {
+      "path": "src\\renderer\\src\\pages\\VaultsPage.tsx",
+      "sha256": "E7E76BDB63B52240DCCECDD942A8438784E3A903D97605E5A5D8F79590FF5550"
+    },
+    {
+      "path": "src\\shared\\types.ts",
+      "sha256": "9C202000DF4D1B7A7E5237BAF3477D6D00C2203075100A06091C6A27539B5C24"
+    }
+  ],
+  "results": [
+    {
+      "id": "TSC",
+      "command": "node node_modules\\typescript\\bin\\tsc --noEmit -p tsconfig.json",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc",
+      "exitCode": 0,
+      "started": "2026-12-25T22:50:34.6335549+08:00",
+      "ended": "2026-12-25T22:50:34.8970984+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\baseline-TSC.log"
+    },
+    {
+      "id": "VITEST",
+      "command": "node node_modules\\vitest\\vitest.mjs run",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc",
+      "exitCode": 0,
+      "started": "2026-12-25T22:50:34.9017216+08:00",
+      "ended": "2026-12-25T22:50:35.8654402+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\baseline-VITEST.log"
+    },
+    {
+      "id": "BUILD",
+      "command": "node node_modules\\electron-vite\\bin\\electron-vite.js build",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc",
+      "exitCode": 0,
+      "started": "2026-12-25T22:50:35.8664218+08:00",
+      "ended": "2026-12-25T22:50:36.4546173+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\baseline-BUILD.log"
+    }
+  ]
+}

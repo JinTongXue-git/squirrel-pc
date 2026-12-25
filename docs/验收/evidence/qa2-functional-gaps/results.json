@@ -1,0 +1,590 @@
+{
+  "suite": "qa2-functional-gaps",
+  "runId": "qa2-functional-gaps-2026-12-25T15-20-24-985Z",
+  "updatedAt": "2026-12-25T15:22:57.552Z",
+  "results": [
+    {
+      "id": "G-01",
+      "title": "复制密码后 30 秒自动清剪贴板（全程不碰剪贴板的干净 PoC）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:20:25.648Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §8 要求复制密码 30 秒后自动清除剪贴板（期间无任何剪贴板操作），实际 32 秒后剪贴板仍为密码明文：\"REAL_SECRET_DoNotKeep_99\"；当时 toast 为「已复制密码，30 秒后自动清除（原型提示）」",
+        "expected": "剪贴板为空",
+        "actual": {
+          "after32": "REAL_SECRET_DoNotKeep_99",
+          "toast": "已复制密码，30 秒后自动清除（原型提示）"
+        },
+        "stack": "CheckError: 契约 03 §8 要求复制密码 30 秒后自动清除剪贴板（期间无任何剪贴板操作），实际 32 秒后剪贴板仍为密码明文：\"REAL_SECRET_DoNotKeep_99\"；当时 toast 为「已复制密码，30 秒后自动清除（原型提示）」\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:117:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:104:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-01.png",
+        "sha256": "69aa09afa0ae11ea558a7f783b1024d5d10425e26692c9a7225b2d6e1b10a820",
+        "bytes": 52734
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "剪\n剪贴库13mx\n1 个分类 · 1 个密码项\n分类\nC\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nC1 项\n⌘K\n剪\n剪贴真实测试\nu\n刚刚\n剪\n剪贴真实测试\n\n无官网 · 刚刚更新\n\n编辑\n账号\nu\n密码\n••••••••••••••\n官网\n—\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份",
+      "durationMs": 36529,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-02",
+      "title": "复制账号/官网/二级密码均一键复制且有「已复制」反馈",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:02.178Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "部分复制按钮缺失或复制结果/提示不符：{\"acc\":{\"exists\":true,\"clip\":\"copy_acc@qq.com\",\"toast\":\"已复制账号\",\"ok\":true},\"pw\":{\"exists\":true,\"clip\":\"p123\",\"toast\":\"已复制密码，30 秒后自动清除（原型提示）\",\"ok\":true},\"url\":{\"exists\":false,\"clip\":null,\"toast\":\"\",\"ok\":false},\"sec\":{\"exists\":true,\"clip\":\"999888\",\"toast\":\"已复制二级密码，30 秒后自动清除（原型提示）\",\"ok\":true}}（详情可用按钮 title：最小化,最大化,关闭,新建分类,本地 API 状态,按更新时间排序,新建密码项,更多,复制账号,显示 / 隐藏,复制密码,打开官网,显示 / 隐藏,复制二级密码,创建 · 2026/12/25 23:21:04）",
+        "expected": "4 项均可一键复制且 toast 含已复制",
+        "actual": {
+          "acc": {
+            "exists": true,
+            "clip": "copy_acc@qq.com",
+            "toast": "已复制账号",
+            "ok": true
+          },
+          "pw": {
+            "exists": true,
+            "clip": "p123",
+            "toast": "已复制密码，30 秒后自动清除（原型提示）",
+            "ok": true
+          },
+          "url": {
+            "exists": false,
+            "clip": null,
+            "toast": "",
+            "ok": false
+          },
+          "sec": {
+            "exists": true,
+            "clip": "999888",
+            "toast": "已复制二级密码，30 秒后自动清除（原型提示）",
+            "ok": true
+          }
+        },
+        "stack": "CheckError: 部分复制按钮缺失或复制结果/提示不符：{\"acc\":{\"exists\":true,\"clip\":\"copy_acc@qq.com\",\"toast\":\"已复制账号\",\"ok\":true},\"pw\":{\"exists\":true,\"clip\":\"p123\",\"toast\":\"已复制密码，30 秒后自动清除（原型提示）\",\"ok\":true},\"url\":{\"exists\":false,\"clip\":null,\"toast\":\"\",\"ok\":false},\"sec\":{\"exists\":true,\"clip\":\"999888\",\"toast\":\"已复制二级密码，30 秒后自动清除（原型提示）\",\"ok\":true}}（详情可用按钮 title：最小化,最大化,关闭,新建分类,本地 API 状态,按更新时间排序,新建密码项,更多,复制账号,显示 / 隐藏,复制密码,打开官网,显示 / 隐藏,复制二级密码,创建 · 2026/12/25 23:21:04）\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:144:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:121:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-02.png",
+        "sha256": "fe2bffec5b8ee389517d278b3072139c37ac3000f1aed446e70b059749810dc2",
+        "bytes": 60530
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "复\n复制库2iuj\n1 个分类 · 1 个密码项\n分类\nC\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nC1 项\n⌘K\n复\n复制项\ncopy_acc@qq.com\n刚刚\n复\n复制项\n\nexample.com · 刚刚更新\n\n编辑\n账号\ncopy_acc@qq.com\n密码\n••••••••\n官网\nexample.com\n二级密码\n••••••\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已复制二级密码，30 秒后自动清除（原型提示）",
+      "durationMs": 4229,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-03",
+      "title": "版本链：新建/取消/无变化保存/编辑/回滚规则与 prev-next 链完整",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:06.408Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 07 §5 明确要求历史节点「密码默认隐藏，可点显示/复制」。实测弹层直接明文显示旧密码 pass_v1，显隐按钮=false，复制按钮=false，按钮清单=[\"\",\"关闭\",\"恢复到此版本\"]",
+        "expected": {
+          "maskedByDefault": true,
+          "hasShowToggle": true,
+          "hasCopyPw": true
+        },
+        "actual": {
+          "pwPlainInPreview": true,
+          "hasShowToggle": false,
+          "hasCopyPw": false,
+          "buttons": [
+            "",
+            "关闭",
+            "恢复到此版本"
+          ]
+        },
+        "stack": "CheckError: 契约 07 §5 明确要求历史节点「密码默认隐藏，可点显示/复制」。实测弹层直接明文显示旧密码 pass_v1，显隐按钮=false，复制按钮=false，按钮清单=[\"\",\"关闭\",\"恢复到此版本\"]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:219:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:148:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-03.png",
+        "sha256": "d8ff6fda9664d64b17750d0486893ebf39280ea1d5b1182f7c140d9ef2fd641d",
+        "bytes": 63626
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "版\n版本链库3ii2\n1 个分类 · 1 个密码项\n分类\nV\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nV1 项\n⌘K\n版\n版本链主角\nacc_v1\n刚刚\n版\n版本链主角\n\n无官网 · 刚刚更新\n\n编辑\n账号\nacc_v1\n密码\n••••••••\n官网\n—\n备注\n\nnote1\n\n历史版本\n7 个节点\n1\n创建\n12-25\n2\n修改\n12-25\n3\n修改\n12-25\n4\n修改\n12-25\n5\n修改\n12-25\n6\n修改\n12-25\n7\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已恢复到该版本（追加了一个新节点）",
+      "durationMs": 12032,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-04",
+      "title": "删除密码项：确认弹窗承诺进回收站，回收站能否找回",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:18.441Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "删除确认弹窗承诺「删除密码项 确定删除 待找回项5a3x 吗？ 会移入回收站，历史版本仍会保留。 取消 删除」、toast 也提示已移入回收站，数据在磁盘确实存在（deletedAt=1798212082125），但点左侧「回收站」仅弹出提示「回收站将在后续版本提供」，无任何恢复/彻底删除/清空 UI 或 IPC 接口——用户误删的密码在 PC 端永远无法找回！",
+        "expected": "回收站页面可恢复/彻底删除",
+        "actual": {
+          "toastTxt": "回收站将在后续版本提供",
+          "hasRestoreUI": false,
+          "restoreApiInPreload": false
+        },
+        "stack": "CheckError: 删除确认弹窗承诺「删除密码项 确定删除 待找回项5a3x 吗？ 会移入回收站，历史版本仍会保留。 取消 删除」、toast 也提示已移入回收站，数据在磁盘确实存在（deletedAt=1798212082125），但点左侧「回收站」仅弹出提示「回收站将在后续版本提供」，无任何恢复/彻底删除/清空 UI 或 IPC 接口——用户误删的密码在 PC 端永远无法找回！\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:251:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:226:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-04.png",
+        "sha256": "cc761d0547cc26fcb479048e7700f63ba4371a2ac06e984988000a5facf5b45f",
+        "bytes": 37661
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "删\n删除库4va9\n1 个分类 · 0 个密码项\n分类\nD\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nD0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n回收站将在后续版本提供",
+      "durationMs": 5078,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-05",
+      "title": "删除非空分类 UI：可选择移入其他分类（不误删条目）与连同删除选项",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:23.520Z",
+      "status": "PASS",
+      "evidence": {
+        "delDialogText": "删除分类「源类A」\n这个分类下还有 1 个密码项，请选择怎么处理：\n移到其他分类\n连同条目一起删除\n移动到\n目标类B\n取消\n删除",
+        "catGone": true,
+        "movedOk": true,
+        "movedCategoryId": "cat_78806ef2-3b35-4549-b56b-fca0c5e825e8",
+        "targetId": "cat_78806ef2-3b35-4549-b56b-fca0c5e825e8",
+        "shot": {
+          "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\g05-delete-category-choice.jpg",
+          "sha256": "7462f90a989a4817c5fb4cae21199123a1c1c693d0f4137904a91f8283267273",
+          "bytes": 41295
+        }
+      },
+      "durationMs": 4704,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-06",
+      "title": "搜索范围（03 §7 跨分类）与排序切换（03 §3 可切按标题）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:28.224Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §7 要求按标题/账号/官网「跨分类」搜索（同文档 03 第41行与占位符又写「搜索此分类」，两处文档表述冲突）。当前在「排一」搜 Kiwi8004，列表只显示 [\"K Kiwi8004_条目甲 accA 刚刚\"]，「排二」里的关键词匹配条目（账号/官网含 Kiwi8004）未出现在列表",
+        "expected": "跨分类命中排二条目（或确认按分类内搜索并统一契约文案）",
+        "actual": {
+          "itemsVisible": [
+            "K Kiwi8004_条目甲 accA 刚刚"
+          ],
+          "kw": "Kiwi8004"
+        },
+        "stack": "CheckError: 契约 03 §7 要求按标题/账号/官网「跨分类」搜索（同文档 03 第41行与占位符又写「搜索此分类」，两处文档表述冲突）。当前在「排一」搜 Kiwi8004，列表只显示 [\"K Kiwi8004_条目甲 accA 刚刚\"]，「排二」里的关键词匹配条目（账号/官网含 Kiwi8004）未出现在列表\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:313:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:280:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-06.png",
+        "sha256": "8aef90b34447ade7fccab13414d9430d693f6e37599abae30ea55e0fe19042ed",
+        "bytes": 60153
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "搜\n搜索排序库7quv\n2 个分类 · 4 个密码项\n分类\n排一\n3\n排二\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n排一3 项\n⌘K\nZ\nZZZ最后标题\na2\n刚刚\nA\nAAA最前标题\na1\n刚刚\nK\nKiwi8004_条目甲\naccA\n刚刚\nZ\nZZZ最后标题\n\n无官网 · 刚刚更新\n\n编辑\n账号\na2\n密码\n••••••••\n官网\n—\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已按更新时间排序",
+      "durationMs": 9767,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-07",
+      "title": "快捷键与弹层键盘可达：Ctrl+N、Esc 关弹层/抽屉、Tab 焦点陷阱、键盘编辑分类",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:37.992Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §8：Ctrl+N 新建密码项。实测按 Ctrl+N 未打开新建密码项弹层",
+        "expected": true,
+        "actual": false,
+        "stack": "CheckError: 契约 03 §8：Ctrl+N 新建密码项。实测按 Ctrl+N 未打开新建密码项弹层\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:370:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:320:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-07.png",
+        "sha256": "2285596419524b4be03c24a64e208554cea27c342e4829b99213a0e172fcf1ee",
+        "bytes": 58065
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n7 个保险库\n剪\n剪贴库13mx\n1 分钟前更新\n复\n复制库2iuj\n刚刚更新\n版\n版本链库3ii2\n刚刚更新\n删\n删除库4va9\n刚刚更新\n分\n分类去向库6pvh\n刚刚更新\n搜\n搜索排序库7quv\n刚刚更新\n键\n键盘库9cmn\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 12758,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-08",
+      "title": "分类排序 UI（上移/下移或拖拽）与分类 span 键盘 Tab 可达",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:50.750Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §2 要求分类支持「上移、下移（或拖拽排序）」与右键/更多菜单。实测分类 draggable=false，右键无菜单，编辑分类弹层只有重命名和删除分类（文本：重命名分类 | 分类名称 | 删除分类 | 取消 | 保存）；且「编辑分类」是 tabIndex=-1 的 <span>，键盘 Tab 无法聚焦",
+        "expected": "可通过 UI 上移/下移或拖拽排序",
+        "actual": {
+          "cats": [
+            {
+              "text": "第一排",
+              "draggable": false,
+              "childSpanTabIndex": -1
+            },
+            {
+              "text": "第二排",
+              "draggable": false,
+              "childSpanTabIndex": -1
+            },
+            {
+              "text": "第三排",
+              "draggable": false,
+              "childSpanTabIndex": -1
+            }
+          ],
+          "hasOrderUI": false,
+          "mText": "重命名分类\n分类名称\n删除分类\n取消\n保存"
+        },
+        "stack": "CheckError: 契约 03 §2 要求分类支持「上移、下移（或拖拽排序）」与右键/更多菜单。实测分类 draggable=false，右键无菜单，编辑分类弹层只有重命名和删除分类（文本：重命名分类 | 分类名称 | 删除分类 | 取消 | 保存）；且「编辑分类」是 tabIndex=-1 的 <span>，键盘 Tab 无法聚焦\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:389:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:377:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-08.png",
+        "sha256": "2a63d04dc9b3700d4c0d3ccd9a611e85bd13f6b4f113f30a10e858607f21d45f",
+        "bytes": 37317
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "排\n排分类库1080b\n3 个分类 · 0 个密码项\n分类\n第一排\n0\n第二排\n0\n第三排\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n第一排0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份",
+      "durationMs": 2663,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-09",
+      "title": "空态内联按钮（03 §2/§3 要求空态带按钮而非只提示右上角）",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:53.414Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §2/§3 要求无分类/无条目空状态提供可直接点击的「新建分类 / 新建密码项」按钮，实测空态只有纯文字提示右上角 +：[{\"text\":\"还没有分类\\n点右上角 + 新建一个\",\"buttons\":0},{\"text\":\"先新建一个分类，再添加密码项\\n点右上角 + 添加\",\"buttons\":0}]",
+        "expected": "空态内含可点击按钮",
+        "actual": [
+          {
+            "text": "还没有分类\n点右上角 + 新建一个",
+            "buttons": 0
+          },
+          {
+            "text": "先新建一个分类，再添加密码项\n点右上角 + 添加",
+            "buttons": 0
+          }
+        ],
+        "stack": "CheckError: 契约 03 §2/§3 要求无分类/无条目空状态提供可直接点击的「新建分类 / 新建密码项」按钮，实测空态只有纯文字提示右上角 +：[{\"text\":\"还没有分类\\n点右上角 + 新建一个\",\"buttons\":0},{\"text\":\"先新建一个分类，再添加密码项\\n点右上角 + 添加\",\"buttons\":0}]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:400:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:393:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-09.png",
+        "sha256": "8365ceb5f61b5c5059848f7f536b7a72edd8ad4e5c177e30b21daf88b9cb0e87",
+        "bytes": 34792
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "空\n空态库11pyd\n0 个分类 · 0 个密码项\n分类\n还没有分类\n点右上角 + 新建一个\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n未选择分类0 项\n⌘K\n先新建一个分类，再添加密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份",
+      "durationMs": 1867,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-10",
+      "title": "进入密码：开关设置/空值拦截/错误拒绝/正确进入/锁定按钮/重启持久化",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:21:55.281Z",
+      "status": "PASS",
+      "evidence": {
+        "stillEmptySetting": true,
+        "pwSettingInputType": "text",
+        "wrongBlocked": true,
+        "errToast": "进入密码错误",
+        "entered": true,
+        "persisted": true,
+        "idleLockPresent": false,
+        "idleLockNote": "SettingsModal 中无「空闲自动锁定」开关（契约 02 §2.4 列为可选功能）"
+      },
+      "durationMs": 7671,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-11",
+      "title": "背景模式切换与持久化、本地视频路径选择、开机自启调用（拦截真实注册表写入）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:02.953Z",
+      "status": "PASS",
+      "evidence": {
+        "modes": {
+          "流光": "flow",
+          "星云": "nebula",
+          "默认渐变": "aurora"
+        },
+        "afterVideo": {
+          "background": "video",
+          "videoPath": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\tmp\\qa2-func-my350eje-03dj\\qa-bg-test.mp4",
+          "entryPassword": "",
+          "autoStart": false
+        },
+        "videoElSrc": "nima-video://local/?path=D%3A%5Cprogramdata%5C%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4%5CPC%E9%AA%8C%E6%94%B6%5Ctmp%5Cqa2-func-my350eje-03dj%5Cqa-bg-test.mp4",
+        "calls1": [
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": true
+          }
+        ],
+        "calls2": [
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": true
+          },
+          {
+            "openAtLogin": false
+          }
+        ],
+        "afterAutoOff": false,
+        "registryTouched": false
+      },
+      "durationMs": 3636,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-12",
+      "title": "附近设备抽屉：自过滤回环广播、手动收起同批不重弹、边缘 peek、10s 心跳消失",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:06.589Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "边缘 peek 行为不符：hover 展开=false，离开后收起=true",
+        "expected": true,
+        "actual": {
+          "peekShown": false,
+          "peekHiddenAfterLeave": true
+        },
+        "stack": "CheckError: 边缘 peek 行为不符：hover 展开=false，离开后收起=true\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:584:7)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:501:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-12.png",
+        "sha256": "807a0bd64a192640368aeb338476c50dc8471da1c82b36b09595920e6335c3e4",
+        "bytes": 63692
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库13mx\n1 分钟前更新\n复\n复制库2iuj\n1 分钟前更新\n版\n版本链库3ii2\n1 分钟前更新\n删\n删除库4va9\n1 分钟前更新\n分\n分类去向库6pvh\n刚刚更新\n搜\n搜索排序库7quv\n刚刚更新\n键\n键盘库9cmn\n刚刚更新\n排\n排分类库1080b\n刚刚更新\n空\n空态库11pyd\n刚刚更新\n门\n门禁库12fsj\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n持续在线对照机\nAndroid · 同一 WiFi\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 20415,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-13",
+      "title": "USB 与 WiFi 同名手机是否重复显示两张卡（02 §2.2 要求优先 USB 只显示一张）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:27.005Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 02 §2.2 要求同一设备 USB/WiFi 都可见时优先展示 USB、只显示一张卡。实测设备列表里「手机 25060RK16C」同时出现 USB 卡和 WiFi 卡（deviceId 分别为 usb_serial 与手机 UUID，未合并）：USB=[\"手机 25060RK16C\"]，WiFi=[\"持续在线对照机\",\"手机 25060RK16C\"]",
+        "expected": "同名设备只显示一张（USB 优先）",
+        "actual": {
+          "usbNames": [
+            "手机 25060RK16C"
+          ],
+          "wifiNames": [
+            "持续在线对照机",
+            "手机 25060RK16C"
+          ],
+          "allCardsText": {
+            "usb": [
+              "USB 手机 25060RK16C 数据线直连 连接"
+            ],
+            "dev": [
+              "持续在线对照机 Android · 同一 WiFi 连接",
+              "手机 25060RK16C Android · 同一 WiFi 连接"
+            ],
+            "drawerOpen": true
+          }
+        },
+        "stack": "CheckError: 契约 02 §2.2 要求同一设备 USB/WiFi 都可见时优先展示 USB、只显示一张卡。实测设备列表里「手机 25060RK16C」同时出现 USB 卡和 WiFi 卡（deviceId 分别为 usb_serial 与手机 UUID，未合并）：USB=[\"手机 25060RK16C\"]，WiFi=[\"持续在线对照机\",\"手机 25060RK16C\"]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:606:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:592:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-13.png",
+        "sha256": "a07ca3e4260b7734374613314fd67915e9444a641d1a2821a58f438d144b37d7",
+        "bytes": 63889
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库13mx\n2 分钟前更新\n复\n复制库2iuj\n1 分钟前更新\n版\n版本链库3ii2\n1 分钟前更新\n删\n删除库4va9\n1 分钟前更新\n分\n分类去向库6pvh\n1 分钟前更新\n搜\n搜索排序库7quv\n刚刚更新\n键\n键盘库9cmn\n刚刚更新\n排\n排分类库1080b\n刚刚更新\n空\n空态库11pyd\n刚刚更新\n门\n门禁库12fsj\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n持续在线对照机\nAndroid · 同一 WiFi\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 2935,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-14",
+      "title": "16:9 窗口稳定态：自定义最大化比例、最小 960×540 溢出、外部非 16:9 SetBounds 与全屏键",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:29.940Z",
+      "status": "PASS",
+      "evidence": {
+        "maxRatio": 1.778125,
+        "maxContent": [
+          1707,
+          960
+        ],
+        "minInfo": {
+          "iw": 960,
+          "ih": 542,
+          "docScrollW": 960,
+          "bodyScrollW": 960,
+          "overflowX": false
+        },
+        "afterF11": false,
+        "nonRatioObserved": {
+          "iw": 1100,
+          "ih": 800,
+          "ratio": 1.375,
+          "rootBox": {
+            "w": 1100,
+            "h": 800
+          },
+          "glassBox": {
+            "w": 1100,
+            "h": 800
+          }
+        },
+        "shots": [
+          "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\g14-maximized-settled.jpg",
+          "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\g14-min-960x540.jpg",
+          "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\g14-forced-non16-9-layout.jpg"
+        ]
+      },
+      "durationMs": 5727,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-14b",
+      "title": "外部非 16:9 强制尺寸下是否有 16:9 舞台兜底（03 §8.5）",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:35.668Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "03 §8.5 与技术方案要求 16:9 硬约束：setAspectRatio 只约束拖边框，外部/Windows 分屏强制 1100×800 后窗口比=1.375，页面主容器 .glass 比=1.375（弹性重排无重叠，但失去 16:9 画幅锁定）",
+        "expected": 1.7778,
+        "actual": 1.375,
+        "stack": "CheckError: 03 §8.5 与技术方案要求 16:9 硬约束：setAspectRatio 只约束拖边框，外部/Windows 分屏强制 1100×800 后窗口比=1.375，页面主容器 .glass 比=1.375（弹性重排无重叠，但失去 16:9 画幅锁定）\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:677:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:669:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-14b.png",
+        "sha256": "5f2345683968a692521b0a01f51b747bb72cc8f4c3c02bad3030cd56fbc45423",
+        "bytes": 58737
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库13mx\n2 分钟前更新\n复\n复制库2iuj\n1 分钟前更新\n版\n版本链库3ii2\n1 分钟前更新\n删\n删除库4va9\n1 分钟前更新\n分\n分类去向库6pvh\n1 分钟前更新\n搜\n搜索排序库7quv\n刚刚更新\n键\n键盘库9cmn\n刚刚更新\n排\n排分类库1080b\n刚刚更新\n空\n空态库11pyd\n刚刚更新\n门\n门禁库12fsj\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 744,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-15",
+      "title": "列表页全量加载版本链性能契约（07 §6）实测负载测试",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:22:36.412Z",
+      "status": "PASS",
+      "evidence": {
+        "totalNodes": 1000,
+        "getVaultMs": 9.6,
+        "versionKeysReturned": 100,
+        "note": "1000 节点实测约 10ms 往返很快（无卡顿风险）；但与 07 §6「列表页不加载版本链、按需读取」架构约定不同，列表 load 每次都会拉全部版本对象（含密码快照），仅作架构备注"
+      },
+      "durationMs": 21140,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    }
+  ]
+}

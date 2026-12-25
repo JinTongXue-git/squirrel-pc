@@ -1,0 +1,132 @@
+{
+  "suite": "postfix-sync",
+  "runId": "postfix-sync-2026-12-25T16-35-41-181Z",
+  "updatedAt": "2026-12-25T16:35:51.344Z",
+  "results": [
+    {
+      "id": "S-01",
+      "title": "同一台手机 USB 横条 + WiFi 广播合并为一张卡（显示 WiFi 已合并），不再双卡并列（初测 G-13 转 PASS）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:42.181Z",
+      "status": "PASS",
+      "evidence": {
+        "mergedDevice": {
+          "deviceId": "usb_FAUX_SERIAL_01",
+          "deviceName": "手机 Redmi K50",
+          "platform": "android",
+          "model": "Redmi K50",
+          "version": "",
+          "port": 56482,
+          "via": "usb",
+          "host": "127.0.0.1",
+          "lastSeen": 1798216542915,
+          "altDeviceIds": [
+            "wifi_k50_mock_01"
+          ],
+          "alsoOnWifi": true
+        },
+        "ui": {
+          "usbBars": [
+            "USB 手机 Redmi K50 数据线直连 · WiFi 已合并 连接"
+          ],
+          "devCards": []
+        }
+      },
+      "durationMs": 2239,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-02",
+      "title": "PC 发起连接 → 配对码交换 → 点「从电脑同步到手机」UI 按钮 → 手机正确收到源库包",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:44.420Z",
+      "status": "PASS",
+      "evidence": {
+        "buttons": [
+          "从电脑同步到手机",
+          "从手机同步到电脑"
+        ],
+        "wireFrames": [
+          {
+            "dir": "in",
+            "type": "hello"
+          },
+          {
+            "dir": "in",
+            "type": "action",
+            "action": "send",
+            "vaultId": "vault_3267f4d3-24d3-4aef-b025-1242809e7dab"
+          },
+          {
+            "dir": "in",
+            "type": "vault",
+            "vaultName": "电脑源库",
+            "entryTitles": [
+              "电脑专属条目_SYNC"
+            ]
+          },
+          {
+            "dir": "in",
+            "type": "bye"
+          }
+        ]
+      },
+      "durationMs": 1862,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-03",
+      "title": "点「从手机同步到电脑」合并进所选本机目标库（不乱建新库、不清空原有密码），receive 帧不污染线上协议",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:46.283Z",
+      "status": "PASS",
+      "evidence": {
+        "vaultCountUnchanged": true,
+        "actionFrame": {
+          "type": "action",
+          "action": "receive",
+          "hasVaultIdField": false
+        },
+        "mergedPasswordOk": true,
+        "originalKept": true,
+        "targetCategories": [
+          "默认分类",
+          "手机分类"
+        ]
+      },
+      "durationMs": 2880,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-04",
+      "title": "对端（手机）发起 receive 拉取：PC 优先导出手机指定的 sourceVaultId 而非盲目取最新库",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:49.163Z",
+      "status": "PASS",
+      "evidence": {
+        "requestedSourceVault": "电脑源库",
+        "exportedVaultName": "电脑源库"
+      },
+      "durationMs": 943,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-05",
+      "title": "未配对会话无法通过 action/vault 帧直接拉库或写库（反向 PC 作为 responder）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:50.107Z",
+      "status": "PASS",
+      "evidence": {
+        "replyTypes": [],
+        "leakedVaultFrame": false
+      },
+      "durationMs": 1237,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    }
+  ]
+}

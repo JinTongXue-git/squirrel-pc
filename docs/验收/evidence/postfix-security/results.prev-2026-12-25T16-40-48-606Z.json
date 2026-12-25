@@ -1,0 +1,220 @@
+{
+  "suite": "postfix-security",
+  "runId": "postfix-security-2026-12-25T16-40-35-856Z",
+  "updatedAt": "2026-12-25T16:40:47.626Z",
+  "results": [
+    {
+      "id": "SEC-01",
+      "title": "本地 HTTP API 跨站/CSRF/DNS Rebinding 全拦截，本机免 token 脚本正常，6MB 超限干净回 413",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:37.473Z",
+      "status": "PASS",
+      "evidence": {
+        "crossGet": 403,
+        "crossPost": 403,
+        "batchCsrf": 403,
+        "sfs": 403,
+        "badHost": 403,
+        "localGet": 200,
+        "localPost": 200,
+        "big413": 413,
+        "browserCors": {
+          "blocked": "TypeError: Failed to fetch"
+        }
+      },
+      "durationMs": 151,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-03",
+      "title": "路径段 %2F/%5C/点段穿越拒绝、不存在 vaultId 不产生孤儿目录",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:37.624Z",
+      "status": "PASS",
+      "evidence": {
+        "results": [
+          {
+            "m": "GET",
+            "u": "/api/vaults/..%2F..%2Fevil",
+            "status": 400,
+            "code": "invalid_args"
+          },
+          {
+            "m": "GET",
+            "u": "/api/vaults/%2E%2E%5C%2E%2E%5Cevil",
+            "status": 400,
+            "code": "invalid_args"
+          },
+          {
+            "m": "DELETE",
+            "u": "/api/vaults/..%2F..%2F..%5C..%5Csec03-outside-my37vjzt",
+            "status": 400,
+            "code": "invalid_args"
+          },
+          {
+            "m": "GET",
+            "u": "/api/vaults/..%252F..%252Fevil",
+            "status": 400,
+            "code": "invalid_args"
+          },
+          {
+            "m": "GET",
+            "u": "/api/vaults/../entries",
+            "status": 404,
+            "code": "not_found"
+          },
+          {
+            "m": "GET",
+            "u": "/api/vaults/__proto__",
+            "status": 400,
+            "code": "invalid_args"
+          },
+          {
+            "m": "GET",
+            "u": "/api/vaults/nonexistent_safe_id_99999",
+            "status": 404,
+            "code": "not_found"
+          }
+        ],
+        "orphanDirsCreated": 0,
+        "outsideCanaryIntact": true
+      },
+      "durationMs": 13,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-04-05",
+      "title": "TCP 38472：未配对 incoming 阶段 vault 帧与 action 帧拒绝写入；配对后合法同步正常；>32MB 无换行帧断开",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:37.638Z",
+      "status": "PASS",
+      "evidence": {
+        "unpairedVaultRejected": [
+          {
+            "type": "error",
+            "code": "invalid_session_state",
+            "message": "当前会话未处于已配对的同步传输阶段，拒绝接收保险库数据"
+          }
+        ],
+        "unpairedSocketClosed": true,
+        "floodRound1": {
+          "sentMb": 35,
+          "closedByPeer": true,
+          "gotServerLimitFrame": true,
+          "why": "err:read ECONNRESET"
+        },
+        "floodRound2": {
+          "sentMb": 35,
+          "closedByPeer": true,
+          "gotServerLimitFrame": true,
+          "why": "err:write ECONNRESET"
+        },
+        "floodRound3": {
+          "sentMb": 35,
+          "closedByPeer": true,
+          "gotServerLimitFrame": true,
+          "why": "err:read ECONNRESET"
+        },
+        "rssDeltaRound1Mb": 27,
+        "rssDeltaRound3VsRound1Mb": -31,
+        "vaultDirCountUnchanged": true
+      },
+      "durationMs": 5324,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-06",
+      "title": "脏 URL（javascript:/data:）落盘被拒或清洗；对象型 title 同步包跳过且库内不白屏",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:42.963Z",
+      "status": "PASS",
+      "evidence": {
+        "jsHttpStatus": 400,
+        "skippedCount": 2,
+        "importedUrlCleaned": true,
+        "pageErrorsAdded": 0
+      },
+      "durationMs": 1313,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-07",
+      "title": "自定义协议 nima-video:// 收紧：渲染页 fetch 被禁、非白名单/非视频文件 403",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:44.276Z",
+      "status": "PASS",
+      "evidence": {
+        "rendererFetch": {
+          "resolved": false,
+          "err": "TypeError: Failed to fetch"
+        },
+        "handlerStatus": {
+          "noParam": 400,
+          "nonVideoExt": 403,
+          "outsideMp4": 403
+        }
+      },
+      "durationMs": 36,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-08-09",
+      "title": "IPC senderFrame 来源校验（data: 页面拒绝调用）与 settings/category/color 类型严格校验",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:44.312Z",
+      "status": "PASS",
+      "evidence": {
+        "untrustedIpc": {
+          "allowed": false,
+          "err": "Error: Error invoking remote method 'vaults:list': AppError: 拒绝来自非本应用页面的 IPC 调用"
+        },
+        "badPwRejected": true,
+        "sortOrderStatus": 400,
+        "badColorStatus": 400,
+        "goodColorStatus": 200
+      },
+      "durationMs": 109,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-10",
+      "title": "磁盘 vault.json 截断损坏：隔离原字节 + 自动从最近好副本/备份恢复不丢密码 + 提示 notice（热恢复与冷启动）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:44.422Z",
+      "status": "PASS",
+      "evidence": {
+        "quarantinedFiles": [
+          "vault.json.corrupted-1798216845610"
+        ],
+        "recoveredTitle": "恢复验证哨兵条目",
+        "noticeOnMeta": "检测到保险库数据文件损坏，已自动从最近的备份快照恢复；原损坏文件已隔离保留，请核对最近一次修改"
+      },
+      "durationMs": 3126,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    },
+    {
+      "id": "SEC-AVATAR-CSRF",
+      "title": "头像接口 CSRF 删原图链与默认误写目标链封堵，正常内存压缩不受影响",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:40:47.548Z",
+      "status": "PASS",
+      "evidence": {
+        "csrfStatus": 403,
+        "localBodyDeleteStatus": 403,
+        "localQueryDeleteStatus": 403,
+        "missingTargetIdStatus": 400,
+        "positiveCompressStatus": 200
+      },
+      "durationMs": 78,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-security"
+    }
+  ]
+}

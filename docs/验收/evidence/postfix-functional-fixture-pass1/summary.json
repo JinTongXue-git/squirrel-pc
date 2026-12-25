@@ -1,0 +1,108 @@
+{
+  "total": 11,
+  "pass": 0,
+  "fail": 11,
+  "fails": [
+    {
+      "id": "F-01",
+      "title": "晨雾底色、创建保险库、卡片显示「N 个密码项」与删除确认写明数量",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createVaultUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:47:3)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:111:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:109:3"
+      }
+    },
+    {
+      "id": "F-02",
+      "title": "分类创建、键盘可达 .cat-edit、分类排序上移/下移真实生效",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.vault-body')\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.vault-body')\u001b[22m\n\n    at suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa-postfix-func.mjs:144:39)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:141:3"
+      }
+    },
+    {
+      "id": "F-03",
+      "title": "密码表单默认掩码、显隐眼睛、20 位强密码生成器、复制按钮与自动清剪贴板",
+      "error": {
+        "name": "CheckError",
+        "message": "表单密码默认应为 type=password 掩码（非明文）：期望 \"password\"，实际 undefined",
+        "expected": "password",
+        "stack": "CheckError: 表单密码默认应为 type=password 掩码（非明文）：期望 \"password\"，实际 undefined\n    at assertEq (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:31:22)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:186:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:178:3"
+      }
+    },
+    {
+      "id": "F-04",
+      "title": "官网「复制」与「跳转」按钮并存，跳转走 http(s) 协议白名单",
+      "error": {
+        "name": "CheckError",
+        "message": "官网行应同时存在复制与跳转按钮：{\"copyUrl\":false,\"jumpUrl\":false}",
+        "stack": "CheckError: 官网行应同时存在复制与跳转按钮：{\"copyUrl\":false,\"jumpUrl\":false}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:245:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:237:3"
+      }
+    },
+    {
+      "id": "F-05",
+      "title": "Ctrl+K 聚焦搜索、输入关键词跨分类搜索、排序按钮真实改变顺序（初测 G-12/G-06 转 PASS）",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「分类名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「分类名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createEntryUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:73:5)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:273:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:265:3"
+      }
+    },
+    {
+      "id": "F-06",
+      "title": "历史版本预览弹层：默认掩码、显隐、复制、中文改动标签与行高亮、回滚生效（初测 G-03 转 PASS）",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「备注」未找到/未能填写",
+        "stack": "CheckError: 表单字段「备注」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:329:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:319:3"
+      }
+    },
+    {
+      "id": "F-07",
+      "title": "回收站完整闭环：删除进回收站 → 恢复 → 再删彻底删除（清版本链） → 清空回收站（初测 G-04 转 PASS）",
+      "error": {
+        "name": "CheckError",
+        "message": "表单字段「分类名称」未找到/未能填写",
+        "stack": "CheckError: 表单字段「分类名称」未找到/未能填写\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at fillLabel (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:26:3)\n    at async createEntryUi (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:73:5)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:377:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:375:3"
+      }
+    },
+    {
+      "id": "F-08",
+      "title": "弹窗栈管理：Esc 只关最上层、Tab 焦点陷阱不逃逸、设置密码掩码、无叠弹窗卡死",
+      "error": {
+        "name": "CheckError",
+        "message": "设置进入密码输入框应默认掩码：{\"exists\":false,\"type\":null}",
+        "stack": "CheckError: 设置进入密码输入框应默认掩码：{\"exists\":false,\"type\":null}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:486:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:470:3"
+      }
+    },
+    {
+      "id": "F-09",
+      "title": "空态按钮可用、「更多」按钮打开分类切换且无占位 toast",
+      "error": {
+        "name": "CheckError",
+        "message": "点「更多」应打开真实编辑/分类弹层",
+        "stack": "CheckError: 点「更多」应打开真实编辑/分类弹层\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:572:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:561:3"
+      }
+    },
+    {
+      "id": "F-10",
+      "title": "头像：内置 Logo 与自定义图片裁剪极限压缩（≤12KB JPEG）与目标精确写入",
+      "error": {
+        "name": "CheckError",
+        "message": "自定义头像裁剪压缩失败：{\"error\":\"Error: Error invoking remote method 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\"}",
+        "stack": "CheckError: 自定义头像裁剪压缩失败：{\"error\":\"Error: Error invoking remote method 'avatar:process': AppError: cropSize 必须在 0（不含）到 1（含）之间\"}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:633:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:617:3"
+      }
+    },
+    {
+      "id": "F-11",
+      "title": "进入密码门禁：设置密码掩码、错误密码拒绝、正确密码放行、自启写注册表被夹具拦截不外溢",
+      "error": {
+        "name": "CheckError",
+        "message": "点击设置进入密码按钮失败：{\"clicked\":null}",
+        "stack": "CheckError: 点击设置进入密码按钮失败：{\"clicked\":null}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:661:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-func.mjs:650:3"
+      }
+    }
+  ],
+  "pageErrors": []
+}

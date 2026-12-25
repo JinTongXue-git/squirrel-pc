@@ -1,0 +1,208 @@
+{
+  "suite": "postfix-agent-bridge",
+  "runId": "postfix-agent-bridge-2026-12-25T16-35-53-178Z",
+  "updatedAt": "2026-12-25T16:36:17.914Z",
+  "results": [
+    {
+      "id": "AG-01",
+      "title": "默认关闭原则：未设置 SQUIRREL_DEBUG_API=1 时不挂载调试接口、不写发现文件",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:53.761Z",
+      "status": "PASS",
+      "evidence": {
+        "debugBridgeFileExists": false
+      },
+      "durationMs": 2449,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-02",
+      "title": "安全边界：发现文件齐全权限受限、仅 /ping 与 /agent/manifest 免 token、token 三种传递方式、Origin 防护",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:56.211Z",
+      "status": "PASS",
+      "evidence": {
+        "actionCount": 75,
+        "protectedAll401": true,
+        "threeTokenWaysOk": true,
+        "evilOriginStatus": 403
+      },
+      "durationMs": 37,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-03",
+      "title": "端口占用 EADDRINUSE 自动递增、发现文件写真实端口、正常退出自动清理发现文件",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:56.249Z",
+      "status": "PASS",
+      "evidence": {
+        "preferredPort": 38630,
+        "actualPort": 38631,
+        "discoveryDeletedOnExit": true
+      },
+      "durationMs": 1789,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-04",
+      "title": "语义动作 CRUD、参数校验、结构化错误码、state_version 单调递增、state 零敏感明文",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:58.039Z",
+      "status": "PASS",
+      "evidence": {
+        "stateVersionProgression": [
+          3,
+          5,
+          9
+        ],
+        "modalCount": 0,
+        "treeLen": 25,
+        "noSecretInState": true
+      },
+      "durationMs": 1057,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-04B",
+      "title": "眼睛切为明文后（input type=\"text\"）/agent/state 的 form 与 tree 仍绝不返回密码明文",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:35:59.097Z",
+      "status": "PASS",
+      "evidence": {
+        "eyeSwitchedToText": true,
+        "domValueLength": 28,
+        "maskedInForm": {
+          "masked": true,
+          "length": 28
+        },
+        "leaked": false
+      },
+      "durationMs": 2461,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-05",
+      "title": "截图：png/jpeg/webp × binary/base64/data_uri/path/url + tree/diff/hash/palette、响应头、WebP 魔数、非旧帧、最小化恢复",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:01.559Z",
+      "status": "PASS",
+      "evidence": {
+        "matrixCount": 6,
+        "matrixSample": [
+          "png/binary:187487B",
+          "png/其余4种as OK",
+          "jpeg/binary:85488B",
+          "jpeg/其余4种as OK",
+          "webp/binary:41894B",
+          "webp/其余4种as OK"
+        ],
+        "extraAsOk": true,
+        "ocrCapCode": "capability_not_supported",
+        "frameShaChanged": true,
+        "minimizedAutoRestored": true
+      },
+      "durationMs": 6079,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-06",
+      "title": "弹窗防卡死（回应用户投诉）：MODAL_BLOCKING 拦截背景误点、不叠弹窗、close_top_modal 一次一层、close_all_modals 归零",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:07.638Z",
+      "status": "PASS",
+      "evidence": {
+        "modalBlockingEnforced": true,
+        "noStackOnDupOpen": true,
+        "closeTopOneAtATime": true,
+        "finalModalCount": 0
+      },
+      "durationMs": 3799,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-07",
+      "title": "动作分级：safe/normal/danger、dry_run 无副作用免确认、danger 无 confirm 拒绝执行",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:11.438Z",
+      "status": "PASS",
+      "evidence": {
+        "dryRunNoSideEffect": true,
+        "confirmGateEnforced": true
+      },
+      "durationMs": 464,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-08",
+      "title": "审计与日志脱敏（内存与磁盘 api.jsonl 均不含密码明文、不含 token）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:11.903Z",
+      "status": "PASS",
+      "evidence": {
+        "memoryAuditRedacted": true,
+        "diskAuditClean": true,
+        "stateAndLogsClean": true
+      },
+      "durationMs": 130,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-09",
+      "title": "wait / async task_id / cancel / SSE events / record+replay / 旧端点带 token 兼容 / 不抢焦点",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:12.034Z",
+      "status": "PASS",
+      "evidence": {
+        "waitOk": true,
+        "sseOk": true,
+        "asyncTaskDoneOk": true,
+        "recordReplayOk": true,
+        "legacyCompatOk": true,
+        "noFocusSteal": true,
+        "finalModalCount": 0
+      },
+      "durationMs": 1886,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-10",
+      "title": "节流缓冲与防狂闪：并发 8 连发点击强制 ≥10ms 间隔、settle_ms:0 也不破底线、fill_form 字段间隔防覆盖、/tap 弹窗遮挡拦截与按压间隔",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:36:13.921Z",
+      "status": "PASS",
+      "evidence": {
+        "clicksObserved": 8,
+        "clickGapsMs": [
+          155.2,
+          154.2,
+          153.8,
+          154.5,
+          154.2,
+          155.1,
+          154.6
+        ],
+        "minGapMs": 153.8,
+        "wallMsFor8Clicks": 1234,
+        "fieldIntervalApplied": 10,
+        "fieldValsSample": {
+          "title": "AG10标题不丢字",
+          "account": "ag10_user_keep"
+        }
+      },
+      "durationMs": 3993,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    }
+  ]
+}

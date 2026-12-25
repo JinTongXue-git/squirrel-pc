@@ -1,0 +1,177 @@
+{
+  "outSha256": [
+    {
+      "path": "out\\main\\index.js",
+      "sha256": "42C760B3E254FE2A443282537BAEC744FCFA2E137B6AEE6912E478D6262FCA20"
+    },
+    {
+      "path": "out\\main\\chunks\\debug-bridge-DhSi2aqQ.js",
+      "sha256": "34CD65368C7ADE9AA47AC7A0D6B719DE5D30414EA8715BC2B73BA7F566F4EBD9"
+    },
+    {
+      "path": "out\\preload\\index.js",
+      "sha256": "7EAA5980746A714762455573DBFD628ADD56E01950F4907E7F7FAF053CD648FB"
+    },
+    {
+      "path": "out\\renderer\\index.html",
+      "sha256": "5F3B956FF6F2E57B290DF8EAC914C7A3FF9D0D7633B3B549AFD8E2BA210D97AB"
+    },
+    {
+      "path": "out\\renderer\\assets\\index-CPscnogO.js",
+      "sha256": "0E65095A006EC52B558F66DCDA2B5D4FF87430CC3815C6817FB94956593ADF3F"
+    },
+    {
+      "path": "out\\renderer\\assets\\index-fn9lnKzv.css",
+      "sha256": "9999465A03A6A67EBCFF25CB87BC5C9E182B8FA3B07FDFD37A9708FD24DE9E9C"
+    }
+  ],
+  "worktree": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa",
+  "commit": "3f45d4b65fcd091c993acb30deb4a08f440a87fa",
+  "results": [
+    {
+      "id": "TSC",
+      "command": "node node_modules\\typescript\\bin\\tsc --noEmit -p tsconfig.json",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa",
+      "exitCode": 0,
+      "started": "2026-12-25T22:52:32.5740653+08:00",
+      "ended": "2026-12-25T22:52:32.8448151+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\wt-baseline-TSC.log"
+    },
+    {
+      "id": "VITEST",
+      "command": "node node_modules\\vitest\\vitest.mjs run",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa",
+      "exitCode": 0,
+      "started": "2026-12-25T22:52:32.8549965+08:00",
+      "ended": "2026-12-25T22:52:33.9819237+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\wt-baseline-VITEST.log"
+    },
+    {
+      "id": "BUILD",
+      "command": "node node_modules\\electron-vite\\bin\\electron-vite.js build",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa",
+      "exitCode": 0,
+      "started": "2026-12-25T22:52:33.9852631+08:00",
+      "ended": "2026-12-25T22:52:34.5733335+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\wt-baseline-BUILD.log"
+    },
+    {
+      "id": "BIOME_LINT",
+      "command": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc\\node_modules\\@biomejs\\cli-win32-x64\\biome.exe lint src --max-diagnostics=200",
+      "cwd": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa",
+      "exitCode": 1,
+      "started": "2026-12-25T22:52:34.5745673+08:00",
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\logs\\wt-baseline-BIOME-LINT.log"
+    }
+  ],
+  "sourceSha256": [
+    {
+      "path": "src\\global.d.ts",
+      "sha256": "EF52FE00047CE3DC367832E1975CC1941497C9E5C4496E9DD69FDD8E9D863EE5"
+    },
+    {
+      "path": "src\\main\\api.ts",
+      "sha256": "86447FBDBC6C58B6E992BB729B7EA522E4F840D9C0CB3E9E8C12958ABDD02FE4"
+    },
+    {
+      "path": "src\\main\\debug-bridge.ts",
+      "sha256": "6272572F94028E7DEF90236B694CBF1F983FB11A8BD0D5F6BE2DC3CD3104E4AF"
+    },
+    {
+      "path": "src\\main\\index.ts",
+      "sha256": "751684295702863C02D3B7689D6EFF897A2F2E394B88140CA8DCBF8749D25568"
+    },
+    {
+      "path": "src\\main\\ipc.ts",
+      "sha256": "592D819E00C4C7168890414D253DD463AB28FA5A86FC43AC08F26B35EC342AC5"
+    },
+    {
+      "path": "src\\main\\merge.test.ts",
+      "sha256": "1EE2C30B4817FB3D1D8D1FB4033CD642A2CAC2DCAC6DBDF5E9B1A1799EA555BF"
+    },
+    {
+      "path": "src\\main\\merge.ts",
+      "sha256": "9358B3895813EB8CE18B2D50B3B15C503DBF212D304CFA48784866F201EDD072"
+    },
+    {
+      "path": "src\\main\\service.test.ts",
+      "sha256": "1BDF3F3D9615F401221B7969DB9862EE90B15EB1DCB1A7DC82A22670C9DBFFED"
+    },
+    {
+      "path": "src\\main\\service.ts",
+      "sha256": "125A96C97807DEB2E4ACA88A158D23E162CDAE1B031F7D1E088CE52031F8AA9E"
+    },
+    {
+      "path": "src\\main\\store.ts",
+      "sha256": "473E0ABF584DBC3C582C7E0EB3B7A4E81AC0B7459A0F39928E79D9B2AC108CED"
+    },
+    {
+      "path": "src\\main\\sync.ts",
+      "sha256": "31B38CC561CADB7C11536B7EF20DD2AAFADCFCE6EAADFB072FBFBE253D391E0F"
+    },
+    {
+      "path": "src\\main\\window.ts",
+      "sha256": "EF647BF0D7B504F5E70DFF283467086DE5D20CB795A9A3940FE6A03B3ABF0721"
+    },
+    {
+      "path": "src\\preload\\index.d.ts",
+      "sha256": "0D174B57AEA0AE0013AD12C892653EF2C91A0A24FB1E016E98C4E9F9748B34B5"
+    },
+    {
+      "path": "src\\preload\\index.ts",
+      "sha256": "49C8F4DB7E7EA17C2CABCD0263CDD85C2357630F7DD50337F33C1D245FC80073"
+    },
+    {
+      "path": "src\\renderer\\index.html",
+      "sha256": "5AD83EA8B0D5C7AC5657B43EB842283A552D70DC769EA62F170239301E90BA05"
+    },
+    {
+      "path": "src\\renderer\\src\\App.tsx",
+      "sha256": "315799110FC8CCF11365E6009F28076DE6B66E022FC085DE6CA52F7B0CF8E80C"
+    },
+    {
+      "path": "src\\renderer\\src\\icons.tsx",
+      "sha256": "FEC32409D46ECE7CEC1407DD4B714D6B4C2A5C4F041F9E425ECC011CF4BDD026"
+    },
+    {
+      "path": "src\\renderer\\src\\main.tsx",
+      "sha256": "BA49507631F1F5CFB4A716CB63B1F457E75D47CFF41E0CC4275DD49945F5F9C6"
+    },
+    {
+      "path": "src\\renderer\\src\\styles.css",
+      "sha256": "9999465A03A6A67EBCFF25CB87BC5C9E182B8FA3B07FDFD37A9708FD24DE9E9C"
+    },
+    {
+      "path": "src\\renderer\\src\\utils.ts",
+      "sha256": "BF8F7E41E035ABE50DDEB99C4335AF80B8E49C353BC05BF835E87DBECE6A8F38"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\Background.tsx",
+      "sha256": "8A30076BF324D8F05F624FBD6C427D3248E0985A83D9733F62E880299CB1F82D"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\Modal.tsx",
+      "sha256": "492881EC1545E3B36910F26EF7FB3853231396CD79F84CEE8B82BAE713F690FE"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\SettingsModal.tsx",
+      "sha256": "81B3590EAEC48800D8D6976394A6A64985D6C55BD694F495D317752D1DFA5783"
+    },
+    {
+      "path": "src\\renderer\\src\\components\\WindowControls.tsx",
+      "sha256": "8765001259A599E2FED58FC9A447206EA8CA203DCE94E8300A454534FE86D037"
+    },
+    {
+      "path": "src\\renderer\\src\\pages\\VaultPage.tsx",
+      "sha256": "3DA4B79FF6A0D45DB0D4B863C639C2AC014954042C54A2AB3DC283D31D8C0DDE"
+    },
+    {
+      "path": "src\\renderer\\src\\pages\\VaultsPage.tsx",
+      "sha256": "C2D1733D22AFBD9FB5A85C55CC95225FC7C8A5C06A0404C3FA745D2D55E51B96"
+    },
+    {
+      "path": "src\\shared\\types.ts",
+      "sha256": "C053C4926F4C3BE85047A2620123EDBDF1F593F133200C7A83690AF173EA5495"
+    }
+  ]
+}

@@ -1,0 +1,1595 @@
+{
+  "steps": [
+    {
+      "label": "initial",
+      "controls": [
+        {
+          "i": 0,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最小化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1143,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 1,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最大化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1189,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 2,
+          "tag": "button",
+          "cls": "wc close",
+          "text": "",
+          "aria": null,
+          "title": "关闭",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 3,
+          "tag": "button",
+          "cls": "vault-new",
+          "text": "新建保险库",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 64,
+            "y": 405,
+            "w": 1075,
+            "h": 46
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "cls": "edge-tab",
+          "text": "扫描附近设备",
+          "aria": null,
+          "title": "扫描附近设备",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1266,
+            "y": 303,
+            "w": 51,
+            "h": 107
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "cls": "q-btn",
+          "text": "?",
+          "aria": null,
+          "title": "这是什么？",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1329,
+            "y": 61,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "重新扫描",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1468,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "收起",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1504,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "cls": "usb-connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1474,
+            "y": 106,
+            "w": 49,
+            "h": 28
+          }
+        },
+        {
+          "i": 9,
+          "tag": "button",
+          "cls": "connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1468,
+            "y": 169,
+            "w": 52,
+            "h": 30
+          }
+        },
+        {
+          "i": 10,
+          "tag": "button",
+          "cls": "gear",
+          "text": "",
+          "aria": null,
+          "title": "设置",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 10,
+            "y": 682,
+            "w": 34,
+            "h": 34
+          }
+        }
+      ],
+      "text": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。"
+    },
+    {
+      "label": "settings-open",
+      "controls": [
+        {
+          "i": 0,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最小化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1143,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 1,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最大化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1189,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 2,
+          "tag": "button",
+          "cls": "wc close",
+          "text": "",
+          "aria": null,
+          "title": "关闭",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 3,
+          "tag": "button",
+          "cls": "vault-new",
+          "text": "新建保险库",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 64,
+            "y": 405,
+            "w": 825,
+            "h": 46
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "cls": "edge-tab",
+          "text": "扫描附近设备",
+          "aria": null,
+          "title": "扫描附近设备",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1291,
+            "y": 303,
+            "w": 51,
+            "h": 107
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "cls": "q-btn",
+          "text": "?",
+          "aria": null,
+          "title": "这是什么？",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1060,
+            "y": 61,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "重新扫描",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "收起",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "cls": "usb-connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1205,
+            "y": 106,
+            "w": 49,
+            "h": 28
+          }
+        },
+        {
+          "i": 9,
+          "tag": "button",
+          "cls": "connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 169,
+            "w": 52,
+            "h": 30
+          }
+        },
+        {
+          "i": 10,
+          "tag": "button",
+          "cls": "gear",
+          "text": "",
+          "aria": null,
+          "title": "设置",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 10,
+            "y": 682,
+            "w": 34,
+            "h": 34
+          }
+        },
+        {
+          "i": 11,
+          "tag": "button",
+          "cls": "icon-btn plain",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 821,
+            "y": 189,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 12,
+          "tag": "button",
+          "cls": "bg-card on",
+          "text": "默认渐变",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 433,
+            "y": 256,
+            "w": 98,
+            "h": 85
+          }
+        },
+        {
+          "i": 13,
+          "tag": "button",
+          "cls": "bg-card",
+          "text": "流光",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 539,
+            "y": 256,
+            "w": 98,
+            "h": 85
+          }
+        },
+        {
+          "i": 14,
+          "tag": "button",
+          "cls": "bg-card",
+          "text": "星云",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 645,
+            "y": 256,
+            "w": 98,
+            "h": 85
+          }
+        },
+        {
+          "i": 15,
+          "tag": "button",
+          "cls": "bg-card",
+          "text": "▶ 本地视频",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 751,
+            "y": 256,
+            "w": 98,
+            "h": 85
+          }
+        },
+        {
+          "i": 16,
+          "tag": "button",
+          "cls": "switch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 809,
+            "y": 415,
+            "w": 38,
+            "h": 22
+          }
+        },
+        {
+          "i": 17,
+          "tag": "button",
+          "cls": "switch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 809,
+            "y": 456,
+            "w": 38,
+            "h": 22
+          }
+        },
+        {
+          "i": 18,
+          "tag": "button",
+          "cls": "btn primary",
+          "text": "完成",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 795,
+            "y": 503,
+            "w": 53,
+            "h": 32
+          }
+        }
+      ],
+      "text": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n设置\n登录页背景\n默认渐变\n流光\n星云\n▶\n本地视频\n\n选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。\n\n其他\n进入密码（仅门禁，不加密数据）\n开机自动启动\n完成"
+    },
+    {
+      "label": "new-vault-modal",
+      "controls": [
+        {
+          "i": 0,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最小化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1143,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 1,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最大化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1189,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 2,
+          "tag": "button",
+          "cls": "wc close",
+          "text": "",
+          "aria": null,
+          "title": "关闭",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 3,
+          "tag": "button",
+          "cls": "vault-new",
+          "text": "新建保险库",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 64,
+            "y": 405,
+            "w": 825,
+            "h": 46
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "cls": "edge-tab",
+          "text": "扫描附近设备",
+          "aria": null,
+          "title": "扫描附近设备",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1291,
+            "y": 303,
+            "w": 51,
+            "h": 107
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "cls": "q-btn",
+          "text": "?",
+          "aria": null,
+          "title": "这是什么？",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1060,
+            "y": 61,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "重新扫描",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "收起",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "cls": "usb-connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1205,
+            "y": 106,
+            "w": 49,
+            "h": 28
+          }
+        },
+        {
+          "i": 9,
+          "tag": "button",
+          "cls": "connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 169,
+            "w": 52,
+            "h": 30
+          }
+        },
+        {
+          "i": 10,
+          "tag": "button",
+          "cls": "gear",
+          "text": "",
+          "aria": null,
+          "title": "设置",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 10,
+            "y": 682,
+            "w": 34,
+            "h": 34
+          }
+        },
+        {
+          "i": 11,
+          "tag": "button",
+          "cls": "icon-btn plain",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 781,
+            "y": 257,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 12,
+          "tag": "input",
+          "cls": "",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": null,
+          "placeholder": "例如：个人主力",
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 473,
+            "y": 319,
+            "w": 336,
+            "h": 39
+          }
+        },
+        {
+          "i": 13,
+          "tag": "button",
+          "cls": "swatch on",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 473,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 14,
+          "tag": "button",
+          "cls": "swatch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 509,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 15,
+          "tag": "button",
+          "cls": "swatch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 545,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 16,
+          "tag": "button",
+          "cls": "swatch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 581,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 17,
+          "tag": "button",
+          "cls": "swatch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 617,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 18,
+          "tag": "button",
+          "cls": "swatch",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 653,
+            "y": 392,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 19,
+          "tag": "button",
+          "cls": "btn",
+          "text": "取消",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 694,
+            "y": 436,
+            "w": 53,
+            "h": 32
+          }
+        },
+        {
+          "i": 20,
+          "tag": "button",
+          "cls": "btn primary",
+          "text": "保存",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 755,
+            "y": 436,
+            "w": 53,
+            "h": 32
+          }
+        }
+      ],
+      "text": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n新建保险库\n保险库名称\n图标颜色\n取消\n保存"
+    },
+    {
+      "label": "after-create-vault",
+      "controls": [
+        {
+          "i": 0,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最小化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1143,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 1,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最大化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1189,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 2,
+          "tag": "button",
+          "cls": "wc close",
+          "text": "",
+          "aria": null,
+          "title": "关闭",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 3,
+          "tag": "div",
+          "cls": "vault-card",
+          "text": "Q QA 探针保险库 刚刚更新",
+          "aria": null,
+          "title": null,
+          "type": null,
+          "placeholder": null,
+          "role": "button",
+          "tabindex": "0",
+          "disabled": null,
+          "value": "",
+          "bbox": {
+            "x": 66,
+            "y": 325,
+            "w": 821,
+            "h": 63
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "cls": "vault-new",
+          "text": "新建保险库",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 64,
+            "y": 401,
+            "w": 825,
+            "h": 46
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "cls": "edge-tab",
+          "text": "扫描附近设备",
+          "aria": null,
+          "title": "扫描附近设备",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1291,
+            "y": 303,
+            "w": 51,
+            "h": 107
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "cls": "q-btn",
+          "text": "?",
+          "aria": null,
+          "title": "这是什么？",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1060,
+            "y": 61,
+            "w": 19,
+            "h": 19
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "重新扫描",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "收起",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 56,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 9,
+          "tag": "button",
+          "cls": "usb-connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1205,
+            "y": 106,
+            "w": 49,
+            "h": 28
+          }
+        },
+        {
+          "i": 10,
+          "tag": "button",
+          "cls": "connect",
+          "text": "连接",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1199,
+            "y": 169,
+            "w": 52,
+            "h": 30
+          }
+        },
+        {
+          "i": 11,
+          "tag": "button",
+          "cls": "gear",
+          "text": "",
+          "aria": null,
+          "title": "设置",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 10,
+            "y": 682,
+            "w": 34,
+            "h": 34
+          }
+        }
+      ],
+      "text": "保险库\n1 个保险库\nQ\nQA 探针保险库\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n已创建保险库「QA 探针保险库」"
+    },
+    {
+      "label": "vault-page",
+      "controls": [
+        {
+          "i": 0,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最小化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1143,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 1,
+          "tag": "button",
+          "cls": "wc",
+          "text": "",
+          "aria": null,
+          "title": "最大化",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1189,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 2,
+          "tag": "button",
+          "cls": "wc close",
+          "text": "",
+          "aria": null,
+          "title": "关闭",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 1235,
+            "y": 0,
+            "w": 46,
+            "h": 36
+          }
+        },
+        {
+          "i": 3,
+          "tag": "button",
+          "cls": "",
+          "text": "",
+          "aria": null,
+          "title": "新建分类",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 197,
+            "y": 110,
+            "w": 20,
+            "h": 20
+          }
+        },
+        {
+          "i": 4,
+          "tag": "button",
+          "cls": "side-btn",
+          "text": "回收站",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 12,
+            "y": 243,
+            "w": 211,
+            "h": 34
+          }
+        },
+        {
+          "i": 5,
+          "tag": "button",
+          "cls": "api-card",
+          "text": "本地 API 运行中 · 127.0.0.1:38470",
+          "aria": null,
+          "title": "本地 API 状态",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 12,
+            "y": 584,
+            "w": 211,
+            "h": 50
+          }
+        },
+        {
+          "i": 6,
+          "tag": "button",
+          "cls": "side-btn",
+          "text": "锁定",
+          "aria": null,
+          "title": null,
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 12,
+            "y": 642,
+            "w": 211,
+            "h": 34
+          }
+        },
+        {
+          "i": 7,
+          "tag": "button",
+          "cls": "icon-btn",
+          "text": "",
+          "aria": null,
+          "title": "按更新时间排序",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 477,
+            "y": 53,
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "i": 8,
+          "tag": "button",
+          "cls": "add-btn",
+          "text": "",
+          "aria": null,
+          "title": "新建密码项",
+          "type": "button",
+          "placeholder": null,
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 511,
+            "y": 52,
+            "w": 30,
+            "h": 30
+          }
+        },
+        {
+          "i": 9,
+          "tag": "input",
+          "cls": "",
+          "text": "",
+          "aria": null,
+          "title": null,
+          "type": null,
+          "placeholder": "搜索此分类…",
+          "role": null,
+          "tabindex": null,
+          "disabled": false,
+          "value": "",
+          "bbox": {
+            "x": 287,
+            "y": 101,
+            "w": 208,
+            "h": 20
+          }
+        }
+      ],
+      "text": "Q\nQA 探针保险库\n0 个分类 · 0 个密码项\n分类\n还没有分类\n点右上角 + 新建一个\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n未选择分类0 项\n⌘K\n先新建一个分类，再添加密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已创建保险库「QA 探针保险库」"
+    }
+  ],
+  "bounds": {
+    "bounds": {
+      "x": 213,
+      "y": 149,
+      "width": 1282,
+      "height": 722
+    },
+    "contentSize": [
+      1281,
+      722
+    ],
+    "isMinimized": false,
+    "isVisible": true,
+    "isFocused": true,
+    "isMaximized": false,
+    "isFullScreen": false,
+    "prefs": {
+      "allowRunningInsecureContent": false,
+      "contextIsolation": true,
+      "disableDialogs": false,
+      "disablePopups": false,
+      "disableWakeLocks": false,
+      "enableBlinkFeatures": "",
+      "experimentalFeatures": false,
+      "javascript": true,
+      "nodeIntegration": false,
+      "nodeIntegrationInSubFrames": false,
+      "nodeIntegrationInWorker": false,
+      "safeDialogs": false,
+      "safeDialogsMessage": "",
+      "sandbox": false,
+      "webSecurity": true,
+      "webviewTag": false
+    },
+    "url": "file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/worktrees/pc-qa/out/renderer/index.html"
+  },
+  "viewport": {
+    "innerWidth": 1281,
+    "innerHeight": 722,
+    "dpr": 1.5,
+    "docScrollW": 1281,
+    "docScrollH": 722,
+    "stageRect": null,
+    "ratio": null
+  },
+  "shotInitial": {
+    "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\probe-01-initial.jpg",
+    "sha256": "fd5ea773f306c6c9542eceb6de6d643b7a9bc411e1726b0eafb6027a53b8b39a",
+    "bytes": 7189
+  },
+  "api": {
+    "port": 38470,
+    "url": "http://127.0.0.1:38470",
+    "status": {
+      "ok": true,
+      "data": {
+        "ok": true,
+        "name": "squirrel-vault",
+        "version": "0.2.0",
+        "vaultCount": 0
+      }
+    }
+  },
+  "settingsCandidates": {
+    "textBtn": 0,
+    "gearCandidates": 1
+  },
+  "shotSettings": {
+    "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\probe-02-settings.jpg",
+    "sha256": "243ec7e05ce2aeb3c058b2e74d55180f0a4f8fb7f2dba399e93a3bc22a148a5d",
+    "bytes": 36063
+  },
+  "settingsClosedByEsc": false,
+  "afterEscText": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n设置\n登录页背景\n默认渐变\n流光\n星云\n▶\n本地视频\n\n选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。\n\n其他\n进入密码（仅门禁，不加密数据）\n开机自动启动\n完成",
+  "hasNewVaultBtn": 1,
+  "shotNewVaultModal": {
+    "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\probe-03-new-vault-modal.jpg",
+    "sha256": "842175985f392d4c9c06b0d4caa4da4984e505fb1fc24c3618e79cdcf56bd1c0",
+    "bytes": 29760
+  },
+  "titleInputFocused": true,
+  "afterCreateText": "保险库\n1 个保险库\nQ\nQA 探针保险库\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n已创建保险库「QA 探针保险库」",
+  "shotAfterCreate": {
+    "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\probe-04-after-create.jpg",
+    "sha256": "fc1b2b71689be2b90f90f12d7dab64addd34304e58e3e71311f8114d13cd27ec",
+    "bytes": 38155
+  },
+  "cardCount": 1,
+  "vaultPageText": "Q\nQA 探针保险库\n0 个分类 · 0 个密码项\n分类\n还没有分类\n点右上角 + 新建一个\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n未选择分类0 项\n⌘K\n先新建一个分类，再添加密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已创建保险库「QA 探针保险库」",
+  "shotVaultPage": {
+    "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\probe-05-vault-page.jpg",
+    "sha256": "eaea29619a37411a66017df8a402e62ffc847f0110110755da9b643d106b0afa",
+    "bytes": 32936
+  },
+  "logs": {
+    "console": [],
+    "pageErrors": [],
+    "stderr": [],
+    "stdout": []
+  },
+  "realDataUnchanged": true
+}

@@ -1,0 +1,194 @@
+{
+  "runId": "pc-baseline-20261225225034",
+  "timestamp": "2026-12-25T22:50:34.5195040+08:00",
+  "commit": "3f45d4b65fcd091c993acb30deb4a08f440a87fa",
+  "gitTree": "be0582dd74ed4752f8cf31a31f601b7f778b9816",
+  "gitStatus": [
+    " M src/shared/types.ts",
+    "?? resources/",
+    "?? src/renderer/src/builtinLogos.ts"
+  ],
+  "os": "Microsoft Windows 11 专业版 10.0.26300 build 26300",
+  "computerName": "MECHREVO",
+  "node": "v24.18.0",
+  "electron": "45.8.2",
+  "adapters": [
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::4ddd:3d6b:d299:b1fb%53",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet8",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::ca9f:891e:6648:3a0a%14",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet1",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::2bf6:c0bc:2b43:b05c%9",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "本地连接* 2",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::d0aa:5998:335f:5f99%10",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "蓝牙网络连接",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::1076:6074:5a6b:2a76%11",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "本地连接* 1",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::2f47:d91c:2941:5d3f%2",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "以太网",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::944e:807e:1830:3d1f%22",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "WLAN",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::e64f:7b37:de4b:5662%5",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "香菇加速器",
+      "AddressFamily": 23,
+      "IPAddress": "fe80::8e96:88d7:f0e5:a54b%16",
+      "PrefixLength": 64
+    },
+    {
+      "InterfaceAlias": "香菇加速器",
+      "AddressFamily": 23,
+      "IPAddress": "fd00:7574:7261::1",
+      "PrefixLength": 128
+    },
+    {
+      "InterfaceAlias": "Loopback Pseudo-Interface 1",
+      "AddressFamily": 23,
+      "IPAddress": "::1",
+      "PrefixLength": 128
+    },
+    {
+      "InterfaceAlias": "vEthernet (WSL (Hyper-V firewall))",
+      "AddressFamily": 2,
+      "IPAddress": "192.168.16.1",
+      "PrefixLength": 20
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet8",
+      "AddressFamily": 2,
+      "IPAddress": "192.168.150.1",
+      "PrefixLength": 24
+    },
+    {
+      "InterfaceAlias": "VMware Network Adapter VMnet1",
+      "AddressFamily": 2,
+      "IPAddress": "192.168.119.1",
+      "PrefixLength": 24
+    },
+    {
+      "InterfaceAlias": "本地连接* 2",
+      "AddressFamily": 2,
+      "IPAddress": "169.254.107.126",
+      "PrefixLength": 16
+    },
+    {
+      "InterfaceAlias": "蓝牙网络连接",
+      "AddressFamily": 2,
+      "IPAddress": "169.254.21.234",
+      "PrefixLength": 16
+    },
+    {
+      "InterfaceAlias": "本地连接* 1",
+      "AddressFamily": 2,
+      "IPAddress": "169.254.62.121",
+      "PrefixLength": 16
+    },
+    {
+      "InterfaceAlias": "以太网",
+      "AddressFamily": 2,
+      "IPAddress": "172.18.160.85",
+      "PrefixLength": 19
+    },
+    {
+      "InterfaceAlias": "WLAN",
+      "AddressFamily": 2,
+      "IPAddress": "192.168.31.123",
+      "PrefixLength": 24
+    },
+    {
+      "InterfaceAlias": "香菇加速器",
+      "AddressFamily": 2,
+      "IPAddress": "192.168.255.253",
+      "PrefixLength": 30
+    },
+    {
+      "InterfaceAlias": "Loopback Pseudo-Interface 1",
+      "AddressFamily": 2,
+      "IPAddress": "127.0.0.1",
+      "PrefixLength": 8
+    }
+  ],
+  "adaptersStatus": [
+    {
+      "Name": "以太网",
+      "Status": "Up",
+      "LinkSpeed": "1 Gbps",
+      "MacAddress": "B0-25-AA-89-CC-0A"
+    },
+    {
+      "Name": "香菇加速器",
+      "Status": "Up",
+      "LinkSpeed": "1 Gbps",
+      "MacAddress": "00-FF-A6-25-AE-C2"
+    },
+    {
+      "Name": "VMware Network Adapter VMnet8",
+      "Status": "Up",
+      "LinkSpeed": "100 Mbps",
+      "MacAddress": "00-50-56-C0-00-08"
+    },
+    {
+      "Name": "vEthernet (WSL (Hyper-V firewall))",
+      "Status": "Up",
+      "LinkSpeed": "10 Gbps",
+      "MacAddress": "00-15-5D-FF-13-D2"
+    },
+    {
+      "Name": "蓝牙网络连接",
+      "Status": "Disconnected",
+      "LinkSpeed": "3 Mbps",
+      "MacAddress": "94-B6-09-2B-3E-2C"
+    },
+    {
+      "Name": "VMware Network Adapter VMnet1",
+      "Status": "Up",
+      "LinkSpeed": "100 Mbps",
+      "MacAddress": "00-50-56-C0-00-01"
+    },
+    {
+      "Name": "WLAN",
+      "Status": "Up",
+      "LinkSpeed": "2.4 Gbps",
+      "MacAddress": "94-B6-09-2B-3E-28"
+    }
+  ],
+  "listeningPorts": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 38473,
+      "OwningProcess": 41104
+    }
+  ]
+}

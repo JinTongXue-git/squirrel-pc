@@ -1,0 +1,7 @@
+{
+  "suite": "qa2-functional-gaps",
+  "total": 16,
+  "pass": 5,
+  "fail": 11,
+  "realDataUnchanged": true
+}

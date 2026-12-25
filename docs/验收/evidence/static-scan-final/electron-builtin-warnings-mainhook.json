@@ -1,0 +1,9 @@
+{
+  "appDir": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc",
+  "testedAt": "2026-12-25T16:44:00.346Z",
+  "totalMessages": 1,
+  "allMessages": [
+    "The Content Security Policy directive 'frame-ancestors' is ignored when delivered via a <meta> element."
+  ],
+  "warns": []
+}

@@ -1,0 +1,265 @@
+{
+  "suite": "postfix-agent-bridge",
+  "runId": "postfix-agent-bridge-2026-12-25T16-30-17-530Z",
+  "updatedAt": "2026-12-25T16:30:34.462Z",
+  "results": [
+    {
+      "id": "AG-01",
+      "title": "默认关闭原则：未设置 SQUIRREL_DEBUG_API=1 时不挂载调试接口、不写发现文件",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:18.148Z",
+      "status": "PASS",
+      "evidence": {
+        "debugBridgeFileExists": false
+      },
+      "durationMs": 2508,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-02",
+      "title": "安全边界：发现文件齐全权限受限、仅 /ping 与 /agent/manifest 免 token、token 三种传递方式、Origin 防护",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:20.657Z",
+      "status": "PASS",
+      "evidence": {
+        "actionCount": 75,
+        "protectedAll401": true,
+        "threeTokenWaysOk": true,
+        "evilOriginStatus": 403
+      },
+      "durationMs": 53,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-03",
+      "title": "端口占用 EADDRINUSE 自动递增、发现文件写真实端口、正常退出自动清理发现文件",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:20.710Z",
+      "status": "PASS",
+      "evidence": {
+        "preferredPort": 38630,
+        "actualPort": 38631,
+        "discoveryDeletedOnExit": true
+      },
+      "durationMs": 1923,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-04",
+      "title": "语义动作 CRUD、参数校验、结构化错误码、state_version 单调递增、state 零敏感明文",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:22.634Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'id')",
+        "stack": "TypeError: Cannot read properties of null (reading 'id')\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:186:27)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:168:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-04.png",
+        "sha256": "f84fa5210b147769320a0672bd801dc0e43e9ae629e7a0bb763e1638522fcaea",
+        "bytes": 46916
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n1 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 362,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-04B",
+      "title": "眼睛切为明文后（input type=\"text\"）/agent/state 的 form 与 tree 仍绝不返回密码明文",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:22.996Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading '0')",
+        "stack": "TypeError: Cannot read properties of null (reading '0')\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:216:61)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:211:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-04B.png",
+        "sha256": "09f7260db03c6895eb9f25c92532c47944becf011db7798058b5a70fafe7e7c9",
+        "bytes": 46913
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n1 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 249,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-05",
+      "title": "截图：png/jpeg/webp × binary/base64/data_uri/path/url + tree/diff/hash/palette、响应头、WebP 魔数、非旧帧、最小化恢复",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:23.246Z",
+      "status": "PASS",
+      "evidence": {
+        "matrixCount": 6,
+        "matrixSample": [
+          "png/binary:140433B",
+          "png/其余4种as OK",
+          "jpeg/binary:62639B",
+          "jpeg/其余4种as OK",
+          "webp/binary:30486B",
+          "webp/其余4种as OK"
+        ],
+        "extraAsOk": true,
+        "ocrCapCode": "capability_not_supported",
+        "frameShaChanged": true,
+        "minimizedAutoRestored": true
+      },
+      "durationMs": 5904,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-06",
+      "title": "弹窗防卡死（回应用户投诉）：MODAL_BLOCKING 拦截背景误点、不叠弹窗、close_top_modal 一次一层、close_all_modals 归零",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:29.151Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading '0')",
+        "stack": "TypeError: Cannot read properties of null (reading '0')\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:386:65)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:352:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-06.png",
+        "sha256": "630b6b12d72fbae6b2d830047078ac6f066961bdba0cdc1c65331080901e7fd7",
+        "bytes": 52657
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\nA\nAgent表单弹窗创建库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n已创建保险库「Agent表单弹窗创建库」",
+      "durationMs": 2278,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-07",
+      "title": "动作分级：safe/normal/danger、dry_run 无副作用免确认、danger 无 confirm 拒绝执行",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:31.430Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'length')",
+        "stack": "TypeError: Cannot read properties of null (reading 'length')\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:415:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:410:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-07.png",
+        "sha256": "e8dad4e15a596340192fd6eae323effd0a8ce6ccc30083462d6ecaa888ff073e",
+        "bytes": 52711
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\nA\nAgent表单弹窗创建库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\nmechrevo\n电脑 · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n已创建保险库「Agent表单弹窗创建库」",
+      "durationMs": 306,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-08",
+      "title": "审计与日志脱敏（内存与磁盘 api.jsonl 均不含密码明文、不含 token）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:31.737Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading '0')",
+        "stack": "TypeError: Cannot read properties of null (reading '0')\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:437:122)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:435:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-08.png",
+        "sha256": "5bc68de10aa1b41a5ca6adfc5cc30f785255eea0021084403e027c7546345150",
+        "bytes": 52690
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\nA\nAgent表单弹窗创建库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。\n已创建保险库「Agent表单弹窗创建库」",
+      "durationMs": 244,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-09",
+      "title": "wait / async task_id / cancel / SSE events / record+replay / 旧端点带 token 兼容 / 不抢焦点",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:31.982Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "debug-bridge.ts 源码中绝不可存在 win.focus()/webContents.focus() 抢焦点调用",
+        "stack": "CheckError: debug-bridge.ts 源码中绝不可存在 win.focus()/webContents.focus() 抢焦点调用\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:521:5)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:461:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-09.png",
+        "sha256": "3f5f6c56b862c317f3f0e348ba9982ebe6d0db13f732a496370627acfd4c5257",
+        "bytes": 43815
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\nA\nAgent表单弹窗创建库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 1694,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    },
+    {
+      "id": "AG-10",
+      "title": "节流缓冲与防狂闪：并发 8 连发点击强制 ≥10ms 间隔、settle_ms:0 也不破底线、fill_form 字段间隔防覆盖、/tap 弹窗遮挡拦截与按压间隔",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:33.677Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "AG-10 打开测试库应成功：{\"protocol_version\":\"1.0\",\"ok\":false,\"task_id\":null,\"error\":{\"code\":\"INVALID_PARAMS\",\"message\":\"open_vault 需要 vault_id 或 name 参数\"},\"state_version\":33,\"page\":\"home\",\"modal\":null,\"elapsed_ms\":171}",
+        "stack": "CheckError: AG-10 打开测试库应成功：{\"protocol_version\":\"1.0\",\"ok\":false,\"task_id\":null,\"error\":{\"code\":\"INVALID_PARAMS\",\"message\":\"open_vault 需要 vault_id 或 name 参数\"},\"state_version\":33,\"page\":\"home\",\"modal\":null,\"elapsed_ms\":171}\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:542:5)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-agent.mjs:534:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge\\FAIL-AG-10.png",
+        "sha256": "c540e130b0ade0463e2987ed1cb4520f8da626a41de2d1dfc81b585a8d0f6f4b",
+        "bytes": 48640
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n3 个保险库\nA\nAgent接口测试库\n0 个密码项 · 刚刚更新\nA\nAgent表单弹窗创建库\n0 个密码项 · 刚刚更新\nA\nAG10节流测试库\n0 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 785,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-agent-bridge"
+    }
+  ]
+}

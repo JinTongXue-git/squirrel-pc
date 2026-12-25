@@ -1,0 +1,137 @@
+{
+  "suite": "postfix-sync",
+  "runId": "postfix-sync-2026-12-25T16-29-45-215Z",
+  "updatedAt": "2026-12-25T16:30:15.670Z",
+  "results": [
+    {
+      "id": "S-01",
+      "title": "同一台手机 USB 横条 + WiFi 广播合并为一张卡（显示 WiFi 已合并），不再双卡并列（初测 G-13 转 PASS）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:29:46.608Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "USB 模拟手机未被发现（10000ms）",
+        "expected": "条件成立",
+        "actual": "Cannot read properties of null (reading 'devices')",
+        "stack": "CheckError: USB 模拟手机未被发现（10000ms）\n    at poll (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:51:9)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:139:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:137:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync\\FAIL-S-01.png",
+        "sha256": "0f1769edab3eeb417e4d68e3c5bcc98a756e3b8ffe50dcb48c5ffe10258a9fa9",
+        "bytes": 37489
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\n电\n电脑源库\n1 个密码项 · 刚刚更新\n电\n电脑目标库\n1 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\n正在搜索附近设备…\n手机和电脑连同一个 WiFi，约 2 秒内会互相出现。\n不在同一个 WiFi 时，用数据线连上手机并打开「USB 调试」，会自动出现在下面（USB 横条）。\n手机端需要安装松鼠，并停留在「保险库」列表页。\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 10237,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-02",
+      "title": "PC 发起连接 → 配对码交换 → 点「从电脑同步到手机」UI 按钮 → 手机正确收到源库包",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:29:56.846Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "配对后 PC 未进入 connected 状态（5000ms）",
+        "expected": "条件成立",
+        "actual": "Cannot read properties of null (reading 'session')",
+        "stack": "CheckError: 配对后 PC 未进入 connected 状态（5000ms）\n    at poll (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:51:9)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:213:7)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:183:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync\\FAIL-S-02.png",
+        "sha256": "65a4d64d0b577f64b57551068593fc775567f10cdf95c3dd1481f9d2ad87f97e",
+        "bytes": 43088
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\n电\n电脑源库\n1 个密码项 · 刚刚更新\n电\n电脑目标库\n1 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\n同一 WiFi · 局域网直连\n连接未完成\n连接已断开\n关闭\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 5873,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-03",
+      "title": "点「从手机同步到电脑」合并进所选本机目标库（不乱建新库、不清空原有密码），receive 帧不污染线上协议",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:02.719Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "条件等待超时（5000ms）",
+        "expected": "条件成立",
+        "actual": "Cannot read properties of null (reading 'session')",
+        "stack": "CheckError: 条件等待超时（5000ms）\n    at poll (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:51:9)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:274:7)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:246:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync\\FAIL-S-03.png",
+        "sha256": "ad16b074e8f792d82d4a7f223b34a786c624ba2667560ea199b1a143fc03b75c",
+        "bytes": 43140
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\n电\n电脑源库\n1 个密码项 · 刚刚更新\n电\n电脑目标库\n1 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\n同一 WiFi · 局域网直连\n连接未完成\n连接已断开\n关闭\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 5869,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-04",
+      "title": "对端（手机）发起 receive 拉取：PC 优先导出手机指定的 sourceVaultId 而非盲目取最新库",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:08.589Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "条件等待超时（5000ms）",
+        "expected": "条件成立",
+        "actual": "Cannot read properties of null (reading 'session')",
+        "stack": "CheckError: 条件等待超时（5000ms）\n    at poll (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:51:9)\n    at async suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:356:7)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:420:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa-postfix-sync.mjs:318:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync\\FAIL-S-04.png",
+        "sha256": "7b4fce058f1d197e68e28473e97ce269ef86c6082bfa34832d576f46f6fa47ac",
+        "bytes": 46751
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\n电\n电脑源库\n1 个密码项 · 刚刚更新\n电\n电脑目标库\n1 个密码项 · 刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\n同一 WiFi · 局域网直连\n与 测试手机Mock 同步完成\n1\n新增条目\n0\n更新条目\n0\n分类总数\n完成\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 5857,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    },
+    {
+      "id": "S-05",
+      "title": "未配对会话无法通过 action/vault 帧直接拉库或写库（反向 PC 作为 responder）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T16:30:14.447Z",
+      "status": "PASS",
+      "evidence": {
+        "replyTypes": [],
+        "leakedVaultFrame": false
+      },
+      "durationMs": 1223,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\postfix-sync"
+    }
+  ]
+}

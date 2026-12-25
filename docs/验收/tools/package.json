@@ -1,0 +1,1 @@
+{"name":"pc-qa-tools","private":true,"dependencies":{"@doyensec/electronegativity":"1.10.3","playwright-core":"1.66.1"}}

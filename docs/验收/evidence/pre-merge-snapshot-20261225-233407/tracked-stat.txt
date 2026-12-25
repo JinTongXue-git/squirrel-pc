@@ -1,0 +1,13 @@
+ package.json                          |   1 +
+ src/main/api.ts                       |  83 ++++++++++++-
+ src/main/debug-bridge.ts              |  34 ++++++
+ src/main/ipc.ts                       |  42 ++++++-
+ src/main/merge.ts                     |  38 +++++-
+ src/main/service.ts                   |  62 +++++++++-
+ src/main/window.ts                    |  36 +++++-
+ src/preload/index.ts                  |  10 +-
+ src/renderer/src/pages/VaultPage.tsx  | 196 +++++++++++++++++++++----------
+ src/renderer/src/pages/VaultsPage.tsx |  38 +++---
+ src/renderer/src/styles.css           | 214 ++++++++++++++++++++++++++++++++++
+ src/shared/types.ts                   |  62 +++++++++-
+ 12 files changed, 714 insertions(+), 102 deletions(-)

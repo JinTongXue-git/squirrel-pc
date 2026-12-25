@@ -1,0 +1,1367 @@
+diff --git a/package.json b/package.json
+index da26bbb..8c1a696 100644
+--- a/package.json
++++ b/package.json
+@@ -21,6 +21,7 @@
+     "directories": { "output": "release" },
+     "files": ["out/**/*", "package.json"],
+     "win": {
++      "icon": "resources/icon.png",
+       "target": ["nsis", "portable"]
+     },
+     "nsis": {
+diff --git a/src/main/api.ts b/src/main/api.ts
+index 5f1f531..8776cf5 100644
+--- a/src/main/api.ts
++++ b/src/main/api.ts
+@@ -1,5 +1,8 @@
+ import http from 'node:http'
+ import type { AddressInfo } from 'node:net'
++import { BUILTIN_LOGO_CATALOG } from '../shared/builtinLogosMeta'
++import type { AvatarProcessInput } from '../shared/types'
++import { applyAvatarProcess } from './avatar'
+ import { AppError, type VaultService } from './service'
+ 
+ const PREFERRED_PORT = 38470
+@@ -54,6 +57,67 @@ function readBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
+   })
+ }
+ 
++function readRawBuffer(req: http.IncomingMessage, maxBytes: number): Promise<Buffer> {
++  return new Promise((resolve, reject) => {
++    const chunks: Buffer[] = []
++    let size = 0
++    req.on('data', (chunk: Buffer) => {
++      size += chunk.length
++      if (size > maxBytes) {
++        reject(new AppError('invalid_args', '请求体过大', 413))
++        req.destroy()
++        return
++      }
++      chunks.push(chunk)
++    })
++    req.on('end', () => resolve(Buffer.concat(chunks)))
++    req.on('error', (err) => reject(err))
++  })
++}
++
++async function handleAvatarApi(
++  service: VaultService,
++  query: URLSearchParams,
++  req: http.IncomingMessage,
++): Promise<AvatarProcessInput> {
++  const numParam = (k: string): number | undefined => {
++    const v = query.get(k)
++    if (v === null || v === '') return undefined
++    const n = Number(v)
++    return Number.isFinite(n) ? n : undefined
++  }
++  const input: AvatarProcessInput = {
++    imageBase64: query.get('imageBase64') ?? undefined,
++    logo: query.get('logo') ?? undefined,
++    target: (query.get('target') as 'entry' | 'vault' | undefined) ?? undefined,
++    vaultId: query.get('vaultId') ?? undefined,
++    entryId: query.get('entryId') ?? undefined,
++    idHint: query.get('id') ?? undefined,
++    sourceFilePath: query.get('sourceFilePath') ?? undefined,
++    replaceOriginalFile: query.get('replaceOriginalFile') === 'true',
++    cropX: numParam('cropX'),
++    cropY: numParam('cropY'),
++    cropSize: numParam('cropSize'),
++  }
++  const rawBuf = await readRawBuffer(req, 30 * 1024 * 1024)
++  if (rawBuf.length > 0) {
++    const ct = (req.headers['content-type'] || '').toLowerCase()
++    if (ct.includes('json') || rawBuf[0] === 0x7b) {
++      let parsed: Record<string, unknown>
++      try {
++        parsed = JSON.parse(rawBuf.toString('utf8')) as Record<string, unknown>
++      } catch {
++        throw new AppError('invalid_args', '请求体不是合法 JSON')
++      }
++      Object.assign(input, parsed)
++    } else {
++      // 原始二进制图片 body：直接按图片处理
++      input.imageBase64 = rawBuf.toString('base64')
++    }
++  }
++  return input
++}
++
+ function route(
+   service: VaultService,
+   method: string,
+@@ -70,10 +134,16 @@ function route(
+     return { ok: true, name: 'squirrel-vault', version: '0.2.0', vaultCount: vaults.length }
+   }
+ 
++  if (rest[0] === 'avatar') {
++    if (rest.length === 2 && rest[1] === 'logos' && method === 'GET') {
++      return { count: BUILTIN_LOGO_CATALOG.length, logos: BUILTIN_LOGO_CATALOG }
++    }
++  }
++
+   if (rest[0] === 'vaults') {
+     if (rest.length === 1) {
+       if (method === 'GET') return service.listVaults()
+-      if (method === 'POST') return service.createVault({ name: String(body.name ?? ''), color: body.color as string | undefined })
++      if (method === 'POST') return service.createVault({ name: String(body.name ?? ''), color: body.color as string | undefined, avatar: body.avatar as string | undefined })
+     }
+     const vaultId = rest[1]
+     if (rest.length === 2) {
+@@ -85,7 +155,7 @@ function route(
+           entryCount: snap.data.entries.filter((e) => !e.deletedAt).length,
+         }
+       }
+-      if (method === 'PATCH') return service.updateVault(vaultId, body as { name?: string; color?: string })
++      if (method === 'PATCH') return service.updateVault(vaultId, body as { name?: string; color?: string; avatar?: string })
+       if (method === 'DELETE') {
+         service.deleteVault(vaultId)
+         return { deleted: true }
+@@ -168,6 +238,15 @@ export function startApiServer(service: VaultService, onChanged: () => void): Pr
+       let ok = true
+       let errorCode: string | undefined
+       try {
++        // 头像处理接口支持原始图片二进制 body（可达数十 MB），走专门的读取分支
++        if (url.pathname === '/api/avatar/process' && (method === 'POST' || method === 'PUT')) {
++          const avatarInput = await handleAvatarApi(service, url.searchParams, req)
++          const avatarData = applyAvatarProcess(service, avatarInput)
++          service.audit({ ts: Date.now(), method, path: url.pathname, ok: true })
++          if (avatarData.target) onChanged()
++          send(res, 200, { ok: true, data: avatarData })
++          return
++        }
+         const body = method === 'POST' || method === 'PATCH' || method === 'PUT' ? await readBody(req) : {}
+         const data = route(service, method, seg, url.searchParams, body)
+         if (method !== 'GET') {
+diff --git a/src/main/debug-bridge.ts b/src/main/debug-bridge.ts
+index 69f0437..95bb230 100644
+--- a/src/main/debug-bridge.ts
++++ b/src/main/debug-bridge.ts
+@@ -103,6 +103,40 @@ async function handle(req: IncomingMessage, res: ServerResponse, deps: DebugBrid
+     return json(res, 200, result)
+   }
+ 
++  if (path === '/eval') {
++    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
++    const js = q.get('js') ?? ''
++    if (!js) return json(res, 400, { ok: false, message: '需要 js 参数' })
++    try {
++      const result = await win.webContents.executeJavaScript(js, true)
++      return json(res, 200, { ok: true, result: result ?? null })
++    } catch (err) {
++      return json(res, 200, { ok: false, message: String(err) })
++    }
++  }
++
++  if (path === '/clickTestId') {
++    const id = q.get('id') ?? ''
++    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
++    const result = await win.webContents.executeJavaScript(
++      `(() => { const el = document.querySelector('[data-testid="${id.replace(/"/g, '')}"]'); if (!el) return { ok: false, message: '找不到 data-testid=${id}' }; el.click(); return { ok: true, clicked: el.getAttribute('data-testid') } })()`,
++      true,
++    )
++    return json(res, 200, result)
++  }
++
++  if (path === '/clipboard') {
++    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
++    const textValue = await win.webContents.executeJavaScript('window.nima.clipboardRead()', true)
++    return json(res, 200, { ok: true, text: textValue, length: String(textValue ?? '').length })
++  }
++
++  if (path === '/apiInfo') {
++    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
++    const info = await win.webContents.executeJavaScript('window.nima.getApiInfo()', true)
++    return json(res, 200, { ok: true, info })
++  }
++
+   if (path === '/tap') {
+     const x = Number(q.get('x'))
+     const y = Number(q.get('y'))
+diff --git a/src/main/ipc.ts b/src/main/ipc.ts
+index 9fdab59..9986457 100644
+--- a/src/main/ipc.ts
++++ b/src/main/ipc.ts
+@@ -1,8 +1,9 @@
+-import { app, BrowserWindow, ipcMain } from 'electron'
+-import type { ApiInfo, EntryInput, EntryPatch, Settings, SyncAction } from '../shared/types'
++import { app, BrowserWindow, clipboard, ipcMain } from 'electron'
++import type { ApiInfo, AvatarProcessInput, EntryInput, EntryPatch, Settings, SyncAction } from '../shared/types'
++import { applyAvatarProcess } from './avatar'
+ import type { VaultService } from './service'
+ import type { SyncService } from './sync'
+-import { toggleMaximize } from './window'
++import { openExternalSafe, toggleMaximize } from './window'
+ 
+ export interface IpcDeps {
+   getApiInfo: () => ApiInfo
+@@ -22,8 +23,8 @@ export function registerIpc(service: VaultService, deps: IpcDeps): void {
+ 
+   /* 保险库 */
+   handle('vaults:list', () => service.listVaults())
+-  handle('vaults:create', (input: { name: string; color?: string }) => service.createVault(input), true)
+-  handle('vaults:update', (id: string, patch: { name?: string; color?: string }) => service.updateVault(id, patch), true)
++  handle('vaults:create', (input: { name: string; color?: string; avatar?: string }) => service.createVault(input), true)
++  handle('vaults:update', (id: string, patch: { name?: string; color?: string; avatar?: string }) => service.updateVault(id, patch), true)
+   handle('vaults:delete', (id: string) => service.deleteVault(id), true)
+ 
+   /* 保险库内容 */
+@@ -55,6 +56,37 @@ export function registerIpc(service: VaultService, deps: IpcDeps): void {
+   handle('video:pick', () => deps.pickVideo())
+   handle('api:info', () => deps.getApiInfo())
+ 
++  /* 头像裁剪压缩、外链跳转、剪贴板（带真实 30 秒按内容匹配清理） */
++  handle(
++    'avatar:process',
++    (input: AvatarProcessInput) => {
++      const result = applyAvatarProcess(service, input)
++      service.audit({ ts: Date.now(), source: 'ui', action: 'avatar:process', target: result.target ?? 'none' })
++      return result
++    },
++    true,
++  )
++  handle('shell:open-external', (url: string) => openExternalSafe(url))
++
++  handle('clipboard:write', async (text: string, autoClearMs?: number) => {
++    await clipboard.writeText(String(text ?? ''))
++    if (autoClearMs && autoClearMs > 0) {
++      const written = String(text ?? '')
++      // 到期后只有剪贴板里仍然是这次写入的内容才清除，避免误删用户中途复制的新内容
++      setTimeout(() => {
++        void (async () => {
++          try {
++            if ((await clipboard.readText()) === written) await clipboard.clear()
++          } catch {
++            // 忽略剪贴板占用异常
++          }
++        })()
++      }, autoClearMs)
++    }
++    return true
++  })
++  handle('clipboard:read', async () => clipboard.readText())
++
+   /* 附近设备与同步 */
+   handle('sync:state', () => deps.sync.getState())
+   handle('sync:connect', (deviceId: string) => deps.sync.connect(deviceId))
+diff --git a/src/main/merge.ts b/src/main/merge.ts
+index d251a07..ee646f5 100644
+--- a/src/main/merge.ts
++++ b/src/main/merge.ts
+@@ -1,11 +1,41 @@
+ import type { Category, Entry, EntryVersion, VersionsData, VaultData } from '../shared/types'
+ 
++const MAX_AVATAR_CHARS = 60_000
++
++/** 头像只接受内置 logo:<key> 或压缩后的 data:image/(webp|jpeg|png);base64,...，并限制体积防止把未压缩原图塞进库 */
++function normalizeAvatar(raw: string | undefined): string {
++  const v = (raw ?? '').trim()
++  if (!v) return ''
++  if (v.length > MAX_AVATAR_CHARS) {
++    throw new Error('头像数据过大：请先使用头像处理接口裁剪并极限压缩（目标 ≤12KB）')
++  }
++  if (/^logo:[a-z0-9_-]{1,32}$/i.test(v)) return v
++  if (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v)) {
++    const approxBytes = Math.floor(((v.length - v.indexOf(',') - 1) * 3) / 4)
++    if (approxBytes > 24 * 1024) {
++      throw new Error(`头像图片过大（约 ${Math.round(approxBytes / 1024)}KB）：请先用头像处理接口压缩到 12KB 以内`)
++    }
++    return v
++  }
++  throw new Error('头像格式不合法：仅支持内置 logo:<key> 或压缩后的 data:image/...')
++}
++
++/** 合并远端包时使用：非法头像静默忽略为 ''，不让恶意字段污染或中断同步 */
++function safeAvatar(raw: unknown): string {
++  if (typeof raw !== 'string') return ''
++  try {
++    return normalizeAvatar(raw)
++  } catch {
++    return ''
++  }
++}
++
+ /** 导出包（与本地 API 导出、安卓端导出格式一致） */
+ export interface VaultExportPackage {
+   format: 'squirrel-vault-export'
+   version: number
+   exportedAt: number
+-  vault: { id: string; name: string; color: string }
++  vault: { id: string; name: string; color: string; avatar?: string }
+   categories: Category[]
+   entries: Entry[]
+   versions: VersionsData
+@@ -109,12 +139,14 @@ export function mergeVaultData(local: VaultData, localVersions: VersionsData, ra
+     const remoteCategoryId = categoryIdMap.get(remote.categoryId) ?? remote.categoryId
+     const remoteVersions = Array.isArray(pkg.versions[remote.id]) ? pkg.versions[remote.id] : []
+     const local = entries.find((e) => e.id === remote.id)
++    const remoteAvatar = safeAvatar(remote.avatar)
+     if (!local) {
+       entries.push({
+         ...remote,
+         categoryId: remoteCategoryId,
+         secondaryPassword: remote.secondaryPassword ?? null,
+         deletedAt: remote.deletedAt ?? null,
++        avatar: remoteAvatar,
+       })
+       versions[remote.id] = unionVersions(versions[remote.id] ?? [], remoteVersions, remote.id)
+       added += 1
+@@ -129,11 +161,15 @@ export function mergeVaultData(local: VaultData, localVersions: VersionsData, ra
+       local.password = remote.password
+       local.secondaryPassword = remote.secondaryPassword ?? null
+       local.note = remote.note
++      local.avatar = remoteAvatar || local.avatar || ''
+       local.createdAt = remote.createdAt ?? local.createdAt
+       local.updatedAt = remote.updatedAt
+       local.deletedAt = remote.deletedAt ?? null
+       local.currentVersionId = remote.currentVersionId || local.currentVersionId
+       updated += 1
++    } else if (!(local.avatar ?? '') && remoteAvatar) {
++      // 与安卓 SyncMerge 一致：本地头像为空而远端有头像时补齐，不覆盖本地非空头像
++      local.avatar = remoteAvatar
+     }
+   }
+ 
+diff --git a/src/main/service.ts b/src/main/service.ts
+index bf39769..0a46d6a 100644
+--- a/src/main/service.ts
++++ b/src/main/service.ts
+@@ -35,6 +35,8 @@ const categoryName = z.string().trim().min(1, '名称不能为空').max(30, '名
+ const entryTitle = z.string().trim().min(1, '标题不能为空').max(60, '标题最多 60 字')
+ const optionalText = z.string().max(2000, '内容过长').optional()
+ 
++const avatarField = z.string().max(60_000, '头像数据过大').optional()
++
+ const entryInputSchema = z.object({
+   categoryId: z.string().min(1),
+   title: entryTitle,
+@@ -43,6 +45,7 @@ const entryInputSchema = z.object({
+   secondaryPassword: z.string().max(500).nullable().optional(),
+   url: optionalText,
+   note: z.string().max(5000).optional(),
++  avatar: avatarField,
+ })
+ 
+ const entryPatchSchema = z.object({
+@@ -53,8 +56,39 @@ const entryPatchSchema = z.object({
+   secondaryPassword: z.string().max(500).nullable().optional(),
+   url: optionalText,
+   note: z.string().max(5000).optional(),
++  avatar: avatarField,
+ })
+ 
++const MAX_AVATAR_CHARS = 60_000
++
++/** 头像只接受内置 logo:<key> 或压缩后的 data:image/(webp|jpeg|png);base64,...，并限制体积防止把未压缩原图塞进库 */
++export function normalizeAvatar(raw: string | undefined): string {
++  const v = (raw ?? '').trim()
++  if (!v) return ''
++  if (v.length > MAX_AVATAR_CHARS) {
++    throw new AppError('invalid_args', '头像数据过大：请先使用头像处理接口裁剪并极限压缩（目标 ≤12KB）')
++  }
++  if (/^logo:[a-z0-9_-]{1,32}$/i.test(v)) return v
++  if (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v)) {
++    const approxBytes = Math.floor(((v.length - v.indexOf(',') - 1) * 3) / 4)
++    if (approxBytes > 24 * 1024) {
++      throw new AppError('invalid_args', `头像图片过大（约 ${Math.round(approxBytes / 1024)}KB）：请先用头像处理接口压缩到 12KB 以内`)
++    }
++    return v
++  }
++  throw new AppError('invalid_args', '头像格式不合法：仅支持内置 logo:<key> 或压缩后的 data:image/...')
++}
++
++/** 合并远端包时使用：非法头像静默忽略为 ''，不让恶意字段污染或中断同步 */
++export function safeAvatar(raw: unknown): string {
++  if (typeof raw !== 'string') return ''
++  try {
++    return normalizeAvatar(raw)
++  } catch {
++    return ''
++  }
++}
++
+ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
+   const result = schema.safeParse(value)
+   if (!result.success) {
+@@ -67,8 +101,8 @@ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
+ function normalizeUrl(raw: string | undefined): string {
+   const value = (raw ?? '').trim()
+   if (!value) return ''
+-  // 带非 http(s) 协议头时直接拒绝，避免被误补成 https://ftp://...
+-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value) && !/^https?:\/\//i.test(value)) {
++  // 带非 http(s) 协议头时直接拒绝（包括 javascript:、intent:、file: 等无 // 的危险 scheme）
++  if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\//i.test(value)) {
+     throw new AppError('invalid_args', `官网地址不合法：${raw}`)
+   }
+   const withProto = /^https?:\/\//i.test(value) ? value : `https://${value}`
+@@ -88,7 +122,7 @@ function normalizeSecondary(value: string | null | undefined, fallback: string |
+   return v ? v : null
+ }
+ 
+-const CONTENT_FIELDS = ['title', 'account', 'url', 'password', 'secondaryPassword', 'note'] as const
++const CONTENT_FIELDS = ['title', 'account', 'url', 'password', 'secondaryPassword', 'note', 'avatar'] as const
+ 
+ function snapshotOf(entry: EntrySnapshot): EntrySnapshot {
+   return {
+@@ -98,6 +132,7 @@ function snapshotOf(entry: EntrySnapshot): EntrySnapshot {
+     password: entry.password,
+     secondaryPassword: entry.secondaryPassword,
+     note: entry.note,
++    avatar: entry.avatar ?? '',
+   }
+ }
+ 
+@@ -153,7 +188,7 @@ export class VaultService {
+     }
+   }
+ 
+-  createVault(input: { name: string; color?: string }): VaultMeta {
++  createVault(input: { name: string; color?: string; avatar?: string }): VaultMeta {
+     const name = parse(vaultName, input?.name)
+     const vaults = this.listVaults()
+     const now = Date.now()
+@@ -163,6 +198,7 @@ export class VaultService {
+       color: input?.color || VAULT_COLORS[vaults.length % VAULT_COLORS.length],
+       createdAt: now,
+       updatedAt: now,
++      avatar: normalizeAvatar(input?.avatar),
+     }
+     vaults.push(meta)
+     this.writeVaults(vaults)
+@@ -171,12 +207,13 @@ export class VaultService {
+     return meta
+   }
+ 
+-  updateVault(id: string, patch: { name?: string; color?: string }): VaultMeta {
++  updateVault(id: string, patch: { name?: string; color?: string; avatar?: string }): VaultMeta {
+     const vaults = this.listVaults()
+     const meta = vaults.find((v) => v.id === id)
+     if (!meta) throw new AppError('not_found', '保险库不存在', 404)
+     if (patch?.name !== undefined) meta.name = parse(vaultName, patch.name)
+     if (patch?.color) meta.color = patch.color
++    if (patch?.avatar !== undefined) meta.avatar = normalizeAvatar(patch.avatar)
+     meta.updatedAt = Date.now()
+     this.writeVaults(vaults)
+     return meta
+@@ -354,6 +391,7 @@ export class VaultService {
+       password: parsed.password ?? '',
+       secondaryPassword: normalizeSecondary(parsed.secondaryPassword, null),
+       note: parsed.note ?? '',
++      avatar: normalizeAvatar(parsed.avatar),
+     }
+     const node = this.appendVersion(versions, entryId, source === 'manual' ? 'create' : source, snapshot, [], now)
+     const entry: Entry = {
+@@ -390,6 +428,7 @@ export class VaultService {
+     if (parsed.password !== undefined) entry.password = parsed.password
+     if (parsed.secondaryPassword !== undefined) entry.secondaryPassword = normalizeSecondary(parsed.secondaryPassword, entry.secondaryPassword)
+     if (parsed.note !== undefined) entry.note = parsed.note
++    if (parsed.avatar !== undefined) entry.avatar = normalizeAvatar(parsed.avatar)
+ 
+     const after = snapshotOf(entry)
+     const changedFields = CONTENT_FIELDS.filter((f) => before[f] !== after[f])
+@@ -493,6 +532,7 @@ export class VaultService {
+     entry.password = snap.password
+     entry.secondaryPassword = snap.secondaryPassword
+     entry.note = snap.note
++    entry.avatar = safeAvatar(snap.avatar)
+     const after = snapshotOf(entry)
+     const changedFields = CONTENT_FIELDS.filter((f) => before[f] !== after[f])
+     const now = Date.now()
+@@ -517,7 +557,7 @@ export class VaultService {
+       format: 'squirrel-vault-export',
+       version: 3,
+       exportedAt: Date.now(),
+-      vault: { id: snapshot.meta.id, name: snapshot.meta.name, color: snapshot.meta.color },
++      vault: { id: snapshot.meta.id, name: snapshot.meta.name, color: snapshot.meta.color, avatar: snapshot.meta.avatar ?? '' },
+       categories: snapshot.data.categories,
+       entries: snapshot.data.entries,
+       versions: snapshot.versions,
+@@ -538,12 +578,22 @@ export class VaultService {
+         color: rawColor.includes('linear-gradient') ? rawColor : VAULT_COLORS[this.listVaults().length % VAULT_COLORS.length],
+         createdAt: now,
+         updatedAt: now,
++        avatar: safeAvatar(checked.vault.avatar),
+       }
+       const vaults = this.listVaults()
+       vaults.push(meta)
+       this.writeVaults(vaults)
+       this.store.writeJson(this.store.vaultFile(meta.id), { categories: [], entries: [] } satisfies VaultData)
+       this.store.writeJson(this.store.versionsFile(meta.id), {} satisfies VersionsData)
++    } else {
++      const current = meta
++      const incomingAvatar = safeAvatar(checked.vault.avatar)
++      if (incomingAvatar && incomingAvatar !== current.avatar) {
++        const updatedMeta: VaultMeta = { ...current, avatar: incomingAvatar }
++        meta = updatedMeta
++        const vaults = this.listVaults().map((v) => (v.id === updatedMeta.id ? updatedMeta : v))
++        this.writeVaults(vaults)
++      }
+     }
+ 
+     const localData = this.readData(meta.id)
+diff --git a/src/main/window.ts b/src/main/window.ts
+index 8af7e85..440652a 100644
+--- a/src/main/window.ts
++++ b/src/main/window.ts
+@@ -1,9 +1,36 @@
++import { existsSync } from 'node:fs'
+ import { join } from 'node:path'
+-import { BrowserWindow, screen, shell } from 'electron'
++import { BrowserWindow, app, screen, shell } from 'electron'
+ 
+ const maximizedState = new WeakMap<BrowserWindow, { maximized: boolean; prev: Electron.Rectangle | null }>()
+ 
++export function resolveAppIcon(): string | undefined {
++  const candidates = [
++    join(app.getAppPath(), 'resources', 'icon.png'),
++    join(__dirname, '..', '..', 'resources', 'icon.png'),
++    join(process.resourcesPath || '', 'icon.png'),
++  ]
++  return candidates.find((p) => existsSync(p))
++}
++
++/** 校验并打开外部网页：只允许 http/https，拦截 javascript:/file: 等危险协议 */
++export async function openExternalSafe(rawUrl: string): Promise<{ ok: boolean; message?: string }> {
++  const value = (rawUrl || '').trim()
++  const withProto = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`
++  try {
++    const u = new URL(withProto)
++    if (u.protocol !== 'http:' && u.protocol !== 'https:') {
++      return { ok: false, message: `不允许打开非 http(s) 链接：${value}` }
++    }
++    await shell.openExternal(u.toString())
++    return { ok: true }
++  } catch (err) {
++    return { ok: false, message: err instanceof Error ? err.message : String(err) }
++  }
++}
++
+ export function createMainWindow(): BrowserWindow {
++  const iconPath = resolveAppIcon()
+   const win = new BrowserWindow({
+     width: 1280,
+     height: 720,
+@@ -13,8 +40,9 @@ export function createMainWindow(): BrowserWindow {
+     fullscreenable: false,
+     maximizable: false,
+     show: false,
+-    backgroundColor: '#0a0d24',
+-    title: '松鼠',
++    backgroundColor: '#F5F6F8',
++    title: '松鼠密码',
++    ...(iconPath ? { icon: iconPath } : {}),
+     webPreferences: {
+       preload: join(__dirname, '../preload/index.js'),
+       contextIsolation: true,
+@@ -31,7 +59,7 @@ export function createMainWindow(): BrowserWindow {
+ 
+   // 外部链接一律交给系统浏览器，窗口内不允许跳转
+   win.webContents.setWindowOpenHandler(({ url }) => {
+-    if (/^https?:\/\//i.test(url)) void shell.openExternal(url)
++    void openExternalSafe(url)
+     return { action: 'deny' }
+   })
+   win.webContents.on('will-navigate', (event, url) => {
+diff --git a/src/preload/index.ts b/src/preload/index.ts
+index f94e184..7ac6b92 100644
+--- a/src/preload/index.ts
++++ b/src/preload/index.ts
+@@ -1,9 +1,10 @@
+ import { contextBridge, ipcRenderer } from 'electron'
++import type { AvatarProcessInput } from '../shared/types'
+ 
+ const nima = {
+   listVaults: () => ipcRenderer.invoke('vaults:list'),
+-  createVault: (input: { name: string; color?: string }) => ipcRenderer.invoke('vaults:create', input),
+-  updateVault: (id: string, patch: { name?: string; color?: string }) => ipcRenderer.invoke('vaults:update', id, patch),
++  createVault: (input: { name: string; color?: string; avatar?: string }) => ipcRenderer.invoke('vaults:create', input),
++  updateVault: (id: string, patch: { name?: string; color?: string; avatar?: string }) => ipcRenderer.invoke('vaults:update', id, patch),
+   deleteVault: (id: string) => ipcRenderer.invoke('vaults:delete', id),
+ 
+   getVault: (vaultId: string) => ipcRenderer.invoke('vault:get', vaultId),
+@@ -24,6 +25,11 @@ const nima = {
+   pickVideo: () => ipcRenderer.invoke('video:pick'),
+   getApiInfo: () => ipcRenderer.invoke('api:info'),
+ 
++  processAvatar: (input: AvatarProcessInput) => ipcRenderer.invoke('avatar:process', input),
++  openExternal: (url: string) => ipcRenderer.invoke('shell:open-external', url),
++  clipboardWrite: (text: string, autoClearMs?: number) => ipcRenderer.invoke('clipboard:write', text, autoClearMs),
++  clipboardRead: () => ipcRenderer.invoke('clipboard:read'),
++
+   getSyncState: () => ipcRenderer.invoke('sync:state'),
+   syncConnect: (deviceId: string) => ipcRenderer.invoke('sync:connect', deviceId),
+   syncAccept: () => ipcRenderer.invoke('sync:accept'),
+diff --git a/src/renderer/src/pages/VaultPage.tsx b/src/renderer/src/pages/VaultPage.tsx
+index 37a6e71..5f6a155 100644
+--- a/src/renderer/src/pages/VaultPage.tsx
++++ b/src/renderer/src/pages/VaultPage.tsx
+@@ -10,9 +10,10 @@ import {
+   type VersionSource,
+ } from '../../../shared/types'
+ import { Modal } from '../components/Modal'
++import { Avatar, AvatarPicker } from '../components/Avatar'
+ import { WindowControls } from '../components/WindowControls'
+ import { Icon } from '../icons'
+-import { avatarGradient, copyText, errorMessage, fmtDate, hostOf, maskDots, timeAgo } from '../utils'
++import { copyText, errorMessage, fmtDate, hostOf, maskDots, timeAgo } from '../utils'
+ 
+ const SOURCE_LABEL: Record<VersionSource, string> = {
+   create: '创建',
+@@ -32,6 +33,19 @@ interface EntryForm {
+   secondaryPassword: string
+   url: string
+   note: string
++  avatar: string
++}
++
++function PasswordFormInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
++  const [show, setShow] = useState(false)
++  return (
++    <div className="pw-input-wrap">
++      <input type={show ? 'text' : 'password'} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
++      <button className="rbtn" type="button" title={show ? '隐藏密码' : '显示密码'} onClick={() => setShow((v) => !v)}>
++        <Icon name={show ? 'eyeOff' : 'eye'} size={14} />
++      </button>
++    </div>
++  )
+ }
+ 
+ export function VaultPage({
+@@ -115,12 +129,31 @@ export function VaultPage({
+   /* ================= 操作 ================= */
+ 
+   const copy = async (text: string, label: string, isPassword = false) => {
+-    const ok = await copyText(text)
++    if (!text) {
++      toast(`${label}为空`)
++      return
++    }
++    let ok = false
++    try {
++      ok = await window.nima.clipboardWrite(text, isPassword ? 30_000 : undefined)
++    } catch {
++      ok = await copyText(text)
++    }
+     if (!ok) {
+       toast('复制失败')
+       return
+     }
+-    toast(isPassword ? `已复制${label}，30 秒后自动清除（原型提示）` : `已复制${label}`)
++    toast(isPassword ? `已复制${label}（30 秒后若未被其它内容覆盖会自动清除）` : `已复制${label}`)
++  }
++
++  const jumpUrl = async (rawUrl: string) => {
++    if (!rawUrl.trim()) return
++    try {
++      const r = await window.nima.openExternal(rawUrl)
++      if (!r.ok) toast(r.message || '无法打开该官网链接')
++    } catch (err) {
++      toast(errorMessage(err))
++    }
+   }
+ 
+   const openNewEntry = () => {
+@@ -128,7 +161,7 @@ export function VaultPage({
+       toast('请先新建一个分类')
+       return
+     }
+-    setEntryForm({ categoryId: catId, title: '', account: '', password: '', secondaryPassword: '', url: '', note: '' })
++    setEntryForm({ categoryId: catId, title: '', account: '', password: '', secondaryPassword: '', url: '', note: '', avatar: '' })
+   }
+ 
+   const openEditEntry = (e: Entry) => {
+@@ -141,6 +174,7 @@ export function VaultPage({
+       secondaryPassword: e.secondaryPassword ?? '',
+       url: e.url,
+       note: e.note,
++      avatar: e.avatar ?? '',
+     })
+   }
+ 
+@@ -159,6 +193,7 @@ export function VaultPage({
+         secondaryPassword: entryForm.secondaryPassword.trim() || null,
+         url: entryForm.url,
+         note: entryForm.note,
++        avatar: entryForm.avatar,
+       }
+       if (entryForm.id) {
+         const updated = await window.nima.updateEntry(vaultId, entryForm.id, payload)
+@@ -280,9 +315,7 @@ export function VaultPage({
+         {/* 左：分类 */}
+         <aside className="side">
+           <div className="vault-head">
+-            <div className="vault-ic" style={{ background: meta.color }}>
+-              {meta.name.slice(0, 1)}
+-            </div>
++            <Avatar avatar={meta.avatar} title={meta.name} boxClass="vault-ic" colorBg={meta.color} label="保险库头像" />
+             <div className="vault-meta">
+               <b>{meta.name}</b>
+               <span>
+@@ -417,9 +450,7 @@ export function VaultPage({
+                   type="button"
+                   onClick={() => setEntryId(e.id)}
+                 >
+-                  <span className="it-av" style={{ background: avatarGradient(e.title) }}>
+-                    {e.title.slice(0, 1).toUpperCase()}
+-                  </span>
++                  <Avatar avatar={e.avatar} title={e.title} boxClass="it-av" label={`${e.title} 头像`} />
+                   <span className="it-tx">
+                     <b>{e.title}</b>
+                     <span>{e.account || e.url || '（无账号）'}</span>
+@@ -436,9 +467,7 @@ export function VaultPage({
+           {current ? (
+             <>
+               <div className="d-head">
+-                <div className="d-av" style={{ background: avatarGradient(current.title) }}>
+-                  {current.title.slice(0, 1).toUpperCase()}
+-                </div>
++                <Avatar avatar={current.avatar} title={current.title} boxClass="d-av" label={`${current.title} 详情头像`} />
+                 <div className="d-title">
+                   <h2>{current.title}</h2>
+                   <p>
+@@ -460,8 +489,15 @@ export function VaultPage({
+                 <div className="row">
+                   <span className="lab">账号</span>
+                   <span className="val mono">{current.account || '—'}</span>
+-                  <button className="rbtn" type="button" title="复制账号" onClick={() => void copy(current.account, '账号')}>
+-                    <Icon name="copy" size={15} />
++                  <button
++                    className="rbtn rbtn-pill"
++                    type="button"
++                    title="复制账号"
++                    data-testid="copy-account"
++                    onClick={() => void copy(current.account, '账号')}
++                  >
++                    <Icon name="copy" size={12} />
++                    复制
+                   </button>
+                 </div>
+                 <div className="row">
+@@ -469,62 +505,85 @@ export function VaultPage({
+                   <span className={`val mono${showPw ? '' : ' dots'}`}>
+                     {showPw ? current.password || '—' : maskDots(current.password)}
+                   </span>
+-                  <button className="rbtn" type="button" title="显示 / 隐藏" onClick={() => setShowPw((v) => !v)}>
++                  <button className="rbtn" type="button" title="显示 / 隐藏密码" data-testid="toggle-password" onClick={() => setShowPw((v) => !v)}>
+                     <Icon name={showPw ? 'eyeOff' : 'eye'} size={15} />
+                   </button>
+-                  <button className="rbtn" type="button" title="复制密码" onClick={() => void copy(current.password, '密码', true)}>
+-                    <Icon name="copy" size={15} />
++                  <button
++                    className="rbtn rbtn-pill"
++                    type="button"
++                    title="复制密码"
++                    data-testid="copy-password"
++                    onClick={() => void copy(current.password, '密码', true)}
++                  >
++                    <Icon name="copy" size={12} />
++                    复制
+                   </button>
+                 </div>
+                 <div className="row">
+-                  <span className="lab">官网</span>
+-                  <span className="val">
+-                    {current.url ? (
+-                      <a href={current.url} target="_blank" rel="noopener noreferrer">
+-                        {hostOf(current.url)}
+-                      </a>
+-                    ) : (
+-                      '—'
+-                    )}
++                  <span className="lab">二级密码</span>
++                  <span className={`val mono${showPw2 ? '' : ' dots'}`}>
++                    {current.secondaryPassword ? (showPw2 ? current.secondaryPassword : '•'.repeat(Math.max(6, current.secondaryPassword.length))) : '—'}
+                   </span>
+-                  {current.url ? (
+-                    <button
+-                      className="rbtn"
+-                      type="button"
+-                      title="打开官网"
+-                      onClick={() => window.open(current.url, '_blank', 'noopener,noreferrer')}
+-                    >
+-                      <Icon name="external" size={15} />
++                  {current.secondaryPassword ? (
++                    <button className="rbtn" type="button" title="显示 / 隐藏二级密码" data-testid="toggle-password2" onClick={() => setShowPw2((v) => !v)}>
++                      <Icon name={showPw2 ? 'eyeOff' : 'eye'} size={15} />
+                     </button>
+                   ) : null}
++                  <button
++                    className="rbtn rbtn-pill"
++                    type="button"
++                    title="复制二级密码"
++                    data-testid="copy-secondary"
++                    onClick={() => void copy(current.secondaryPassword ?? '', '二级密码', true)}
++                  >
++                    <Icon name="copy" size={12} />
++                    复制
++                  </button>
++                </div>
++                <div className="row">
++                  <span className="lab">官网</span>
++                  <span className="val" title={current.url || undefined}>
++                    {current.url ? hostOf(current.url) : '—'}
++                  </span>
++                  <button
++                    className="rbtn rbtn-pill"
++                    type="button"
++                    title="复制官网链接"
++                    data-testid="copy-url"
++                    onClick={() => void copy(current.url, '官网链接')}
++                  >
++                    <Icon name="copy" size={12} />
++                    复制
++                  </button>
++                  <button
++                    className="rbtn rbtn-pill primary-pill"
++                    type="button"
++                    title="在浏览器中打开官网"
++                    data-testid="jump-url"
++                    onClick={() => void jumpUrl(current.url)}
++                  >
++                    <Icon name="external" size={12} />
++                    跳转
++                  </button>
+                 </div>
+-                {current.secondaryPassword ? (
+-                  <div className="row">
+-                    <span className="lab">二级密码</span>
+-                    <span className={`val mono${showPw2 ? '' : ' dots'}`}>
+-                      {showPw2 ? current.secondaryPassword : '•'.repeat(Math.max(6, current.secondaryPassword.length))}
+-                    </span>
+-                    <button className="rbtn" type="button" title="显示 / 隐藏" onClick={() => setShowPw2((v) => !v)}>
+-                      <Icon name={showPw2 ? 'eyeOff' : 'eye'} size={15} />
+-                    </button>
+-                    <button
+-                      className="rbtn"
+-                      type="button"
+-                      title="复制二级密码"
+-                      onClick={() => void copy(current.secondaryPassword ?? '', '二级密码', true)}
+-                    >
+-                      <Icon name="copy" size={15} />
+-                    </button>
+-                  </div>
+-                ) : null}
+               </div>
+ 
+-              {current.note ? (
+-                <div className="card note">
++              <div className="card note">
++                <div className="note-head">
+                   <div className="lab">备注</div>
+-                  <p>{current.note}</p>
++                  <button
++                    className="rbtn rbtn-pill"
++                    type="button"
++                    title="复制备注"
++                    data-testid="copy-note"
++                    onClick={() => void copy(current.note, '备注')}
++                  >
++                    <Icon name="copy" size={12} />
++                    复制
++                  </button>
+                 </div>
+-              ) : null}
++                <p>{current.note || '（无备注）'}</p>
++              </div>
+ 
+               <div className="card hist">
+                 <div className="hist-head">
+@@ -579,7 +638,7 @@ export function VaultPage({
+       </div>
+ 
+       {/* 新建 / 编辑密码项 */}
+-      <Modal open={Boolean(entryForm)} onClose={() => setEntryForm(null)} width={460}>
++      <Modal open={Boolean(entryForm)} onClose={() => setEntryForm(null)} width={500}>
+         {entryForm ? (
+           <>
+             <div className="sheet-head">
+@@ -588,7 +647,13 @@ export function VaultPage({
+                 <Icon name="close" size={13} />
+               </button>
+             </div>
+-            <div className="form">
++            <div className="form form-scroll">
++              <AvatarPicker
++                value={entryForm.avatar}
++                onChange={(next) => setEntryForm({ ...entryForm, avatar: next })}
++                title={entryForm.title || '?'}
++                onToast={toast}
++              />
+               <div className="two">
+                 <label>
+                   标题
+@@ -622,14 +687,17 @@ export function VaultPage({
+               <div className="two">
+                 <label>
+                   密码
+-                  <input value={entryForm.password} onChange={(e) => setEntryForm({ ...entryForm, password: e.target.value })} />
++                  <PasswordFormInput
++                    value={entryForm.password}
++                    onChange={(v) => setEntryForm({ ...entryForm, password: v })}
++                  />
+                 </label>
+                 <label>
+                   二级密码（可选）
+-                  <input
++                  <PasswordFormInput
+                     value={entryForm.secondaryPassword}
+                     placeholder="支付密码 / 二次验证码"
+-                    onChange={(e) => setEntryForm({ ...entryForm, secondaryPassword: e.target.value })}
++                    onChange={(v) => setEntryForm({ ...entryForm, secondaryPassword: v })}
+                   />
+                 </label>
+               </div>
+@@ -650,7 +718,7 @@ export function VaultPage({
+               <button className="btn" type="button" onClick={() => setEntryForm(null)}>
+                 取消
+               </button>
+-              <button className="btn primary" type="button" onClick={() => void saveEntry()}>
++              <button className="btn primary" type="button" data-testid="save-entry" onClick={() => void saveEntry()}>
+                 保存
+               </button>
+             </div>
+diff --git a/src/renderer/src/pages/VaultsPage.tsx b/src/renderer/src/pages/VaultsPage.tsx
+index f86e4ab..dfde94f 100644
+--- a/src/renderer/src/pages/VaultsPage.tsx
++++ b/src/renderer/src/pages/VaultsPage.tsx
+@@ -1,5 +1,6 @@
+ import { useEffect, useRef, useState } from 'react'
+ import { type ApiInfo, type Settings, type SyncAction, type SyncResult, type SyncState, VAULT_COLORS, type VaultMeta } from '../../../shared/types'
++import { Avatar, AvatarPicker } from '../components/Avatar'
+ import { Modal } from '../components/Modal'
+ import { SettingsModal } from '../components/SettingsModal'
+ import { WindowControls } from '../components/WindowControls'
+@@ -55,7 +56,7 @@ export function VaultsPage({
+   const [actionVaultId, setActionVaultId] = useState('')
+   const [syncing, setSyncing] = useState(false)
+ 
+-  const [vaultModal, setVaultModal] = useState<{ mode: 'new' | 'rename'; id?: string; name: string; color: string } | null>(null)
++  const [vaultModal, setVaultModal] = useState<{ mode: 'new' | 'rename'; id?: string; name: string; color: string; avatar: string } | null>(null)
+   const [delTarget, setDelTarget] = useState<VaultMeta | null>(null)
+ 
+   useEffect(() => {
+@@ -111,10 +112,10 @@ export function VaultsPage({
+   }
+ 
+   const openNewVault = () => {
+-    setVaultModal({ mode: 'new', name: '', color: VAULT_COLORS[vaults.length % VAULT_COLORS.length] })
++    setVaultModal({ mode: 'new', name: '', color: VAULT_COLORS[vaults.length % VAULT_COLORS.length], avatar: '' })
+   }
+   const openRenameVault = (v: VaultMeta) => {
+-    setVaultModal({ mode: 'rename', id: v.id, name: v.name, color: v.color })
++    setVaultModal({ mode: 'rename', id: v.id, name: v.name, color: v.color, avatar: v.avatar ?? '' })
+   }
+ 
+   const saveVault = async () => {
+@@ -126,10 +127,10 @@ export function VaultsPage({
+     }
+     try {
+       if (vaultModal.mode === 'rename' && vaultModal.id) {
+-        await window.nima.updateVault(vaultModal.id, { name, color: vaultModal.color })
+-        toast('已重命名')
++        await window.nima.updateVault(vaultModal.id, { name, color: vaultModal.color, avatar: vaultModal.avatar })
++        toast('已保存保险库设置')
+       } else {
+-        await window.nima.createVault({ name, color: vaultModal.color })
++        await window.nima.createVault({ name, color: vaultModal.color, avatar: vaultModal.avatar })
+         toast(`已创建保险库「${name}」`)
+       }
+       setVaultModal(null)
+@@ -399,7 +400,7 @@ export function VaultsPage({
+         <div className="main">
+           <div className="main-head">
+             <div className="brand-ic">
+-              <Icon name="lockFill" size={21} />
++              <Avatar avatar="logo:squirrel" title="松鼠密码" boxClass="brand-ic-inner" label="松鼠密码 Logo" />
+             </div>
+             <div className="head-tx">
+               <b>保险库</b>
+@@ -422,9 +423,7 @@ export function VaultsPage({
+                     if (e.key === 'Enter') onOpenVault(v)
+                   }}
+                 >
+-                  <div className="v-ic" style={{ background: v.color }}>
+-                    {v.name.slice(0, 1)}
+-                  </div>
++                  <Avatar avatar={v.avatar} title={v.name} boxClass="v-ic" colorBg={v.color} label={`${v.name} 头像`} />
+                   <div className="v-tx">
+                     <b>{v.name}</b>
+                     <span>{timeAgo(v.updatedAt)}更新</span>
+@@ -514,17 +513,24 @@ export function VaultsPage({
+         </button>
+       </div>
+ 
+-      {/* 新建 / 重命名保险库 */}
+-      <Modal open={Boolean(vaultModal)} onClose={() => setVaultModal(null)} width={380}>
++      {/* 新建 / 设置（重命名 + 头像 + 颜色）保险库 */}
++      <Modal open={Boolean(vaultModal)} onClose={() => setVaultModal(null)} width={460}>
+         {vaultModal ? (
+           <>
+             <div className="sheet-head">
+-              <h3>{vaultModal.mode === 'rename' ? '重命名保险库' : '新建保险库'}</h3>
++              <h3>{vaultModal.mode === 'rename' ? '设置保险库' : '新建保险库'}</h3>
+               <button className="icon-btn plain" type="button" onClick={() => setVaultModal(null)}>
+                 <Icon name="close" size={13} />
+               </button>
+             </div>
+-            <div className="form">
++            <div className="form form-scroll">
++              <AvatarPicker
++                value={vaultModal.avatar}
++                onChange={(next) => setVaultModal({ ...vaultModal, avatar: next })}
++                title={vaultModal.name || '库'}
++                fallbackBg={vaultModal.color}
++                onToast={toast}
++              />
+               <label>
+                 保险库名称
+                 <input
+@@ -539,7 +545,7 @@ export function VaultsPage({
+                 />
+               </label>
+               <label>
+-                图标颜色
++                图标颜色（未选头像时的字母底色）
+                 <div className="swatches">
+                   {VAULT_COLORS.map((c) => (
+                     <button
+@@ -557,7 +563,7 @@ export function VaultsPage({
+               <button className="btn" type="button" onClick={() => setVaultModal(null)}>
+                 取消
+               </button>
+-              <button className="btn primary" type="button" onClick={() => void saveVault()}>
++              <button className="btn primary" type="button" data-testid="save-vault" onClick={() => void saveVault()}>
+                 保存
+               </button>
+             </div>
+diff --git a/src/renderer/src/styles.css b/src/renderer/src/styles.css
+index b95dbe8..595a430 100644
+--- a/src/renderer/src/styles.css
++++ b/src/renderer/src/styles.css
+@@ -1972,3 +1972,217 @@ select {
+   font-size: 12.5px;
+   color: var(--ink-3);
+ }
++
++/* 头像与 Logo、显式复制胶囊按钮、裁剪压缩面板 */
++.av-custom {
++  overflow: hidden;
++  line-height: 1;
++  user-select: none;
++}
++.brand-ic-inner {
++  width: 42px;
++  height: 42px;
++  border-radius: 13px;
++  display: grid;
++  place-items: center;
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
++}
++.rbtn-pill {
++  width: auto;
++  height: 26px;
++  padding: 0 8px;
++  border-radius: 8px;
++  background: rgba(47, 107, 255, 0.08);
++  color: var(--accent, #2f6bff);
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  gap: 3px;
++  font: 600 11px var(--sans);
++  cursor: pointer;
++  flex: none;
++}
++.rbtn-pill:hover {
++  background: rgba(47, 107, 255, 0.15);
++  color: var(--accent, #2f6bff);
++}
++.rbtn-pill.primary-pill {
++  background: var(--accent, #2f6bff);
++  color: #fff;
++}
++.rbtn-pill.primary-pill:hover {
++  filter: brightness(1.05);
++}
++.note-head {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  margin-bottom: 2px;
++}
++.note-head .lab {
++  margin-bottom: 0 !important;
++}
++.form-scroll {
++  max-height: 58vh;
++  overflow-y: auto;
++  padding-right: 4px;
++}
++.avatar-picker {
++  border: 1px solid rgba(15, 23, 42, 0.08);
++  border-radius: 12px;
++  padding: 10px;
++  background: rgba(248, 250, 252, 0.85);
++}
++.avatar-picker-top {
++  display: flex;
++  gap: 12px;
++  align-items: center;
++  margin-bottom: 10px;
++}
++.picker-preview {
++  width: 52px;
++  height: 52px;
++  border-radius: 14px;
++  flex: none;
++  display: grid;
++  place-items: center;
++  color: #fff;
++  font: 800 20px var(--sans);
++  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.28);
++}
++.picker-actions {
++  flex: 1;
++  min-width: 0;
++  display: flex;
++  flex-direction: column;
++  gap: 3px;
++}
++.picker-actions b {
++  font-size: 12.5px;
++  color: var(--ink);
++}
++.picker-actions span {
++  font-size: 11px;
++  color: var(--ink-3);
++}
++.picker-btns {
++  display: flex;
++  gap: 6px;
++  margin-top: 4px;
++}
++.picker-btns .btn {
++  height: 28px;
++  font-size: 11.5px;
++  padding: 0 10px;
++}
++.logo-grid {
++  display: grid;
++  grid-template-columns: repeat(6, minmax(0, 1fr));
++  gap: 6px;
++}
++.logo-cell {
++  border: 1px solid transparent;
++  background: rgba(255, 255, 255, 0.7);
++  border-radius: 9px;
++  padding: 5px 2px 4px;
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  gap: 3px;
++  cursor: pointer;
++  color: var(--ink-2, #475569);
++}
++.logo-cell:hover {
++  background: #fff;
++  border-color: rgba(47, 107, 255, 0.25);
++}
++.logo-cell.on {
++  border-color: var(--accent, #2f6bff);
++  background: rgba(47, 107, 255, 0.07);
++  box-shadow: 0 0 0 1px var(--accent, #2f6bff) inset;
++}
++.logo-cell-av {
++  width: 28px;
++  height: 28px;
++  border-radius: 8px;
++  display: grid;
++  place-items: center;
++  font: 700 12px var(--sans);
++  color: #fff;
++}
++.logo-cell span:last-child {
++  font-size: 9.5px;
++  line-height: 1.15;
++  max-width: 100%;
++  white-space: nowrap;
++  overflow: hidden;
++  text-overflow: ellipsis;
++}
++.crop-panel {
++  margin: 6px 0 10px;
++  padding: 10px;
++  background: #fff;
++  border: 1px solid rgba(47, 107, 255, 0.2);
++  border-radius: 10px;
++}
++.crop-preview-row {
++  display: flex;
++  align-items: center;
++  gap: 12px;
++  margin-bottom: 8px;
++}
++.crop-preview-img {
++  width: 64px;
++  height: 64px;
++  border-radius: 16px;
++  object-fit: cover;
++  flex: none;
++  background: #f1f5f9;
++}
++.crop-preview-img.placeholder {
++  display: grid;
++  place-items: center;
++  font-size: 11px;
++  color: var(--ink-3);
++}
++.crop-info {
++  display: flex;
++  flex-direction: column;
++  gap: 3px;
++  font-size: 11px;
++  color: var(--ink-3);
++}
++.crop-info b {
++  font-size: 12px;
++  color: var(--ink);
++}
++.crop-hint {
++  color: #15803d !important;
++}
++.crop-slider {
++  display: grid !important;
++  grid-template-columns: 135px 1fr;
++  align-items: center;
++  gap: 8px;
++  margin-top: 4px;
++  font-size: 11px !important;
++}
++.crop-actions {
++  display: flex;
++  justify-content: flex-end;
++  gap: 8px;
++  margin-top: 8px;
++}
++.crop-actions .btn {
++  height: 28px;
++  font-size: 11.5px;
++}
++.pw-input-wrap {
++  display: flex;
++  align-items: center;
++  gap: 4px;
++}
++.pw-input-wrap input {
++  flex: 1;
++  min-width: 0;
++}
+diff --git a/src/shared/types.ts b/src/shared/types.ts
+index e81c9b5..aee155a 100644
+--- a/src/shared/types.ts
++++ b/src/shared/types.ts
+@@ -8,6 +8,8 @@ export interface VaultMeta {
+   color: string
+   createdAt: number
+   updatedAt: number
++  /** 内置 Logo 为 "logo:<key>"，上传头像为极限压缩后的 "data:image/..." */
++  avatar?: string
+ }
+ 
+ export interface Category {
+@@ -26,6 +28,7 @@ export interface EntrySnapshot {
+   password: string
+   secondaryPassword: string | null
+   note: string
++  avatar?: string
+ }
+ 
+ export interface Entry extends EntrySnapshot {
+@@ -71,6 +74,7 @@ export interface EntryInput {
+   secondaryPassword?: string | null
+   url?: string
+   note?: string
++  avatar?: string
+ }
+ 
+ export interface EntryPatch {
+@@ -81,6 +85,54 @@ export interface EntryPatch {
+   secondaryPassword?: string | null
+   url?: string
+   note?: string
++  avatar?: string
++}
++
++export interface AvatarProcessInput {
++  /** 原始图片字节的 base64（纯内存处理，不落盘） */
++  imageBase64?: string
++  /** 内置 Logo key（如 squirrel、wechat、qq）；传了 logo 则直接使用 logo:<key>，不做图片压缩 */
++  logo?: string
++  /** 裁剪框左上角相对短边归一化坐标（与手机端一致），不传则居中 */
++  cropX?: number
++  cropY?: number
++  /** 裁剪框边长相对短边的比例（0.05~1），不传默认 1 */
++  cropSize?: number
++  /** 可选：处理完直接写入哪个头像 */
++  target?: 'entry' | 'vault'
++  vaultId?: string
++  entryId?: string
++  /** 通用 id 参数（target=vault 时为 vaultId，target=entry 时为 entryId），API 里与 id 对应 */
++  idHint?: string
++  /** 可选：直接处理磁盘上的某个原始图片文件路径（仅配合 replaceOriginalFile=true 使用） */
++  sourceFilePath?: string
++  /** 设为 true 时：先把压缩结果写成 .compressed.jpg 文件并校验非空，再删除原始大图文件 */
++  replaceOriginalFile?: boolean
++}
++
++export interface AvatarProcessResult {
++  ok: boolean
++  message?: string
++  mode: 'builtin_logo' | 'image_compress_replace' | 'image_compress_only'
++  target?: string
++  id?: string
++  avatar?: string
++  dataUri?: string
++  mimeType?: string
++  width?: number
++  height?: number
++  sourceBytes?: number
++  compressedBytes?: number
++  savedPercent?: number
++  cropLeftPx?: number
++  cropTopPx?: number
++  cropSizePx?: number
++  /** 原图仅在内存处理，不写磁盘副本 */
++  originalWrittenToDisk?: boolean
++  originalFileSize?: number
++  originalFileDeleted?: boolean
++  originalFileStillExists?: boolean
++  compressedFilePath?: string
+ }
+ 
+ export interface VaultSnapshot {
+@@ -176,8 +228,8 @@ export const CATEGORY_COLORS = [
+ /** 窗口 → 主进程 的接口（由 preload 暴露为 window.nima） */
+ export interface NimaApi {
+   listVaults(): Promise<VaultMeta[]>
+-  createVault(input: { name: string; color?: string }): Promise<VaultMeta>
+-  updateVault(id: string, patch: { name?: string; color?: string }): Promise<VaultMeta>
++  createVault(input: { name: string; color?: string; avatar?: string }): Promise<VaultMeta>
++  updateVault(id: string, patch: { name?: string; color?: string; avatar?: string }): Promise<VaultMeta>
+   deleteVault(id: string): Promise<void>
+ 
+   getVault(vaultId: string): Promise<VaultSnapshot>
+@@ -195,6 +247,12 @@ export interface NimaApi {
+   pickVideo(): Promise<string | null>
+   getApiInfo(): Promise<ApiInfo>
+ 
++  /* 头像、外链与剪贴板 */
++  processAvatar(input: AvatarProcessInput): Promise<AvatarProcessResult>
++  openExternal(url: string): Promise<{ ok: boolean; message?: string }>
++  clipboardWrite(text: string, autoClearMs?: number): Promise<boolean>
++  clipboardRead(): Promise<string>
++
+   /* 附近设备与同步 */
+   getSyncState(): Promise<SyncState>
+   syncConnect(deviceId: string): Promise<SyncResult>

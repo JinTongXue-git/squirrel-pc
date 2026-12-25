@@ -1,0 +1,837 @@
+{
+  "checks": {
+    "startupReadyText": "保险库 | 0 | 个保险库 | 还没有保险库，点下面「新建保险库」开始 | 新建保险库 | 扫描附近设备 | 附近的设备 | ? | USB | 手机 | 25060RK16C | 数据线直连 | 连接 | 手机 | 25060RK16C | Android | · | 同一 | WiFi | 连接 | 只走局域网或 | USB，不经过服务器。",
+    "structure": {
+      "bodyKids": [
+        {
+          "tag": "DIV",
+          "cls": "",
+          "id": "root",
+          "childCount": 1
+        },
+        {
+          "tag": "DIV",
+          "cls": "app-root",
+          "id": "",
+          "childCount": 3
+        }
+      ],
+      "rootChildCls": "app-root",
+      "rootChildRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1281.3333740234375,
+        "h": 722
+      },
+      "roleElements": [],
+      "allButtonsCount": 11,
+      "bodyClass": "",
+      "viewport": {
+        "w": 1281,
+        "h": 722
+      }
+    },
+    "tabSeqStartPage": [
+      {
+        "tag": "button",
+        "cls": "vault-new",
+        "text": "新建保险库",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 64,
+          "y": 405,
+          "w": 825,
+          "h": 46
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "edge-tab",
+        "text": "扫描附近设备",
+        "title": "扫描附近设备",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1231,
+          "y": 303,
+          "w": 51,
+          "h": 107
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "q-btn",
+        "text": "?",
+        "title": "这是什么？",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 999,
+          "y": 61,
+          "w": 19,
+          "h": 19
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "icon-btn",
+        "text": "",
+        "title": "重新扫描",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1139,
+          "y": 56,
+          "w": 28,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "icon-btn",
+        "text": "",
+        "title": "收起",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1175,
+          "y": 56,
+          "w": 28,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "usb-connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1145,
+          "y": 106,
+          "w": 49,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1138,
+          "y": 169,
+          "w": 52,
+          "h": 30
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "gear",
+        "text": "",
+        "title": "设置",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 10,
+          "y": 682,
+          "w": 34,
+          "h": 34
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc",
+        "text": "",
+        "title": "最小化",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1143,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc",
+        "text": "",
+        "title": "最大化",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1189,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc close",
+        "text": "",
+        "title": "关闭",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1235,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "vault-new",
+        "text": "新建保险库",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 3,
+          "y": 405,
+          "w": 825,
+          "h": 46
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "edge-tab",
+        "text": "扫描附近设备",
+        "title": "扫描附近设备",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1231,
+          "y": 303,
+          "w": 51,
+          "h": 107
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "q-btn",
+        "text": "?",
+        "title": "这是什么？",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 999,
+          "y": 61,
+          "w": 19,
+          "h": 19
+        },
+        "inViewport": true
+      }
+    ],
+    "settingsDom": {
+      "allBtns": [
+        {
+          "cls": "wc",
+          "text": "",
+          "title": "最小化",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "wc",
+          "text": "",
+          "title": "最大化",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "wc close",
+          "text": "",
+          "title": "关闭",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "vault-new",
+          "text": "新建保险库",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "edge-tab",
+          "text": "扫描附近设备",
+          "title": "扫描附近设备",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "q-btn",
+          "text": "?",
+          "title": "这是什么？",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "icon-btn",
+          "text": "",
+          "title": "重新扫描",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "icon-btn",
+          "text": "",
+          "title": "收起",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "usb-connect",
+          "text": "连接",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "connect",
+          "text": "连接",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "gear",
+          "text": "",
+          "title": "设置",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "icon-btn plain",
+          "text": "",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "bg-card on",
+          "text": "默认渐变",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "bg-card",
+          "text": "流光",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "bg-card",
+          "text": "星云",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "bg-card",
+          "text": "▶\n本地视频",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "switch",
+          "text": "",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "switch",
+          "text": "",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        },
+        {
+          "cls": "btn primary",
+          "text": "完成",
+          "title": "",
+          "aria": null,
+          "role": null,
+          "ariaChecked": null,
+          "tab": 0
+        }
+      ],
+      "modals": [
+        {
+          "cls": "modal show",
+          "role": null,
+          "ariaModal": null
+        }
+      ],
+      "bodyClass": ""
+    },
+    "tabSeqInsideSettings": [
+      {
+        "tag": "button",
+        "cls": "bg-card",
+        "text": "流光",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 539,
+          "y": 256,
+          "w": 98,
+          "h": 85
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "bg-card",
+        "text": "星云",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 645,
+          "y": 256,
+          "w": 98,
+          "h": 85
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "bg-card",
+        "text": "▶ 本地视频",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 751,
+          "y": 256,
+          "w": 98,
+          "h": 85
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "switch",
+        "text": "",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 809,
+          "y": 415,
+          "w": 38,
+          "h": 22
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "switch",
+        "text": "",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 809,
+          "y": 456,
+          "w": 38,
+          "h": 22
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "btn primary",
+        "text": "完成",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 795,
+          "y": 503,
+          "w": 53,
+          "h": 32
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc",
+        "text": "",
+        "title": "最小化",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1143,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc",
+        "text": "",
+        "title": "最大化",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1189,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "wc close",
+        "text": "",
+        "title": "关闭",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1235,
+          "y": 0,
+          "w": 46,
+          "h": 36
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "vault-new",
+        "text": "新建保险库",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 3,
+          "y": 405,
+          "w": 825,
+          "h": 46
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "edge-tab",
+        "text": "扫描附近设备",
+        "title": "扫描附近设备",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1231,
+          "y": 303,
+          "w": 51,
+          "h": 107
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "q-btn",
+        "text": "?",
+        "title": "这是什么？",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 999,
+          "y": 61,
+          "w": 19,
+          "h": 19
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "icon-btn",
+        "text": "",
+        "title": "重新扫描",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1139,
+          "y": 56,
+          "w": 28,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "icon-btn",
+        "text": "",
+        "title": "收起",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1175,
+          "y": 56,
+          "w": 28,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "usb-connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1145,
+          "y": 106,
+          "w": 49,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1138,
+          "y": 169,
+          "w": 52,
+          "h": 30
+        },
+        "inViewport": true
+      }
+    ],
+    "settingsTabEscaped": true,
+    "settingsBgFocusLeaks": [
+      {
+        "tag": "button",
+        "cls": "vault-new",
+        "text": "新建保险库",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 3,
+          "y": 405,
+          "w": 825,
+          "h": 46
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "edge-tab",
+        "text": "扫描附近设备",
+        "title": "扫描附近设备",
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1231,
+          "y": 303,
+          "w": 51,
+          "h": 107
+        },
+        "inViewport": false
+      },
+      {
+        "tag": "button",
+        "cls": "usb-connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1145,
+          "y": 106,
+          "w": 49,
+          "h": 28
+        },
+        "inViewport": true
+      },
+      {
+        "tag": "button",
+        "cls": "connect",
+        "text": "连接",
+        "title": null,
+        "aria": null,
+        "type": "button",
+        "bbox": {
+          "x": 1138,
+          "y": 169,
+          "w": 52,
+          "h": 30
+        },
+        "inViewport": true
+      }
+    ],
+    "escClosesSettings": false,
+    "helpOpen": {
+      "text": 1,
+      "modalText": [
+        "附近的设备\n同一 WiFi\n\n两台设备都打开松鼠，约 2 秒内会互相出现，不需要输入 IP 或扫码。\n\nUSB 数据线\n\n不在同一个 WiFi 时，用数据线把手机和电脑连起来，同样能发现对方。\n\n连接与配对\n\n点「连接」后，对方会显示 6 位配对码，核对一致并确认，即建立一对一连接；同一时间只允许一台设备接入。\n\n传输\n\n连上之后只有两个按钮：「从电脑同步到手机」「从手机同步到电脑」，点哪边就从哪边同步。数据只在这条一对一连接里传输。\n\n入口\n\n一旦检测到附近设备，右侧面板会自动弹出；收起来之后，鼠标靠近窗口右边缘会探出「扫描附近设备」标签，点击可再次打开。\n\n本地 API\n\n应用启动后会在本机开启 HTTP API（http://127.0.0.1:38470），Python / PowerShell 7 脚本可以直接调用它来读写密码库。\n\n知道了"
+      ]
+    },
+    "escClosesHelp": false,
+    "blankVaultAfterSave": {
+      "modalStillOpen": true,
+      "text": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n新建保险库\n保险库名称\n图标颜色\n取消\n保存\n请输入保险库名称"
+    },
+    "input21Info": {
+      "value": "超超超超超超超超超超超超超超超超超超超超",
+      "maxLength": 20
+    },
+    "escClosesNewVaultModal": false,
+    "vaultCardEnterOpens": true,
+    "afterEnterText": "键 | 键盘测试库 | 0 | 个分类 | · | 0 | 个密码项 | 分类 | 还没有分类 | 点右上角 | + | 新建一个 | 其他 | 回收站 | 本地 | API | 运行中 | · | 127.0.0.1:38470 | 锁定 | 未选择分类0 | 项 | ⌘K | 先新建一个分类，再添加密码项 | 点右上角 | + | 添加 | 选择左侧的密码项查看详情 | 已解锁 | · | 本地 | API | 127.0.0.1:38470 | · | 脚本可读写 | 明文 | JSON | · | 自动备份 | 已创建保险库「键盘测试库」",
+    "catModalInfo": {
+      "inputs": [
+        {
+          "ph": "搜索此分类…",
+          "maxLength": -1
+        },
+        {
+          "ph": "例如：游戏账号",
+          "maxLength": 30
+        }
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "title": "最小化"
+        },
+        {
+          "text": "",
+          "title": "最大化"
+        },
+        {
+          "text": "",
+          "title": "关闭"
+        },
+        {
+          "text": "",
+          "title": "新建分类"
+        },
+        {
+          "text": "回收站",
+          "title": ""
+        },
+        {
+          "text": "本地 API\n运行中 · 127.0.0.1:38470",
+          "title": "本地 API 状态"
+        },
+        {
+          "text": "锁定",
+          "title": ""
+        },
+        {
+          "text": "",
+          "title": "按更新时间排序"
+        },
+        {
+          "text": "",
+          "title": "新建密码项"
+        },
+        {
+          "text": "",
+          "title": ""
+        },
+        {
+          "text": "取消",
+          "title": ""
+        },
+        {
+          "text": "保存",
+          "title": ""
+        }
+      ]
+    },
+    "escClosesCategoryModal": false,
+    "catInputsAfterEsc": [
+      "搜索此分类…",
+      "例如：游戏账号"
+    ]
+  },
+  "errors": [],
+  "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建密码项')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" title=\"新建密码项\" class=\"add-btn\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal show\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"modal show\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"modal show\">…</div> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\probe2-ui-dom.mjs:148:38",
+  "logs": {
+    "pageErrors": [],
+    "consoleErr": [],
+    "stderr": [
+      {
+        "t": 1798210549193,
+        "s": "Debugger ending on ws://127.0.0.1:56841/40645b8c-85e7-478c-a448-dfa23b0acfb2\r\nFor help, see: https://nodejs.org/learn/getting-started/debugging\r\n"
+      },
+      {
+        "t": 1798210549394,
+        "s": "[PROCESS_EXIT code=0 signal=null]"
+      }
+    ]
+  }
+}

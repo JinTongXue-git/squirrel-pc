@@ -1,0 +1,5 @@
+32 files · 5 rules
+
+Scan was limited to files tracked by git.
+
+4 findings in 3 files

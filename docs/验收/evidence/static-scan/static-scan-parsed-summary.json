@@ -1,0 +1,67 @@
+{
+  "opengrepExit": 7,
+  "opengrepFindingsCount": 0,
+  "opengrepFindings": [],
+  "opengrepErrors": [
+    {
+      "code": 5,
+      "level": "error",
+      "type": "Invalid YAML",
+      "message": "Invalid YAML at line D:\\programdata\\尼玛管理器开发空间\\PC验收\\tools\\semgrep-local-fixed.yml:13:\n (approximate error location; error nearby after) error calling parser: did not find expected key character 0 position 0 returned: 0",
+      "path": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\tools\\semgrep-local-fixed.yml"
+    }
+  ],
+  "electronegativityExit": 1,
+  "electronegativityRawOut": "Could not retrieve updated translations for the current locale\r\nerror: unknown option '--format'\r\n",
+  "electronegativityJsonFound": false,
+  "npmAuditMetadata": {
+    "info": 0,
+    "low": 0,
+    "moderate": 7,
+    "high": 1,
+    "critical": 0,
+    "total": 8
+  },
+  "npmAuditVulns": [
+    {
+      "name": "@electron/universal",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "app-builder-lib",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "dmg-builder",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "electron-builder",
+      "severity": "moderate",
+      "isDirect": true
+    },
+    {
+      "name": "electron-builder-squirrel-windows",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "semver",
+      "severity": "moderate",
+      "isDirect": false
+    },
+    {
+      "name": "tar",
+      "severity": "high",
+      "isDirect": false
+    }
+  ]
+}

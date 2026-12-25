@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-26 00:48:35",
+  "adapterConfigUnchangedVsBaseline": true,
+  "adapterDiffCount": 0,
+  "squirrelRunRegistryEntries": [],
+  "squirrelVaultDirExists": false,
+  "nimaVaultJsonFiles": [
+    {
+      "name": "meta.json",
+      "size": 479,
+      "mtime": "2026-12-16 12:32:21"
+    },
+    {
+      "name": "settings.json",
+      "size": 92,
+      "mtime": "2026-12-22 21:35:31"
+    },
+    {
+      "name": "vault.json",
+      "size": 622,
+      "mtime": "2026-12-16 16:40:53"
+    },
+    {
+      "name": "vaults.json",
+      "size": 223,
+      "mtime": "2026-12-24 14:48:29"
+    }
+  ],
+  "nimaVaultJsonModifiedDuringQA": [],
+  "leftoverTestProcesses": []
+}

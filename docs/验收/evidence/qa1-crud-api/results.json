@@ -1,0 +1,709 @@
+{
+  "suite": "qa1-crud-api",
+  "runId": "qa1-crud-api-2026-12-25T15-08-12-929Z",
+  "updatedAt": "2026-12-25T15:10:27.427Z",
+  "results": [
+    {
+      "id": "P0-01a",
+      "title": "首次启动空态、纯空格拒绝、特殊字符库名纯文本渲染、卡片含条目数",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:14.507Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 02 §2.1 要求卡片副标题「N 个密码项 · X 前更新」，有 3 个条目的卡片实际文字：卡 | 卡名\"测试 | 刚刚更新",
+        "expected": "包含 3 项数量",
+        "actual": "卡\n卡名\"测试\n刚刚更新",
+        "stack": "CheckError: 契约 02 §2.1 要求卡片副标题「N 个密码项 · X 前更新」，有 3 个条目的卡片实际文字：卡 | 卡名\"测试 | 刚刚更新\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:145:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:406:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:119:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-01a.png",
+        "sha256": "3eec3cfe7ee3073eee4380dd37f98b6230315c07321b6b63e95e0c531f5f6955",
+        "bytes": 41490
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n1 个保险库\n卡\n卡名\"测试\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 2240,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-01b",
+      "title": "保险库 hover 铅笔重命名与垃圾桶删除（确认写明密码项数量）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:16.747Z",
+      "status": "FAIL",
+      "error": {
+        "name": "Error",
+        "message": "locator.click: Element is not visible\nCall log:\n\u001b[2m  - waiting for locator('.vault-card').filter({ hasText: '待删库kukc1' }).first().locator('button').last()\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"删除\" type=\"button\" class=\"v-op danger\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n",
+        "stack": "locator.click: Element is not visible\nCall log:\n\u001b[2m  - waiting for locator('.vault-card').filter({ hasText: '待删库kukc1' }).first().locator('button').last()\u001b[22m\n\u001b[2m    - locator resolved to <button title=\"删除\" type=\"button\" class=\"v-op danger\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\n    at suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa1-crud-api.mjs:184:22)"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-01b.png",
+        "sha256": "396e3203afb1e4a571ecbab76d290d2d70bb8cfa8bada9b99fe12980b7c8facd",
+        "bytes": 50249
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n3 个保险库\n卡\n卡名\"测试\n刚刚更新\n主\n主测试库\n刚刚更新\n待\n待删库kukc1\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 3603,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-01c",
+      "title": "保险库名称 1–20 字在本地 API 同样强制（21 字 / 纯空白拒绝）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:20.351Z",
+      "status": "PASS",
+      "evidence": {
+        "r21": {
+          "status": 400,
+          "body": {
+            "ok": false,
+            "error": {
+              "code": "invalid_args",
+              "message": "参数：名称最多 20 字"
+            }
+          }
+        },
+        "r0": {
+          "status": 400,
+          "body": {
+            "ok": false,
+            "error": {
+              "code": "invalid_args",
+              "message": "参数：名称不能为空"
+            }
+          }
+        }
+      },
+      "durationMs": 7,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-02a",
+      "title": "分类校验：纯空格/31 字拒绝、忽略大小写重名 409、无内置固定分类",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:20.359Z",
+      "status": "PASS",
+      "evidence": {
+        "catCountBefore": 0,
+        "dupModalOpen": true,
+        "apiDup": {
+          "status": 409,
+          "body": {
+            "ok": false,
+            "error": {
+              "code": "category_exists",
+              "message": "分类「WORK」已存在"
+            }
+          }
+        },
+        "api31": {
+          "status": 400,
+          "body": {
+            "ok": false,
+            "error": {
+              "code": "invalid_args",
+              "message": "参数：名称最多 30 字"
+            }
+          }
+        }
+      },
+      "durationMs": 2469,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-02b",
+      "title": "分类编辑/重命名/删除入口（.cat-edit 与行内按钮）与上移/下移/拖拽能力",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:22.828Z",
+      "status": "PASS",
+      "evidence": {
+        "draggableAttr": false,
+        "rowBtns": [
+          {
+            "cls": "cat",
+            "tag": "BUTTON",
+            "title": null,
+            "text": "分类甲",
+            "role": null
+          },
+          {
+            "cls": "cat-edit",
+            "tag": "SPAN",
+            "title": "编辑分类",
+            "text": "",
+            "role": "button"
+          },
+          {
+            "cls": "cat",
+            "tag": "BUTTON",
+            "title": null,
+            "text": "分类乙\n0",
+            "role": null
+          },
+          {
+            "cls": "cat-edit",
+            "tag": "SPAN",
+            "title": "编辑分类",
+            "text": "",
+            "role": "button"
+          },
+          {
+            "cls": "cat active",
+            "tag": "BUTTON",
+            "title": null,
+            "text": "分类丙\n0",
+            "role": null
+          },
+          {
+            "cls": "cat-edit",
+            "tag": "SPAN",
+            "title": "编辑分类",
+            "text": "",
+            "role": "button"
+          }
+        ],
+        "editModalInfo": {
+          "text": "重命名分类\n分类名称\n删除分类\n取消\n保存",
+          "inputs": [
+            {
+              "value": "分类甲",
+              "ph": "例如：游戏账号"
+            }
+          ],
+          "buttons": [
+            {
+              "text": "",
+              "cls": "icon-btn plain"
+            },
+            {
+              "text": "删除分类",
+              "cls": "btn danger"
+            },
+            {
+              "text": "取消",
+              "cls": "btn"
+            },
+            {
+              "text": "保存",
+              "cls": "btn primary"
+            }
+          ]
+        },
+        "renamedViaUI": true,
+        "hasMoveButtons": false,
+        "htmlSnippet": "<div class=\"cats\"><button class=\"cat\" type=\"button\"><span class=\"c-ic\" style=\"background: linear-gradient(140deg, rgb(90, 160, 255), rgb(47, 107, 255));\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"10\" rx=\"4.5\"></rect><path d=\"M7.5 11.5v3M6 13h3M15.5 12.2h.01M18 14h.01\" stroke-width=\"2.2\"></path></svg></span><span class=\"c-name\">分类甲</span><span class=\"c-n\">0</span><span class=\"cat-edit\" role=\"button\" title=\"编辑分类\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l.8-4.2L16.3 4.3a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.2 19.2 4 20z\"></path><path d=\"M14.5 6.1l3.4 3.4\"></path></svg></span></button><button class=\"cat\" type=\"button\"><span class=\"c-ic\" style=\"background: linear-gradient(140deg, rgb(52, 211, 153), rgb(13, 148, 136));\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"3\"></rect><path d=\"M4 8l8 5.5L20 8\"></path></svg></span><span class=\"c-name\">分类乙</span><span class=\"c-n\">0</span><span class=\"cat-edit\" role=\"button\" title=\"编辑分类\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8"
+      },
+      "durationMs": 4268,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-02c",
+      "title": "删除非空分类必须选去向（移入其他分类 vs 连同进回收站），API 无去向 409",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:27.096Z",
+      "status": "PASS",
+      "evidence": {
+        "delApiStatus": 409,
+        "delApiBody": {
+          "ok": false,
+          "error": {
+            "code": "category_not_empty",
+            "message": "分类下还有密码项，请指定 moveEntriesTo 或 withEntries"
+          }
+        },
+        "catParentHtml": "<div class=\"cats\"><button class=\"cat active\" type=\"button\"><span class=\"c-ic\" style=\"background: linear-gradient(140deg, rgb(90, 160, 255), rgb(47, 107, 255));\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"10\" rx=\"4.5\"></rect><path d=\"M7.5 11.5v3M6 13h3M15.5 12.2h.01M18 14h.01\" stroke-width=\"2.2\"></path></svg></span><span class=\"c-name\">来源分类</span><span class=\"c-n\">1</span><span class=\"cat-edit\" role=\"button\" title=\"编辑分类\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l.8-4.2L16.3 4.3a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.2 19.2 4 20z\"></path><path d=\"M14.5 6.1l3.4 3.4\"></path></svg></span></button><but"
+      },
+      "durationMs": 1086,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-03",
+      "title": "密码项字段边界与展示：二级密码/备注无值隐藏、密码可空、密码框掩码与显隐/生成器",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:28.183Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §5 要求密码输入框带「显示/隐藏」且默认不应明文裸露：实际密码框 type=text,text，弹层按钮=[{\"text\":\"\",\"title\":\"\"},{\"text\":\"取消\",\"title\":\"\"},{\"text\":\"保存\",\"title\":\"\"}]",
+        "expected": "type=password 且带显隐按钮",
+        "actual": {
+          "pwInputTypes": [
+            {
+              "label": "密码",
+              "type": "text"
+            },
+            {
+              "label": "二级密码（可选）",
+              "type": "text"
+            }
+          ],
+          "allButtons": [
+            {
+              "text": "",
+              "title": ""
+            },
+            {
+              "text": "取消",
+              "title": ""
+            },
+            {
+              "text": "保存",
+              "title": ""
+            }
+          ]
+        },
+        "stack": "CheckError: 契约 03 §5 要求密码输入框带「显示/隐藏」且默认不应明文裸露：实际密码框 type=text,text，弹层按钮=[{\"text\":\"\",\"title\":\"\"},{\"text\":\"取消\",\"title\":\"\"},{\"text\":\"保存\",\"title\":\"\"}]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:319:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:406:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:294:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-03.png",
+        "sha256": "2e1428c4fc2a6a1d13aa597d08c537b811090e6d08f022d975b9e13e64659e21",
+        "bytes": 55636
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "字\n字段库l1g76\n1 个分类 · 1 个密码项\n分类\n主分类\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n主分类1 项\n⌘K\n无\n无二级l2z17\nuser1\n刚刚\n无\n无二级l2z17\n\n无官网 · 刚刚更新\n\n编辑\n账号\nuser1\n密码\n••••••••••••••\n官网\n—\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已新建密码项",
+      "durationMs": 3768,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-05",
+      "title": "官网 URL 仅 http/https：javascript:/file: 拒绝或拦截打开，裸域名补 https://",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:31.952Z",
+      "status": "PASS",
+      "evidence": {
+        "bareCreated": true,
+        "bareRes": {
+          "openExternal": [
+            {
+              "url": "https://store.steam.com/",
+              "time": 1798211324898
+            }
+          ],
+          "pwned": 0,
+          "domText": "U\nURL库l4cw8\n1 个分类 · 1 个密码项\n分类\n网址分类\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n网址分类1 项\n⌘K\n裸\n裸域l5w29\nu1\n刚刚\n裸\n裸域l5w29\n\nstore.steam.com · 刚刚更新\n\n编辑\n账号\nu1\n密码\n••••••••\n官网\nstore.steam.com\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份"
+        },
+        "jsCreated": false,
+        "jsRes": {
+          "rejectedAtForm": true,
+          "created": false
+        },
+        "fileCreated": false,
+        "fileRes": {
+          "rejectedAtForm": true,
+          "created": false
+        }
+      },
+      "durationMs": 13258,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-04a",
+      "title": "详情密码默认圆点、显隐切换、复制 toast 提示「30 秒」",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:45.211Z",
+      "status": "PASS",
+      "evidence": {
+        "clipMatches": true,
+        "has30Toast": true,
+        "toastTail": "\n掩\n掩码lg4y13\n\n无官网 · 刚刚更新\n\n编辑\n账号\nacc1\n密码\n••••••••••••••\n官网\n—\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已复制密码，30 秒后自动清除（原型提示）"
+      },
+      "durationMs": 3670,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-04b",
+      "title": "复制后 30 秒清剪贴板：未改动则清空、外部已改动则保留（真实等待 62 秒）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:08:48.881Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "剪贴板未被改动时 30 秒后应清空：期望 \"\"，实际 \"Clipboard_Secret_42\"",
+        "expected": "",
+        "actual": "Clipboard_Secret_42",
+        "stack": "CheckError: 剪贴板未被改动时 30 秒后应清空：期望 \"\"，实际 \"Clipboard_Secret_42\"\n    at assertEq (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:31:22)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:406:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:406:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:382:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-04b.png",
+        "sha256": "0bc65d447b80511266c44fb4ba177a118471ccf7288f0709de37f6bd1fbc4935",
+        "bytes": 51964
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          },
+          {
+            "t": 1798211316182,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：javascript:window.__pwned=99\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:310:9)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          },
+          {
+            "t": 1798211320746,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：file:///C:/Windows/notepad.exe\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:303:84)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "剪\n剪贴板库lhf614\n1 个分类 · 1 个密码项\n分类\nA\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nA1 项\n⌘K\n剪\n剪贴liyb15\na\n刚刚\n剪\n剪贴liyb15\n\n无官网 · 刚刚更新\n\n编辑\n账号\na\n密码\n••••••••••••••\n官网\n—\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份",
+      "durationMs": 67423,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-06",
+      "title": "版本链：编辑保存/取消保存规则、旧版只读预览、恢复追加 rollback 节点",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:09:56.304Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.inputValue: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.show').last().locator('label').filter({ hasText: /^备注（可选）(\\s|$)/ }).first().locator('input, textarea, select').first()\u001b[22m\n",
+        "stack": "locator.inputValue: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.modal.show').last().locator('label').filter({ hasText: /^备注（可选）(\\s|$)/ }).first().locator('input, textarea, select').first()\u001b[22m\n\n    at fillLabeled (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa1-crud-api.mjs:36:24)\n    at async createEntryViaUI (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa1-crud-api.mjs:98:3)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa1-crud-api.mjs:414:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:406:24)"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-06.png",
+        "sha256": "9b9081eefd5fe20dcb7cdf6aafcc2f5452cd94e7b945621bc1c87738cfb51e48",
+        "bytes": 47325
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          },
+          {
+            "t": 1798211316182,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：javascript:window.__pwned=99\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:310:9)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          },
+          {
+            "t": 1798211320746,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：file:///C:/Windows/notepad.exe\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:303:84)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "版\n版本库mxg116\n1 个分类 · 0 个密码项\n分类\nV\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nV0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n新建密码项\n标题\n所属分类\nV\n账号\n密码\n二级密码（可选）\n官网\n备注（可选）\n取消\n保存",
+      "durationMs": 7293,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-07a",
+      "title": "回收站：软删除不计数、可恢复回原分类、彻底删除与清空二次确认",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:03.597Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "回收站应有恢复入口并恢复到原分类；回收站文本：回\n回收站库n32m18\n1 个分类 · 0 个密码项\n分类\nR\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nR0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n回收站将在后续版本提供",
+        "expected": true,
+        "actual": false,
+        "stack": "CheckError: 回收站应有恢复入口并恢复到原分类；回收站文本：回\n回收站库n32m18\n1 个分类 · 0 个密码项\n分类\nR\n0\n其他\n回收站"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-07a.png",
+        "sha256": "a8ef94b5c21193be2520da7596061bbab55e82aa92e2356c89e8a9e329a83d2a",
+        "bytes": 38024
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          },
+          {
+            "t": 1798211316182,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：javascript:window.__pwned=99\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:310:9)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          },
+          {
+            "t": 1798211320746,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：file:///C:/Windows/notepad.exe\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:303:84)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "回\n回收站库n32m18\n1 个分类 · 0 个密码项\n分类\nR\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\nR0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n回收站将在后续版本提供",
+      "durationMs": 4581,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-07b",
+      "title": "搜索 Ctrl+K：跨分类匹配标题/账号/官网、点击直达详情",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:08.178Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "按 Ctrl+K 后焦点应进入搜索框，实际 activeElement placeholder=\"\"",
+        "expected": "聚焦搜索输入框",
+        "actual": "",
+        "stack": "CheckError: 按 Ctrl+K 后焦点应进入搜索框，实际 activeElement placeholder=\"\"\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:549:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:406:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:521:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-07b.png",
+        "sha256": "d8f85181e6870c4dcd351d5b5535e959544c283fd64544e549be08d2c8ba126f",
+        "bytes": 59738
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          },
+          {
+            "t": 1798211316182,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：javascript:window.__pwned=99\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:310:9)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          },
+          {
+            "t": 1798211320746,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：file:///C:/Windows/notepad.exe\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:303:84)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "搜\n搜索库n6lu20\n2 个分类 · 2 个密码项\n分类\n分类一\n1\n分类二\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n分类一1 项\n⌘K\n搜\n搜索甲n7r121\nUnik09661_titleA\n刚刚\n搜\n搜索甲n7r121\n\na.example · 刚刚更新\n\n编辑\n账号\nUnik09661_titleA\n密码\n••••••••\n官网\na.example\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已新建密码项",
+      "durationMs": 6045,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P0-07c",
+      "title": "快捷键 Ctrl+N 新建密码项与 Esc 关闭弹层/详情/抽屉",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:14.223Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "Ctrl+N 应打开新建密码项弹层",
+        "expected": true,
+        "actual": false,
+        "stack": "CheckError: Ctrl+N 应打开新建密码项弹层\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:584:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:406:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa1-crud-api.mjs:554:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api\\FAIL-P0-07c.png",
+        "sha256": "705520b344ec2d66625da79dd177d428441e3fe1d295018f1375adaec8037be2",
+        "bytes": 60116
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [
+          {
+            "t": 1798211302395,
+            "s": "Error occurred in handler for 'category:create': AppError: 分类「work」已存在\n    at VaultService.createCategory (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:453:103)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1020:56\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'category_exists',\n  status: 409\n}\n"
+          },
+          {
+            "t": 1798211316182,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：javascript:window.__pwned=99\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:310:9)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          },
+          {
+            "t": 1798211320746,
+            "s": "Error occurred in handler for 'entry:create': AppError: 官网地址不合法：file:///C:/Windows/notepad.exe\n    at normalizeUrl (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:303:84)\n    at VaultService.createEntry (D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:551:9)\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1023:53\n    at D:\\programdata\\尼玛管理器开发空间\\PC验收\\worktrees\\pc-qa\\out\\main\\index.js:1010:25 {\n  code: 'invalid_args',\n  status: 400\n}\n"
+          }
+        ],
+        "stdout": []
+      },
+      "domText": "保险库\n14 个保险库\n卡\n卡名\"测试\n2 分钟前更新\n主\n主测试库\n2 分钟前更新\n待\n待删库kukc1\n1 分钟前更新\n分\n分类库kvev2\n1 分钟前更新\n分\n分类操作库kxbh3\n1 分钟前更新\n删\n删分类库l0m04\n1 分钟前更新\n字\n字段库l1g76\n1 分钟前更新\nU\nURL库l4cw8\n1 分钟前更新\n显\n显隐库lel712\n1 分钟前更新\n剪\n剪贴板库lhf614\n1 分钟前更新\n版\n版本库mxg116\n刚刚更新\n回\n回收站库n32m18\n刚刚更新\n搜\n搜索库n6lu20\n刚刚更新\n快\n快捷键库nb9s23\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 5022,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P1-10",
+      "title": "本地 HTTP API 全路由、错误码（400/404/409）与 UI 实时刷新",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:19.246Z",
+      "status": "PASS",
+      "evidence": {
+        "urlNormalized": "https://example.com",
+        "versCount": 2,
+        "autoRefreshed": true,
+        "statusPortMatch": true,
+        "codes": {
+          "badName": {
+            "code": "invalid_args",
+            "message": "参数：名称不能为空"
+          },
+          "cDup": {
+            "code": "category_exists",
+            "message": "分类「接口分类a」已存在"
+          },
+          "delNonEmpty": {
+            "code": "category_not_empty",
+            "message": "分类下还有密码项，请指定 moveEntriesTo 或 withEntries"
+          },
+          "nf": {
+            "code": "not_found",
+            "message": "未知接口：GET /api/no-such-route"
+          }
+        }
+      },
+      "durationMs": 955,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P1-11",
+      "title": "Batch 批量写入：skip/overwrite/create 语义、action 与落盘一致、部分失败隔离",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:20.201Z",
+      "status": "PASS",
+      "evidence": {
+        "bSkipData": [
+          {
+            "index": 0,
+            "status": "duplicate",
+            "id": "ent_6fc4d2bd-5c8f-44ae-aed2-72e8b6bd2766",
+            "title": "同键重复条目"
+          }
+        ],
+        "bOverData": [
+          {
+            "index": 0,
+            "status": "updated",
+            "id": "ent_6fc4d2bd-5c8f-44ae-aed2-72e8b6bd2766",
+            "title": "同键重复条目"
+          }
+        ],
+        "bMixData": [
+          {
+            "index": 0,
+            "status": "created",
+            "id": "ent_764e23ff-f878-40ea-81d3-66da0753bd62",
+            "title": "批量合法新项XYZ"
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "title": "   ",
+            "error": "title：标题不能为空"
+          },
+          {
+            "index": 2,
+            "status": "failed",
+            "title": "孤儿条目不应存在",
+            "error": "所属分类不存在"
+          }
+        ],
+        "countBefore": 1,
+        "noBlank": true,
+        "noOrphan": true
+      },
+      "durationMs": 759,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P1-12",
+      "title": "审计日志 audit/api.jsonl 只记方法/路径/成败，不含密码/账号",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:20.961Z",
+      "status": "PASS",
+      "evidence": {
+        "relPath": "audit/api.jsonl",
+        "lineCount": 18,
+        "sampleLines": [
+          "{\"ts\":1798211420932,\"method\":\"POST\",\"path\":\"/api/vaults/vault_04a03c42-a4ab-47eb-9c2a-60c46b5bd783/entries/batch\",\"ok\":true}",
+          "{\"ts\":1798211420951,\"method\":\"POST\",\"path\":\"/api/vaults/vault_04a03c42-a4ab-47eb-9c2a-60c46b5bd783/entries/batch\",\"ok\":true}",
+          "{\"ts\":1798211421648,\"method\":\"POST\",\"path\":\"/api/vaults/vault_e7b3273a-5fc9-4037-9c48-0eafe3d1242b/entries\",\"ok\":true}",
+          "{\"ts\":1798211421650,\"method\":\"PATCH\",\"path\":\"/api/vaults/vault_e7b3273a-5fc9-4037-9c48-0eafe3d1242b/entries/entry_fake\",\"ok\":false,\"code\":\"not_found\"}"
+        ],
+        "hasPw": false,
+        "hasAcc": false
+      },
+      "durationMs": 1093,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P1-13",
+      "title": "写前备份保留最近 20 份（vault.json / versions.json）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:22.054Z",
+      "status": "PASS",
+      "evidence": {
+        "backupFileCount": 40,
+        "sample": [
+          "vault-1798211423091.json",
+          "vault-1798211423103.json",
+          "vault-1798211423114.json",
+          "vault-1798211423125.json",
+          "vault-1798211423140.json",
+          "vault-1798211423153.json",
+          "vault-1798211423164.json",
+          "vault-1798211423175.json",
+          "vault-1798211423184.json",
+          "vault-1798211423195.json"
+        ]
+      },
+      "durationMs": 1862,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    },
+    {
+      "id": "P1-14",
+      "title": "vault.json 被截断损坏后重启：不静默用空数据覆盖用户数据",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:10:23.917Z",
+      "status": "PASS",
+      "evidence": {
+        "autoRecovered": false,
+        "preservedNotOverwritten": true,
+        "aliveCount": 0,
+        "rawParseable": false,
+        "rawLenBefore": 2468,
+        "rawLenAfter": 1480,
+        "bodySample": "保险库\n19 个保险库\n卡\n卡名\"测试\n2 分钟前更新\n主\n主测试库\n2 分钟前更新\n待\n待删库kukc1\n2 分钟前更新\n分\n分类库kvev2\n2 分钟前更新\n分\n分类操作库kxbh3\n1 分钟前更新\n删\n删分类库l0m04\n1 分钟前更新\n字\n字段库l1g76\n1 分钟前更新\nU\nURL库l4cw8\n1 分钟前更新\n显\n显隐库lel712\n1 分钟前更新\n剪\n剪贴板库lhf614\n1 分钟前更新\n版\n版本库mxg116\n刚刚更新\n回\n回收站库n32m18\n刚刚更新\n搜\n搜索库n6lu20\n刚刚更新\n快\n快捷键库nb9s23\n刚刚更新\nA\nAPI库nf5a25\n刚刚更新\nB\nBatch库nfvt26\n刚刚更新\n审\n审计库nggx27\n刚刚更新\nB\nB_24\n刚刚更新\n损\n损坏恢复库nir129\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线",
+        "stderrTail": "",
+        "shot": {
+          "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\screenshots\\qa1-corrupt-recovery.jpg",
+          "sha256": "c05a6d1f36f65c172ee822b73f023f3bb2e99d1d42d29062b3d3da1d1533ddcf",
+          "bytes": 49519
+        }
+      },
+      "durationMs": 3510,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa1-crud-api"
+    }
+  ]
+}

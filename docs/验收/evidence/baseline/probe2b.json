@@ -1,0 +1,848 @@
+{
+  "domRoots": [
+    {
+      "tag": "DIV",
+      "id": "root",
+      "cls": "",
+      "childCount": 1,
+      "textLen": 132,
+      "textSample": "保险库 0 个保险库 还没有保险库，点下面「新建保险库」开始 新建保险库 扫描附近设备 附近的设备 ? USB 手机 25060RK16C 数据线直连 连接 手机 25060RK16C Android · 同一 WiFi 连接 只走局域网或",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1281.3333740234375,
+        "h": 722
+      },
+      "pos": "static",
+      "zIndex": "auto",
+      "pointerEvents": "auto",
+      "opacity": "1",
+      "htmlHead": "<div id=\"root\"><div class=\"app-root\"><div class=\"bg\" data-bg=\"aurora\"><canvas></canvas></div><div class=\"glass\"><div class=\"titlebar\"><div class=\"tb-drag\"></div><div class=\"wctrl\"><button class=\"wc\" type=\"button\" title=\"最小化\"><svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"><path d=\"M5 12h14\"></path></svg></button><button cl"
+    }
+  ],
+  "afterManualCollapse": {
+    "newVaultWidth": 1153.3333740234375,
+    "bodyCls": "",
+    "appRootCls": "app-root"
+  },
+  "tabClosedDrawer": [
+    {
+      "tag": "button",
+      "cls": "usb-connect",
+      "text": "连接",
+      "title": null,
+      "type": "button",
+      "bbox": {
+        "x": 1206,
+        "y": 106,
+        "w": 49,
+        "h": 28
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "connect",
+      "text": "连接",
+      "title": null,
+      "type": "button",
+      "bbox": {
+        "x": 1199,
+        "y": 169,
+        "w": 52,
+        "h": 30
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "gear",
+      "text": "",
+      "title": "设置",
+      "type": "button",
+      "bbox": {
+        "x": 10,
+        "y": 682,
+        "w": 34,
+        "h": 34
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "wc",
+      "text": "",
+      "title": "最小化",
+      "type": "button",
+      "bbox": {
+        "x": 1143,
+        "y": 0,
+        "w": 46,
+        "h": 36
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "wc",
+      "text": "",
+      "title": "最大化",
+      "type": "button",
+      "bbox": {
+        "x": 1189,
+        "y": 0,
+        "w": 46,
+        "h": 36
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "wc close",
+      "text": "",
+      "title": "关闭",
+      "type": "button",
+      "bbox": {
+        "x": 1235,
+        "y": 0,
+        "w": 46,
+        "h": 36
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "vault-new",
+      "text": "新建保险库",
+      "title": null,
+      "type": "button",
+      "bbox": {
+        "x": -289,
+        "y": 405,
+        "w": 1153,
+        "h": 46
+      },
+      "inViewport": false,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "edge-tab",
+      "text": "扫描附近设备",
+      "title": "扫描附近设备",
+      "type": "button",
+      "bbox": {
+        "x": 902,
+        "y": 303,
+        "w": 51,
+        "h": 107
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "q-btn",
+      "text": "?",
+      "title": "这是什么？",
+      "type": "button",
+      "bbox": {
+        "x": 1060,
+        "y": 61,
+        "w": 19,
+        "h": 19
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "icon-btn",
+      "text": "",
+      "title": "重新扫描",
+      "type": "button",
+      "bbox": {
+        "x": 1200,
+        "y": 56,
+        "w": 28,
+        "h": 28
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "icon-btn",
+      "text": "",
+      "title": "收起",
+      "type": "button",
+      "bbox": {
+        "x": 1236,
+        "y": 56,
+        "w": 28,
+        "h": 28
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    },
+    {
+      "tag": "button",
+      "cls": "usb-connect",
+      "text": "连接",
+      "title": null,
+      "type": "button",
+      "bbox": {
+        "x": 1206,
+        "y": 106,
+        "w": 49,
+        "h": 28
+      },
+      "inViewport": true,
+      "elementFromPointIsSelf": true
+    }
+  ],
+  "settingsCanTabToBackgroundNewVault": true,
+  "afterEnterOnBgWhileSettingsOpen": {
+    "showModals": 2,
+    "allModals": 2,
+    "textTail": "保险库\n0 个保险库\n还没有保险库，点下面「新建保险库」开始\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。\n新建保险库\n保险库名称\n图标颜色\n取消\n保存\n设置\n登录页背景\n默认渐变\n流光\n星云\n▶\n本地视频\n\n选一段本地视频做背景：静音、循环播放，只在本机读取，不会上传。\n\n其他\n进入密码（仅门禁，不加密数据）\n开机自动启动\n完成",
+    "inputs": [
+      "例如：个人主力"
+    ]
+  },
+  "modalsLeftAfterCloseAll": 0,
+  "displayInfo": {
+    "size": {
+      "width": 1707,
+      "height": 1067
+    },
+    "workArea": {
+      "x": 0,
+      "y": 0,
+      "width": 1707,
+      "height": 1019
+    },
+    "workAreaSize": {
+      "width": 1707,
+      "height": 1019
+    },
+    "scaleFactor": 1.5
+  },
+  "winInitial": {
+    "bounds": {
+      "x": 213,
+      "y": 149,
+      "width": 1282,
+      "height": 722
+    },
+    "contentSize": [
+      1281,
+      722
+    ],
+    "isMinimized": false,
+    "isVisible": true,
+    "isFocused": true,
+    "isMaximized": false,
+    "isFullScreen": false,
+    "opacity": 1,
+    "prefs": {
+      "allowRunningInsecureContent": false,
+      "contextIsolation": true,
+      "disableDialogs": false,
+      "disablePopups": false,
+      "disableWakeLocks": false,
+      "enableBlinkFeatures": "",
+      "experimentalFeatures": false,
+      "javascript": true,
+      "nodeIntegration": false,
+      "nodeIntegrationInSubFrames": false,
+      "nodeIntegrationInWorker": false,
+      "safeDialogs": false,
+      "safeDialogsMessage": "",
+      "sandbox": false,
+      "webSecurity": true,
+      "webviewTag": false
+    },
+    "url": "file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/worktrees/pc-qa/out/renderer/index.html"
+  },
+  "winInitialFullScreenable": {
+    "fullscreenable": false,
+    "minimizable": true,
+    "maximizable": false
+  },
+  "winMaximized": {
+    "bounds": {
+      "x": 0,
+      "y": 30,
+      "width": 1708,
+      "height": 961
+    },
+    "contentSize": [
+      1707,
+      960
+    ],
+    "isMinimized": false,
+    "isVisible": true,
+    "isFocused": true,
+    "isMaximized": false,
+    "isFullScreen": false,
+    "opacity": 1,
+    "prefs": {
+      "allowRunningInsecureContent": false,
+      "contextIsolation": true,
+      "disableDialogs": false,
+      "disablePopups": false,
+      "disableWakeLocks": false,
+      "enableBlinkFeatures": "",
+      "experimentalFeatures": false,
+      "javascript": true,
+      "nodeIntegration": false,
+      "nodeIntegrationInSubFrames": false,
+      "nodeIntegrationInWorker": false,
+      "safeDialogs": false,
+      "safeDialogsMessage": "",
+      "sandbox": false,
+      "webSecurity": true,
+      "webviewTag": false
+    },
+    "url": "file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/worktrees/pc-qa/out/renderer/index.html"
+  },
+  "winMaximizedRoot": {
+    "x": 0,
+    "y": 0,
+    "w": 1707.3333740234375,
+    "h": 960,
+    "ratio": 1.7784722646077473
+  },
+  "winRestoredByBtn": {
+    "bounds": {
+      "x": 213,
+      "y": 149,
+      "width": 1282,
+      "height": 723
+    },
+    "contentSize": [
+      1282,
+      722
+    ],
+    "isMinimized": false,
+    "isVisible": true,
+    "isFocused": true,
+    "isMaximized": false,
+    "isFullScreen": false,
+    "opacity": 1,
+    "prefs": {
+      "allowRunningInsecureContent": false,
+      "contextIsolation": true,
+      "disableDialogs": false,
+      "disablePopups": false,
+      "disableWakeLocks": false,
+      "enableBlinkFeatures": "",
+      "experimentalFeatures": false,
+      "javascript": true,
+      "nodeIntegration": false,
+      "nodeIntegrationInSubFrames": false,
+      "nodeIntegrationInWorker": false,
+      "safeDialogs": false,
+      "safeDialogsMessage": "",
+      "sandbox": false,
+      "webSecurity": true,
+      "webviewTag": false
+    },
+    "url": "file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/worktrees/pc-qa/out/renderer/index.html"
+  },
+  "resizeCases": [
+    {
+      "req": {
+        "w": 900,
+        "h": 900
+      },
+      "outer": {
+        "x": 213,
+        "y": 149,
+        "width": 960,
+        "height": 901
+      },
+      "contentSize": [
+        960,
+        900
+      ],
+      "minSize": [
+        960,
+        540
+      ],
+      "dom": {
+        "root": {
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 900,
+          "ratio": 1.0666666666666667
+        },
+        "scrollW": 960,
+        "scrollH": 900,
+        "cw": 960,
+        "ch": 900
+      }
+    },
+    {
+      "req": {
+        "w": 1600,
+        "h": 600
+      },
+      "outer": {
+        "x": 213,
+        "y": 149,
+        "width": 1600,
+        "height": 601
+      },
+      "contentSize": [
+        1600,
+        600
+      ],
+      "minSize": [
+        960,
+        540
+      ],
+      "dom": {
+        "root": {
+          "x": 0,
+          "y": 0,
+          "w": 1600,
+          "h": 600,
+          "ratio": 2.6666666666666665
+        },
+        "scrollW": 1600,
+        "scrollH": 600,
+        "cw": 1600,
+        "ch": 600
+      }
+    },
+    {
+      "req": {
+        "w": 2000,
+        "h": 100
+      },
+      "outer": {
+        "x": 213,
+        "y": 149,
+        "width": 2000,
+        "height": 542
+      },
+      "contentSize": [
+        2000,
+        542
+      ],
+      "minSize": [
+        960,
+        540
+      ],
+      "dom": {
+        "root": {
+          "x": 0,
+          "y": 0,
+          "w": 2000,
+          "h": 542,
+          "ratio": 3.690036900369004
+        },
+        "scrollW": 2000,
+        "scrollH": 542,
+        "cw": 2000,
+        "ch": 542
+      }
+    },
+    {
+      "req": {
+        "w": 300,
+        "h": 200
+      },
+      "outer": {
+        "x": 213,
+        "y": 149,
+        "width": 960,
+        "height": 542
+      },
+      "contentSize": [
+        960,
+        542
+      ],
+      "minSize": [
+        960,
+        540
+      ],
+      "dom": {
+        "root": {
+          "x": 0,
+          "y": 0,
+          "w": 960,
+          "h": 542,
+          "ratio": 1.7712177121771218
+        },
+        "scrollW": 960,
+        "scrollH": 542,
+        "cw": 960,
+        "ch": 542
+      }
+    }
+  ],
+  "afterF11": {
+    "isFullScreen": false,
+    "bounds": {
+      "x": 213,
+      "y": 149,
+      "width": 1280,
+      "height": 722
+    }
+  },
+  "afterAltEnter": {
+    "isFullScreen": false,
+    "bounds": {
+      "x": 213,
+      "y": 149,
+      "width": 1280,
+      "height": 722
+    }
+  },
+  "afterFullscreenCleanup": {
+    "x": 213,
+    "y": 149,
+    "width": 1280,
+    "height": 722
+  },
+  "afterCreateCategory": {
+    "text": "C\nCRUD 验收库\n1 个分类 · 0 个密码项\n分类\n游戏\n0\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏0 项\n⌘K\n这个分类还没有密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已创建分类「游戏」",
+    "categoryButtons": [
+      {
+        "text": "",
+        "title": "最小化",
+        "cls": "wc"
+      },
+      {
+        "text": "",
+        "title": "最大化",
+        "cls": "wc"
+      },
+      {
+        "text": "",
+        "title": "关闭",
+        "cls": "wc close"
+      },
+      {
+        "text": "",
+        "title": "新建分类",
+        "cls": ""
+      },
+      {
+        "text": "游戏\n0",
+        "title": "",
+        "cls": "cat active"
+      },
+      {
+        "text": "回收站",
+        "title": "",
+        "cls": "side-btn"
+      },
+      {
+        "text": "本地 API\n运行中 · 127.0.0.1:38470",
+        "title": "本地 API 状态",
+        "cls": "api-card"
+      },
+      {
+        "text": "锁定",
+        "title": "",
+        "cls": "side-btn"
+      },
+      {
+        "text": "",
+        "title": "按更新时间排序",
+        "cls": "icon-btn"
+      },
+      {
+        "text": "",
+        "title": "新建密码项",
+        "cls": "add-btn"
+      }
+    ]
+  },
+  "entryForm": {
+    "labels": [
+      "标题",
+      "所属分类\n游戏",
+      "账号",
+      "密码",
+      "二级密码（可选）",
+      "官网",
+      "备注（可选）"
+    ],
+    "fields": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "ph": "例如：Steam",
+        "maxLength": 60,
+        "name": "",
+        "value": ""
+      },
+      {
+        "tag": "SELECT",
+        "type": "select-one",
+        "name": "",
+        "value": "cat_f3a6c144-4326-45d5-814c-b3a7b1217efb"
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "ph": "账号 / 邮箱 / 手机号",
+        "maxLength": -1,
+        "name": "",
+        "value": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "ph": "",
+        "maxLength": -1,
+        "name": "",
+        "value": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "ph": "支付密码 / 二次验证码",
+        "maxLength": -1,
+        "name": "",
+        "value": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "ph": "https://",
+        "maxLength": -1,
+        "name": "",
+        "value": ""
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": "textarea",
+        "ph": "",
+        "maxLength": -1,
+        "name": "",
+        "value": ""
+      }
+    ],
+    "buttons": [
+      {
+        "text": "",
+        "title": "",
+        "cls": "icon-btn plain"
+      },
+      {
+        "text": "取消",
+        "title": "",
+        "cls": "btn"
+      },
+      {
+        "text": "保存",
+        "title": "",
+        "cls": "btn primary"
+      }
+    ],
+    "text": "新建密码项\n标题\n所属分类\n游戏\n账号\n密码\n二级密码（可选）\n官网\n备注（可选）\n取消\n保存"
+  },
+  "entryPlaceholders": [
+    {
+      "ph": "例如：Steam",
+      "type": "text"
+    },
+    {
+      "ph": "账号 / 邮箱 / 手机号",
+      "type": "text"
+    },
+    {
+      "ph": "",
+      "type": "text"
+    },
+    {
+      "ph": "支付密码 / 二次验证码",
+      "type": "text"
+    },
+    {
+      "ph": "https://",
+      "type": "text"
+    },
+    {
+      "ph": "",
+      "type": "textarea"
+    }
+  ],
+  "afterSaveEntry": {
+    "bodyText": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSteam 主号\n\n备注测试说明 · 刚刚更新\n\n编辑\n账号\nqa_user@example.com\n密码\n••••••••\n官网\n备注测试说明\n二级密码\n•••••••••••••••\n备注\n\n备注测试说明\n\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已新建密码项",
+    "entryItems": [
+      {
+        "tag": "DIV",
+        "cls": "",
+        "text": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSt"
+      },
+      {
+        "tag": "DIV",
+        "cls": "app-root",
+        "text": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSt"
+      },
+      {
+        "tag": "DIV",
+        "cls": "glass",
+        "text": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSt"
+      },
+      {
+        "tag": "DIV",
+        "cls": "vault-body",
+        "text": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSt"
+      },
+      {
+        "tag": "DIV",
+        "cls": "items",
+        "text": "S\nSteam 主号\nqa_user@example.com\n刚刚"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "item active",
+        "text": "S\nSteam 主号\nqa_user@example.com\n刚刚"
+      },
+      {
+        "tag": "DIV",
+        "cls": "card fields",
+        "text": "账号\nqa_user@example.com\n密码\n••••••••\n官网\n备注测试说明\n二级密码\n•••••••••••••••"
+      },
+      {
+        "tag": "DIV",
+        "cls": "row",
+        "text": "账号\nqa_user@example.com"
+      }
+    ]
+  },
+  "detailPanel": {
+    "buttons": [
+      {
+        "text": "",
+        "title": "最小化",
+        "cls": "wc"
+      },
+      {
+        "text": "",
+        "title": "最大化",
+        "cls": "wc"
+      },
+      {
+        "text": "",
+        "title": "关闭",
+        "cls": "wc close"
+      },
+      {
+        "text": "",
+        "title": "新建分类",
+        "cls": ""
+      },
+      {
+        "text": "游戏\n1",
+        "title": "",
+        "cls": "cat active"
+      },
+      {
+        "text": "回收站",
+        "title": "",
+        "cls": "side-btn"
+      },
+      {
+        "text": "本地 API\n运行中 · 127.0.0.1:38470",
+        "title": "本地 API 状态",
+        "cls": "api-card"
+      },
+      {
+        "text": "锁定",
+        "title": "",
+        "cls": "side-btn"
+      },
+      {
+        "text": "",
+        "title": "按更新时间排序",
+        "cls": "icon-btn"
+      },
+      {
+        "text": "",
+        "title": "新建密码项",
+        "cls": "add-btn"
+      },
+      {
+        "text": "S\nSteam 主号\nqa_user@example.com\n刚刚",
+        "title": "",
+        "cls": "item active"
+      },
+      {
+        "text": "编辑",
+        "title": "",
+        "cls": "btn"
+      },
+      {
+        "text": "",
+        "title": "更多",
+        "cls": "icon-btn"
+      },
+      {
+        "text": "",
+        "title": "复制账号",
+        "cls": "rbtn"
+      },
+      {
+        "text": "",
+        "title": "显示 / 隐藏",
+        "cls": "rbtn"
+      },
+      {
+        "text": "",
+        "title": "复制密码",
+        "cls": "rbtn"
+      },
+      {
+        "text": "",
+        "title": "打开官网",
+        "cls": "rbtn"
+      },
+      {
+        "text": "",
+        "title": "显示 / 隐藏",
+        "cls": "rbtn"
+      },
+      {
+        "text": "",
+        "title": "复制二级密码",
+        "cls": "rbtn"
+      },
+      {
+        "text": "1\n当前\n12-25",
+        "title": "创建 · 2026/12/25 22:58:45",
+        "cls": "node cur"
+      },
+      {
+        "text": "编辑",
+        "title": "",
+        "cls": "btn primary"
+      },
+      {
+        "text": "删除",
+        "title": "",
+        "cls": "btn danger"
+      }
+    ],
+    "bodyTail": "C\nCRUD 验收库\n1 个分类 · 1 个密码项\n分类\n游戏\n1\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n游戏1 项\n⌘K\nS\nSteam 主号\nqa_user@example.com\n刚刚\nS\nSteam 主号\n\n备注测试说明 · 刚刚更新\n\n编辑\n账号\nqa_user@example.com\n密码\n••••••••\n官网\n备注测试说明\n二级密码\n•••••••••••••••\n备注\n\n备注测试说明\n\n历史版本\n1 个节点\n1\n当前\n12-25\n编辑\n删除\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份\n已新建密码项",
+    "passwordDotsCount": 2,
+    "rawPasswordInDom": false,
+    "rawPasswordInInputValue": false
+  },
+  "pageErrors": []
+}

@@ -1,0 +1,493 @@
+{
+  "suite": "qa2-functional-gaps",
+  "runId": "qa2-functional-gaps-2026-12-25T15-16-53-015Z",
+  "updatedAt": "2026-12-25T15:18:30.446Z",
+  "results": [
+    {
+      "id": "G-01",
+      "title": "复制密码后 30 秒自动清剪贴板（全程不碰剪贴板的干净 PoC）",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:16:53.646Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:109:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:108:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-01.png",
+        "sha256": "74f2856208c76bb4984f2476d0a3a733984f29df801c4d00f4ed54b83f6ecf6b",
+        "bytes": 41814
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n1 个保险库\n剪\n剪贴库1tir\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6857,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-02",
+      "title": "复制账号/官网/二级密码均一键复制且有「已复制」反馈",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:00.504Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:126:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:125:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-02.png",
+        "sha256": "ae96b021ee5ae3b3b5eabce5b7bc31e4a620d4b9b06b29c9feb5a4e3c3bc0998",
+        "bytes": 45956
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n2 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6860,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-03",
+      "title": "版本链：新建/取消/无变化保存/编辑/回滚规则与 prev-next 链完整",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:07.364Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:153:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:152:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-03.png",
+        "sha256": "a8a99db69926a5d1bbc0cd001669c056df9834faf061b993682d98aa3c374110",
+        "bytes": 50303
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n3 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6861,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-04",
+      "title": "删除密码项：确认弹窗承诺进回收站，回收站能否找回",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:14.226Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:231:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:230:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-04.png",
+        "sha256": "d4556ede698553888a94250ff154313a5aedf5df66e5bfe53b7e722e208b22b6",
+        "bytes": 54309
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n4 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6960,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-05",
+      "title": "删除非空分类 UI：可选择移入其他分类（不误删条目）与连同删除选项",
+      "priority": "P0",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:21.187Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:260:15)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:259:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-05.png",
+        "sha256": "d6b71941c29670bef0d0f02cc332638a73e41f98901093b5b096bd9cc5ae71c6",
+        "bytes": 58054
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n5 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6941,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-06",
+      "title": "搜索范围（03 §7 跨分类）与排序切换（03 §3 可切按标题）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:28.129Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:285:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:284:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-06.png",
+        "sha256": "94e6707563fd5704eb6e36a844c0161a3cb54861ff565fcf0b019fb845ad0bfd",
+        "bytes": 53920
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n6 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6951,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-07",
+      "title": "快捷键与弹层键盘可达：Ctrl+N、Esc 关弹层/抽屉、Tab 焦点陷阱、键盘编辑分类",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:35.081Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:325:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:324:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-07.png",
+        "sha256": "7999332ef1be274300b4231cd0ec869f5ffc032ed0f07691f9a43515048df65a",
+        "bytes": 53052
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n7 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6948,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-08",
+      "title": "分类排序 UI（上移/下移或拖拽）与分类 span 键盘 Tab 可达",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:42.029Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:372:5)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:371:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-08.png",
+        "sha256": "649f0d190ad0907d768d9a8642a06e8476eb7d7a17af7bbeadc333b539c8a8c1",
+        "bytes": 57941
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n8 个保险库\n剪\n剪贴库1tir\n刚刚更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n排\n排分类库8f5s\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6918,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-09",
+      "title": "空态内联按钮（03 §2/§3 要求空态带按钮而非只提示右上角）",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:48.948Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 03 §2/§3 要求无分类/无条目空状态提供可直接点击的「新建分类 / 新建密码项」按钮，实测空态只有纯文字提示右上角 +：[{\"text\":\"还没有分类\\n点右上角 + 新建一个\",\"buttons\":0},{\"text\":\"先新建一个分类，再添加密码项\\n点右上角 + 添加\",\"buttons\":0}]",
+        "expected": "空态内含可点击按钮",
+        "actual": [
+          {
+            "text": "还没有分类\n点右上角 + 新建一个",
+            "buttons": 0
+          },
+          {
+            "text": "先新建一个分类，再添加密码项\n点右上角 + 添加",
+            "buttons": 0
+          }
+        ],
+        "stack": "CheckError: 契约 03 §2/§3 要求无分类/无条目空状态提供可直接点击的「新建分类 / 新建密码项」按钮，实测空态只有纯文字提示右上角 +：[{\"text\":\"还没有分类\\n点右上角 + 新建一个\",\"buttons\":0},{\"text\":\"先新建一个分类，再添加密码项\\n点右上角 + 添加\",\"buttons\":0}]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:394:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:387:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-09.png",
+        "sha256": "760732046ea57b3eed2fa416ede8efe745ab9c05c41a8037c278f614c99ae6f4",
+        "bytes": 34637
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "空\n空态库9tt2\n0 个分类 · 0 个密码项\n分类\n还没有分类\n点右上角 + 新建一个\n其他\n回收站\n本地 API\n运行中 · 127.0.0.1:38470\n锁定\n未选择分类0 项\n⌘K\n先新建一个分类，再添加密码项\n点右上角 + 添加\n选择左侧的密码项查看详情\n已解锁 · 本地 API 127.0.0.1:38470 · 脚本可读写\n明文 JSON · 自动备份",
+      "durationMs": 1103,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-10",
+      "title": "进入密码：开关设置/空值拦截/错误拒绝/正确进入/锁定按钮/重启持久化",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:50.052Z",
+      "status": "FAIL",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTitle('新建分类') to be visible\u001b[22m\n\n    at makeVaultOpen (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:68:39)\n    at async suite.run.ctx.ctx (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\qa2-functional-gaps.mjs:399:15)\n    at async Suite.run (D:\\programdata\\尼玛管理器开发空间\\PC验收\\scripts\\harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:398:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-10.png",
+        "sha256": "77fdf18b98d015ce407dd298f1631479e9cf630aee2b44ff766505dc2dba5b2e",
+        "bytes": 58101
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库1tir\n1 分钟前更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n排\n排分类库8f5s\n刚刚更新\n空\n空态库9tt2\n刚刚更新\n门\n门禁库10eq8\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 6945,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-11",
+      "title": "背景模式切换与持久化、本地视频路径选择、开机自启调用（拦截真实注册表写入）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:56.998Z",
+      "status": "PASS",
+      "evidence": {
+        "modes": {
+          "流光": "flow",
+          "星云": "nebula",
+          "默认渐变": "aurora"
+        },
+        "afterVideo": {
+          "background": "video",
+          "videoPath": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\tmp\\qa2-func-my34vuzb-sawf\\qa-bg-test.mp4",
+          "entryPassword": "",
+          "autoStart": false
+        },
+        "videoElSrc": "nima-video://local/?path=D%3A%5Cprogramdata%5C%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4%5CPC%E9%AA%8C%E6%94%B6%5Ctmp%5Cqa2-func-my34vuzb-sawf%5Cqa-bg-test.mp4",
+        "calls1": [
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": true
+          }
+        ],
+        "calls2": [
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": false
+          },
+          {
+            "openAtLogin": true
+          },
+          {
+            "openAtLogin": false
+          }
+        ],
+        "afterAutoOff": false,
+        "registryTouched": false
+      },
+      "durationMs": 2436,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-12",
+      "title": "附近设备抽屉：自过滤回环广播、手动收起同批不重弹、新设备再弹、边缘 peek、10s 心跳消失",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:17:59.434Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "mock 发送广播后应收到 PC 回赠的单播 discovery 包",
+        "expected": true,
+        "actual": [],
+        "stack": "CheckError: mock 发送广播后应收到 PC 回赠的单播 discovery 包\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:517:7)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:495:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-12.png",
+        "sha256": "34fffb0f813e30ed1af68b4ddd3106470e714beb5c26ccbe342280b79be4deae",
+        "bytes": 63144
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库1tir\n1 分钟前更新\n复\n复制库2y5b\n刚刚更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n排\n排分类库8f5s\n刚刚更新\n空\n空态库9tt2\n刚刚更新\n门\n门禁库10eq8\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\nQA虚拟测试手机\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 1286,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-13",
+      "title": "USB 与 WiFi 同名手机是否重复显示两张卡（02 §2.2 要求优先 USB 只显示一张）",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:18:00.721Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "契约 02 §2.2 要求同一设备 USB/WiFi 都可见时优先展示 USB、只显示一张卡。实测设备列表里「手机 25060RK16C」同时出现 USB 卡和 WiFi 卡（deviceId 分别为 usb_serial 与手机 UUID，未合并）：USB=[\"手机 25060RK16C\"]，WiFi=[\"手机 25060RK16C\",\"QA虚拟测试手机\"]",
+        "expected": "同名设备只显示一张（USB 优先）",
+        "actual": {
+          "usbNames": [
+            "手机 25060RK16C"
+          ],
+          "wifiNames": [
+            "手机 25060RK16C",
+            "QA虚拟测试手机"
+          ],
+          "allCardsText": {
+            "usb": [
+              "USB 手机 25060RK16C 数据线直连 连接"
+            ],
+            "dev": [
+              "手机 25060RK16C Android · 同一 WiFi 连接",
+              "QA虚拟测试手机 Android · 同一 WiFi 连接"
+            ],
+            "drawerOpen": true
+          }
+        },
+        "stack": "CheckError: 契约 02 §2.2 要求同一设备 USB/WiFi 都可见时优先展示 USB、只显示一张卡。实测设备列表里「手机 25060RK16C」同时出现 USB 卡和 WiFi 卡（deviceId 分别为 usb_serial 与手机 UUID，未合并）：USB=[\"手机 25060RK16C\"]，WiFi=[\"手机 25060RK16C\",\"QA虚拟测试手机\"]\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:589:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:575:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-13.png",
+        "sha256": "ccdd05eacd59c6b8ad380761891152c8ae8720412bd494fe1655240eb52a3319",
+        "bytes": 63356
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库1tir\n1 分钟前更新\n复\n复制库2y5b\n1 分钟前更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n排\n排分类库8f5s\n刚刚更新\n空\n空态库9tt2\n刚刚更新\n门\n门禁库10eq8\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\nQA虚拟测试手机\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 2202,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-14",
+      "title": "16:9 窗口稳定态：自定义最大化比例、最小 960×540 溢出、外部非 16:9 SetBounds 与全屏键",
+      "priority": "P1",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:18:02.924Z",
+      "status": "FAIL",
+      "error": {
+        "name": "CheckError",
+        "message": "03 §8.5 与技术方案要求 16:9 硬约束。实测 setAspectRatio 只约束拖边框，外部/分屏强制 1100×800 后窗口内容比为 1.375，页面 .glass 容器比例=1.3750 直接拉伸铺满（没有 16:9 居中舞台兜底）",
+        "expected": "非 16:9 外部尺寸下舞台仍 16:9 居中",
+        "actual": {
+          "nonRatio": {
+            "iw": 1100,
+            "ih": 800,
+            "ratio": 1.375,
+            "rootBox": {
+              "w": 1100,
+              "h": 800
+            },
+            "glassBox": {
+              "w": 1100,
+              "h": 800
+            }
+          },
+          "maxRatio": 1.778125,
+          "minInfo": {
+            "iw": 960,
+            "ih": 542,
+            "docScrollW": 960,
+            "bodyScrollW": 960,
+            "overflowX": false
+          }
+        },
+        "stack": "CheckError: 03 §8.5 与技术方案要求 16:9 硬约束。实测 setAspectRatio 只约束拖边框，外部/分屏强制 1100×800 后窗口内容比为 1.375，页面 .glass 容器比例=1.3750 直接拉伸铺满（没有 16:9 居中舞台兜底）\n    at assert (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:25:20)\n    at suite.run.ctx.ctx (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:651:5)\n    at async Suite.run (file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/harness.mjs:412:24)\n    at async file:///D:/programdata/%E5%B0%BC%E7%8E%9B%E7%AE%A1%E7%90%86%E5%99%A8%E5%BC%80%E5%8F%91%E7%A9%BA%E9%97%B4/PC%E9%AA%8C%E6%94%B6/scripts/qa2-functional-gaps.mjs:593:3"
+      },
+      "screenshot": {
+        "file": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps\\FAIL-G-14.png",
+        "sha256": "a656e85e875922e6f65de8c83deb4fc9120ec36b1b5836cc0620453d9200a2ad",
+        "bytes": 63485
+      },
+      "logs": {
+        "console": [],
+        "pageErrors": [],
+        "stderr": [],
+        "stdout": []
+      },
+      "domText": "保险库\n10 个保险库\n剪\n剪贴库1tir\n1 分钟前更新\n复\n复制库2y5b\n1 分钟前更新\n版\n版本链库30ju\n刚刚更新\n删\n删除库4o3m\n刚刚更新\n分\n分类去向库5owh\n刚刚更新\n搜\n搜索排序库6xa7\n刚刚更新\n键\n键盘库7nlt\n刚刚更新\n排\n排分类库8f5s\n刚刚更新\n空\n空态库9tt2\n刚刚更新\n门\n门禁库10eq8\n刚刚更新\n新建保险库\n扫描附近设备\n附近的设备\n?\nUSB\n手机 25060RK16C\n数据线直连\n连接\n手机 25060RK16C\nAndroid · 同一 WiFi\n连接\nQA虚拟测试手机\nAndroid · 同一 WiFi\n连接\n只走局域网或 USB，不经过服务器。",
+      "durationMs": 5104,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    },
+    {
+      "id": "G-15",
+      "title": "列表页全量加载版本链性能契约（07 §6）实测负载测试",
+      "priority": "P2",
+      "category": "functional",
+      "startedAt": "2026-12-25T15:18:08.029Z",
+      "status": "PASS",
+      "evidence": {
+        "totalNodes": 1000,
+        "getVaultMs": 9.9,
+        "versionKeysReturned": 100
+      },
+      "durationMs": 22417,
+      "evidenceDir": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\qa2-functional-gaps"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+rules:
+  - id: electron-sandbox-false
+    pattern: 'sandbox: false'
+    message: 'Renderer sandbox disabled (sandbox: false)'
+    severity: WARNING
+    languages: [typescript]
+  - id: electron-bypass-csp-true
+    pattern: 'bypassCSP: true'
+    message: 'Custom protocol bypassCSP true'
+    severity: WARNING
+    languages: [typescript]
+  - id: cors-allow-origin-wildcard
+    pattern-regex: "Access-Control-Allow-Origin': '\\*'"
+    message: 'CORS Access-Control-Allow-Origin wildcard'
+    severity: ERROR
+    languages: [typescript]
+  - id: electron-rmsync-recursive-path-join
+    pattern: '$FS.rmSync($P.join(...), { recursive: true, ... })'
+    message: 'Recursive rmSync with path.join - verify containment guard'
+    severity: WARNING
+    languages: [typescript]
+  - id: electron-net-fetch-path-to-file-url
+    pattern: '$NET.fetch(pathToFileURL($X).toString())'
+    message: 'Serving local file via net.fetch without allowlist check'
+    severity: WARNING
+    languages: [typescript]

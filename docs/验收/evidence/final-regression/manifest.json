@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-25T16:43:32.7236429Z",
+  "baseGitHead": "31b387fc79295937674687b13026b27912ce8630",
+  "nodeVersion": "v24.18.0",
+  "qaAppDir": "D:\\programdata\\尼玛管理器开发空间\\squirrel-pc",
+  "runs": [
+    {
+      "script": "qa-postfix-func.mjs",
+      "exitCode": 0,
+      "durationMs": 36046,
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\final-regression\\qa-postfix-func.log"
+    },
+    {
+      "script": "qa-postfix-sync.mjs",
+      "exitCode": 0,
+      "durationMs": 11953,
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\final-regression\\qa-postfix-sync.log"
+    },
+    {
+      "script": "qa-postfix-agent.mjs",
+      "exitCode": 0,
+      "durationMs": 26185,
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\final-regression\\qa-postfix-agent.log"
+    },
+    {
+      "script": "qa-postfix-sec.mjs",
+      "exitCode": 0,
+      "durationMs": 12759,
+      "log": "D:\\programdata\\尼玛管理器开发空间\\PC验收\\evidence\\final-regression\\qa-postfix-sec.log"
+    }
+  ],
+  "artifactSha256": {
+    "out\\renderer\\index.html": "1EAA11DCBAB52BAAF23BE72DCBF72BE3423FE4038F931836D8BC68C751E450AC",
+    "out\\renderer\\assets\\index-Dow2wiiw.js": "C64B8AD3F2DC1404CBA8E87925103E682F62A6D8E6727E9406D85843AF1833D0",
+    "out\\main\\chunks\\debug-bridge-oqFGuJtU.js": "58EE6BF21F1C8097954DEDE134E695450EE254522F739900D31106A6F3004D11",
+    "out\\main\\index.js": "A7AB4C44D3172F8FA7AB21C9F2CCAE624700B08D7C2E278B9CC8E86C0EFAE49A",
+    "out\\preload\\index.js": "00CCB69AB2535170EA7F14CEEC93A078704CA2FE465054373D935B38E306E2FC"
+  },
+  "finalCommit": "d7b9e77e3f6c5f1e967fe00da35ccc560862c493",
+  "commitParent": "31b387fc79295937674687b13026b27912ce8630",
+  "pushed": false
+}

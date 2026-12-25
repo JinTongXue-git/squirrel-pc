@@ -1,0 +1,33 @@
+rules:
+  - id: electron-sandbox-false
+    patterns:
+      - pattern: sandbox: false
+    message: "Renderer sandbox disabled (sandbox: false)"
+    severity: WARNING
+    languages: [javascript, typescript]
+  - id: electron-bypass-csp-protocol
+    patterns:
+      - pattern: bypassCSP: true
+    message: "Custom protocol registered with bypassCSP: true"
+    severity: WARNING
+    languages: [javascript, typescript]
+  - id: electron-cors-wildcard
+    patterns:
+      - pattern-regex: "Access-Control-Allow-Origin['\"]\\s*:\\s*['\"]\\*['\"]"
+    message: "CORS Access-Control-Allow-Origin wildcard on HTTP server"
+    severity: ERROR
+    languages: [javascript, typescript]
+  - id: node-unsafe-rm-join-user-input
+    patterns:
+      - pattern-either:
+          - pattern: $FS.rmSync(path.join($A, $ID, ...), { recursive: true, ... })
+          - pattern: $FS.rmSync($P.join(...), { recursive: true, ... })
+    message: "Recursive rmSync on path.join with parameter-derived segment — verify containment guard"
+    severity: ERROR
+    languages: [typescript, javascript]
+  - id: fetch-unvalidated-file-path-in-protocol
+    patterns:
+      - pattern: net.fetch(pathToFileURL($X).toString())
+    message: "net.fetch(pathToFileURL(param)) — verify path allowlist before serving"
+    severity: WARNING
+    languages: [typescript, javascript]
