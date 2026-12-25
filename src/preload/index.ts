@@ -1,9 +1,10 @@
 import { contextBridge, ipcRenderer } from 'electron'
+import type { AvatarProcessInput } from '../shared/types'
 
 const nima = {
   listVaults: () => ipcRenderer.invoke('vaults:list'),
-  createVault: (input: { name: string; color?: string }) => ipcRenderer.invoke('vaults:create', input),
-  updateVault: (id: string, patch: { name?: string; color?: string }) => ipcRenderer.invoke('vaults:update', id, patch),
+  createVault: (input: { name: string; color?: string; avatar?: string }) => ipcRenderer.invoke('vaults:create', input),
+  updateVault: (id: string, patch: { name?: string; color?: string; avatar?: string }) => ipcRenderer.invoke('vaults:update', id, patch),
   deleteVault: (id: string) => ipcRenderer.invoke('vaults:delete', id),
 
   getVault: (vaultId: string) => ipcRenderer.invoke('vault:get', vaultId),
@@ -23,6 +24,11 @@ const nima = {
   saveSettings: (patch: unknown) => ipcRenderer.invoke('settings:save', patch),
   pickVideo: () => ipcRenderer.invoke('video:pick'),
   getApiInfo: () => ipcRenderer.invoke('api:info'),
+
+  processAvatar: (input: AvatarProcessInput) => ipcRenderer.invoke('avatar:process', input),
+  openExternal: (url: string) => ipcRenderer.invoke('shell:open-external', url),
+  clipboardWrite: (text: string, autoClearMs?: number) => ipcRenderer.invoke('clipboard:write', text, autoClearMs),
+  clipboardRead: () => ipcRenderer.invoke('clipboard:read'),
 
   getSyncState: () => ipcRenderer.invoke('sync:state'),
   syncConnect: (deviceId: string) => ipcRenderer.invoke('sync:connect', deviceId),

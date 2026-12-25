@@ -1,9 +1,36 @@
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { BrowserWindow, screen, shell } from 'electron'
+import { BrowserWindow, app, screen, shell } from 'electron'
 
 const maximizedState = new WeakMap<BrowserWindow, { maximized: boolean; prev: Electron.Rectangle | null }>()
 
+export function resolveAppIcon(): string | undefined {
+  const candidates = [
+    join(app.getAppPath(), 'resources', 'icon.png'),
+    join(__dirname, '..', '..', 'resources', 'icon.png'),
+    join(process.resourcesPath || '', 'icon.png'),
+  ]
+  return candidates.find((p) => existsSync(p))
+}
+
+/** 校验并打开外部网页：只允许 http/https，拦截 javascript:/file: 等危险协议 */
+export async function openExternalSafe(rawUrl: string): Promise<{ ok: boolean; message?: string }> {
+  const value = (rawUrl || '').trim()
+  const withProto = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`
+  try {
+    const u = new URL(withProto)
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+      return { ok: false, message: `不允许打开非 http(s) 链接：${value}` }
+    }
+    await shell.openExternal(u.toString())
+    return { ok: true }
+  } catch (err) {
+    return { ok: false, message: err instanceof Error ? err.message : String(err) }
+  }
+}
+
 export function createMainWindow(): BrowserWindow {
+  const iconPath = resolveAppIcon()
   const win = new BrowserWindow({
     width: 1280,
     height: 720,
@@ -13,8 +40,9 @@ export function createMainWindow(): BrowserWindow {
     fullscreenable: false,
     maximizable: false,
     show: false,
-    backgroundColor: '#0a0d24',
-    title: '松鼠',
+    backgroundColor: '#F5F6F8',
+    title: '松鼠密码',
+    ...(iconPath ? { icon: iconPath } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
@@ -31,7 +59,7 @@ export function createMainWindow(): BrowserWindow {
 
   // 外部链接一律交给系统浏览器，窗口内不允许跳转
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (/^https?:\/\//i.test(url)) void shell.openExternal(url)
+    void openExternalSafe(url)
     return { action: 'deny' }
   })
   win.webContents.on('will-navigate', (event, url) => {

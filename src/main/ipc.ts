@@ -1,8 +1,9 @@
-import { app, BrowserWindow, ipcMain } from 'electron'
-import type { ApiInfo, EntryInput, EntryPatch, Settings, SyncAction } from '../shared/types'
+import { app, BrowserWindow, clipboard, ipcMain } from 'electron'
+import type { ApiInfo, AvatarProcessInput, EntryInput, EntryPatch, Settings, SyncAction } from '../shared/types'
+import { applyAvatarProcess } from './avatar'
 import type { VaultService } from './service'
 import type { SyncService } from './sync'
-import { toggleMaximize } from './window'
+import { openExternalSafe, toggleMaximize } from './window'
 
 export interface IpcDeps {
   getApiInfo: () => ApiInfo
@@ -22,8 +23,8 @@ export function registerIpc(service: VaultService, deps: IpcDeps): void {
 
   /* 保险库 */
   handle('vaults:list', () => service.listVaults())
-  handle('vaults:create', (input: { name: string; color?: string }) => service.createVault(input), true)
-  handle('vaults:update', (id: string, patch: { name?: string; color?: string }) => service.updateVault(id, patch), true)
+  handle('vaults:create', (input: { name: string; color?: string; avatar?: string }) => service.createVault(input), true)
+  handle('vaults:update', (id: string, patch: { name?: string; color?: string; avatar?: string }) => service.updateVault(id, patch), true)
   handle('vaults:delete', (id: string) => service.deleteVault(id), true)
 
   /* 保险库内容 */
@@ -54,6 +55,37 @@ export function registerIpc(service: VaultService, deps: IpcDeps): void {
   })
   handle('video:pick', () => deps.pickVideo())
   handle('api:info', () => deps.getApiInfo())
+
+  /* 头像裁剪压缩、外链跳转、剪贴板（带真实 30 秒按内容匹配清理） */
+  handle(
+    'avatar:process',
+    (input: AvatarProcessInput) => {
+      const result = applyAvatarProcess(service, input)
+      service.audit({ ts: Date.now(), source: 'ui', action: 'avatar:process', target: result.target ?? 'none' })
+      return result
+    },
+    true,
+  )
+  handle('shell:open-external', (url: string) => openExternalSafe(url))
+
+  handle('clipboard:write', async (text: string, autoClearMs?: number) => {
+    await clipboard.writeText(String(text ?? ''))
+    if (autoClearMs && autoClearMs > 0) {
+      const written = String(text ?? '')
+      // 到期后只有剪贴板里仍然是这次写入的内容才清除，避免误删用户中途复制的新内容
+      setTimeout(() => {
+        void (async () => {
+          try {
+            if ((await clipboard.readText()) === written) await clipboard.clear()
+          } catch {
+            // 忽略剪贴板占用异常
+          }
+        })()
+      }, autoClearMs)
+    }
+    return true
+  })
+  handle('clipboard:read', async () => clipboard.readText())
 
   /* 附近设备与同步 */
   handle('sync:state', () => deps.sync.getState())

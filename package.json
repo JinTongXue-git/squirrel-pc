@@ -21,6 +21,7 @@
     "directories": { "output": "release" },
     "files": ["out/**/*", "package.json"],
     "win": {
+      "icon": "resources/icon.png",
       "target": ["nsis", "portable"]
     },
     "nsis": {

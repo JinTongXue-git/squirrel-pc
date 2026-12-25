@@ -8,6 +8,8 @@ export interface VaultMeta {
   color: string
   createdAt: number
   updatedAt: number
+  /** 内置 Logo 为 "logo:<key>"，上传头像为极限压缩后的 "data:image/..." */
+  avatar?: string
 }
 
 export interface Category {
@@ -26,6 +28,7 @@ export interface EntrySnapshot {
   password: string
   secondaryPassword: string | null
   note: string
+  avatar?: string
 }
 
 export interface Entry extends EntrySnapshot {
@@ -71,6 +74,7 @@ export interface EntryInput {
   secondaryPassword?: string | null
   url?: string
   note?: string
+  avatar?: string
 }
 
 export interface EntryPatch {
@@ -81,6 +85,54 @@ export interface EntryPatch {
   secondaryPassword?: string | null
   url?: string
   note?: string
+  avatar?: string
+}
+
+export interface AvatarProcessInput {
+  /** 原始图片字节的 base64（纯内存处理，不落盘） */
+  imageBase64?: string
+  /** 内置 Logo key（如 squirrel、wechat、qq）；传了 logo 则直接使用 logo:<key>，不做图片压缩 */
+  logo?: string
+  /** 裁剪框左上角相对短边归一化坐标（与手机端一致），不传则居中 */
+  cropX?: number
+  cropY?: number
+  /** 裁剪框边长相对短边的比例（0.05~1），不传默认 1 */
+  cropSize?: number
+  /** 可选：处理完直接写入哪个头像 */
+  target?: 'entry' | 'vault'
+  vaultId?: string
+  entryId?: string
+  /** 通用 id 参数（target=vault 时为 vaultId，target=entry 时为 entryId），API 里与 id 对应 */
+  idHint?: string
+  /** 可选：直接处理磁盘上的某个原始图片文件路径（仅配合 replaceOriginalFile=true 使用） */
+  sourceFilePath?: string
+  /** 设为 true 时：先把压缩结果写成 .compressed.jpg 文件并校验非空，再删除原始大图文件 */
+  replaceOriginalFile?: boolean
+}
+
+export interface AvatarProcessResult {
+  ok: boolean
+  message?: string
+  mode: 'builtin_logo' | 'image_compress_replace' | 'image_compress_only'
+  target?: string
+  id?: string
+  avatar?: string
+  dataUri?: string
+  mimeType?: string
+  width?: number
+  height?: number
+  sourceBytes?: number
+  compressedBytes?: number
+  savedPercent?: number
+  cropLeftPx?: number
+  cropTopPx?: number
+  cropSizePx?: number
+  /** 原图仅在内存处理，不写磁盘副本 */
+  originalWrittenToDisk?: boolean
+  originalFileSize?: number
+  originalFileDeleted?: boolean
+  originalFileStillExists?: boolean
+  compressedFilePath?: string
 }
 
 export interface VaultSnapshot {
@@ -176,8 +228,8 @@ export const CATEGORY_COLORS = [
 /** 窗口 → 主进程 的接口（由 preload 暴露为 window.nima） */
 export interface NimaApi {
   listVaults(): Promise<VaultMeta[]>
-  createVault(input: { name: string; color?: string }): Promise<VaultMeta>
-  updateVault(id: string, patch: { name?: string; color?: string }): Promise<VaultMeta>
+  createVault(input: { name: string; color?: string; avatar?: string }): Promise<VaultMeta>
+  updateVault(id: string, patch: { name?: string; color?: string; avatar?: string }): Promise<VaultMeta>
   deleteVault(id: string): Promise<void>
 
   getVault(vaultId: string): Promise<VaultSnapshot>
@@ -194,6 +246,12 @@ export interface NimaApi {
   saveSettings(patch: Partial<Settings>): Promise<Settings>
   pickVideo(): Promise<string | null>
   getApiInfo(): Promise<ApiInfo>
+
+  /* 头像、外链与剪贴板 */
+  processAvatar(input: AvatarProcessInput): Promise<AvatarProcessResult>
+  openExternal(url: string): Promise<{ ok: boolean; message?: string }>
+  clipboardWrite(text: string, autoClearMs?: number): Promise<boolean>
+  clipboardRead(): Promise<string>
 
   /* 附近设备与同步 */
   getSyncState(): Promise<SyncState>

@@ -103,6 +103,40 @@ async function handle(req: IncomingMessage, res: ServerResponse, deps: DebugBrid
     return json(res, 200, result)
   }
 
+  if (path === '/eval') {
+    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
+    const js = q.get('js') ?? ''
+    if (!js) return json(res, 400, { ok: false, message: '需要 js 参数' })
+    try {
+      const result = await win.webContents.executeJavaScript(js, true)
+      return json(res, 200, { ok: true, result: result ?? null })
+    } catch (err) {
+      return json(res, 200, { ok: false, message: String(err) })
+    }
+  }
+
+  if (path === '/clickTestId') {
+    const id = q.get('id') ?? ''
+    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
+    const result = await win.webContents.executeJavaScript(
+      `(() => { const el = document.querySelector('[data-testid="${id.replace(/"/g, '')}"]'); if (!el) return { ok: false, message: '找不到 data-testid=${id}' }; el.click(); return { ok: true, clicked: el.getAttribute('data-testid') } })()`,
+      true,
+    )
+    return json(res, 200, result)
+  }
+
+  if (path === '/clipboard') {
+    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
+    const textValue = await win.webContents.executeJavaScript('window.nima.clipboardRead()', true)
+    return json(res, 200, { ok: true, text: textValue, length: String(textValue ?? '').length })
+  }
+
+  if (path === '/apiInfo') {
+    if (!win) return json(res, 503, { ok: false, message: '没有窗口' })
+    const info = await win.webContents.executeJavaScript('window.nima.getApiInfo()', true)
+    return json(res, 200, { ok: true, info })
+  }
+
   if (path === '/tap') {
     const x = Number(q.get('x'))
     const y = Number(q.get('y'))

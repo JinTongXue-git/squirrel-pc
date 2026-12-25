@@ -35,6 +35,8 @@ const categoryName = z.string().trim().min(1, '名称不能为空').max(30, '名
 const entryTitle = z.string().trim().min(1, '标题不能为空').max(60, '标题最多 60 字')
 const optionalText = z.string().max(2000, '内容过长').optional()
 
+const avatarField = z.string().max(60_000, '头像数据过大').optional()
+
 const entryInputSchema = z.object({
   categoryId: z.string().min(1),
   title: entryTitle,
@@ -43,6 +45,7 @@ const entryInputSchema = z.object({
   secondaryPassword: z.string().max(500).nullable().optional(),
   url: optionalText,
   note: z.string().max(5000).optional(),
+  avatar: avatarField,
 })
 
 const entryPatchSchema = z.object({
@@ -53,7 +56,38 @@ const entryPatchSchema = z.object({
   secondaryPassword: z.string().max(500).nullable().optional(),
   url: optionalText,
   note: z.string().max(5000).optional(),
+  avatar: avatarField,
 })
+
+const MAX_AVATAR_CHARS = 60_000
+
+/** 头像只接受内置 logo:<key> 或压缩后的 data:image/(webp|jpeg|png);base64,...，并限制体积防止把未压缩原图塞进库 */
+export function normalizeAvatar(raw: string | undefined): string {
+  const v = (raw ?? '').trim()
+  if (!v) return ''
+  if (v.length > MAX_AVATAR_CHARS) {
+    throw new AppError('invalid_args', '头像数据过大：请先使用头像处理接口裁剪并极限压缩（目标 ≤12KB）')
+  }
+  if (/^logo:[a-z0-9_-]{1,32}$/i.test(v)) return v
+  if (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v)) {
+    const approxBytes = Math.floor(((v.length - v.indexOf(',') - 1) * 3) / 4)
+    if (approxBytes > 24 * 1024) {
+      throw new AppError('invalid_args', `头像图片过大（约 ${Math.round(approxBytes / 1024)}KB）：请先用头像处理接口压缩到 12KB 以内`)
+    }
+    return v
+  }
+  throw new AppError('invalid_args', '头像格式不合法：仅支持内置 logo:<key> 或压缩后的 data:image/...')
+}
+
+/** 合并远端包时使用：非法头像静默忽略为 ''，不让恶意字段污染或中断同步 */
+export function safeAvatar(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  try {
+    return normalizeAvatar(raw)
+  } catch {
+    return ''
+  }
+}
 
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value)
@@ -67,8 +101,8 @@ function parse<T>(schema: z.ZodType<T>, value: unknown): T {
 function normalizeUrl(raw: string | undefined): string {
   const value = (raw ?? '').trim()
   if (!value) return ''
-  // 带非 http(s) 协议头时直接拒绝，避免被误补成 https://ftp://...
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value) && !/^https?:\/\//i.test(value)) {
+  // 带非 http(s) 协议头时直接拒绝（包括 javascript:、intent:、file: 等无 // 的危险 scheme）
+  if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\//i.test(value)) {
     throw new AppError('invalid_args', `官网地址不合法：${raw}`)
   }
   const withProto = /^https?:\/\//i.test(value) ? value : `https://${value}`
@@ -88,7 +122,7 @@ function normalizeSecondary(value: string | null | undefined, fallback: string |
   return v ? v : null
 }
 
-const CONTENT_FIELDS = ['title', 'account', 'url', 'password', 'secondaryPassword', 'note'] as const
+const CONTENT_FIELDS = ['title', 'account', 'url', 'password', 'secondaryPassword', 'note', 'avatar'] as const
 
 function snapshotOf(entry: EntrySnapshot): EntrySnapshot {
   return {
@@ -98,6 +132,7 @@ function snapshotOf(entry: EntrySnapshot): EntrySnapshot {
     password: entry.password,
     secondaryPassword: entry.secondaryPassword,
     note: entry.note,
+    avatar: entry.avatar ?? '',
   }
 }
 
@@ -153,7 +188,7 @@ export class VaultService {
     }
   }
 
-  createVault(input: { name: string; color?: string }): VaultMeta {
+  createVault(input: { name: string; color?: string; avatar?: string }): VaultMeta {
     const name = parse(vaultName, input?.name)
     const vaults = this.listVaults()
     const now = Date.now()
@@ -163,6 +198,7 @@ export class VaultService {
       color: input?.color || VAULT_COLORS[vaults.length % VAULT_COLORS.length],
       createdAt: now,
       updatedAt: now,
+      avatar: normalizeAvatar(input?.avatar),
     }
     vaults.push(meta)
     this.writeVaults(vaults)
@@ -171,12 +207,13 @@ export class VaultService {
     return meta
   }
 
-  updateVault(id: string, patch: { name?: string; color?: string }): VaultMeta {
+  updateVault(id: string, patch: { name?: string; color?: string; avatar?: string }): VaultMeta {
     const vaults = this.listVaults()
     const meta = vaults.find((v) => v.id === id)
     if (!meta) throw new AppError('not_found', '保险库不存在', 404)
     if (patch?.name !== undefined) meta.name = parse(vaultName, patch.name)
     if (patch?.color) meta.color = patch.color
+    if (patch?.avatar !== undefined) meta.avatar = normalizeAvatar(patch.avatar)
     meta.updatedAt = Date.now()
     this.writeVaults(vaults)
     return meta
@@ -354,6 +391,7 @@ export class VaultService {
       password: parsed.password ?? '',
       secondaryPassword: normalizeSecondary(parsed.secondaryPassword, null),
       note: parsed.note ?? '',
+      avatar: normalizeAvatar(parsed.avatar),
     }
     const node = this.appendVersion(versions, entryId, source === 'manual' ? 'create' : source, snapshot, [], now)
     const entry: Entry = {
@@ -390,6 +428,7 @@ export class VaultService {
     if (parsed.password !== undefined) entry.password = parsed.password
     if (parsed.secondaryPassword !== undefined) entry.secondaryPassword = normalizeSecondary(parsed.secondaryPassword, entry.secondaryPassword)
     if (parsed.note !== undefined) entry.note = parsed.note
+    if (parsed.avatar !== undefined) entry.avatar = normalizeAvatar(parsed.avatar)
 
     const after = snapshotOf(entry)
     const changedFields = CONTENT_FIELDS.filter((f) => before[f] !== after[f])
@@ -493,6 +532,7 @@ export class VaultService {
     entry.password = snap.password
     entry.secondaryPassword = snap.secondaryPassword
     entry.note = snap.note
+    entry.avatar = safeAvatar(snap.avatar)
     const after = snapshotOf(entry)
     const changedFields = CONTENT_FIELDS.filter((f) => before[f] !== after[f])
     const now = Date.now()
@@ -517,7 +557,7 @@ export class VaultService {
       format: 'squirrel-vault-export',
       version: 3,
       exportedAt: Date.now(),
-      vault: { id: snapshot.meta.id, name: snapshot.meta.name, color: snapshot.meta.color },
+      vault: { id: snapshot.meta.id, name: snapshot.meta.name, color: snapshot.meta.color, avatar: snapshot.meta.avatar ?? '' },
       categories: snapshot.data.categories,
       entries: snapshot.data.entries,
       versions: snapshot.versions,
@@ -538,12 +578,22 @@ export class VaultService {
         color: rawColor.includes('linear-gradient') ? rawColor : VAULT_COLORS[this.listVaults().length % VAULT_COLORS.length],
         createdAt: now,
         updatedAt: now,
+        avatar: safeAvatar(checked.vault.avatar),
       }
       const vaults = this.listVaults()
       vaults.push(meta)
       this.writeVaults(vaults)
       this.store.writeJson(this.store.vaultFile(meta.id), { categories: [], entries: [] } satisfies VaultData)
       this.store.writeJson(this.store.versionsFile(meta.id), {} satisfies VersionsData)
+    } else {
+      const current = meta
+      const incomingAvatar = safeAvatar(checked.vault.avatar)
+      if (incomingAvatar && incomingAvatar !== current.avatar) {
+        const updatedMeta: VaultMeta = { ...current, avatar: incomingAvatar }
+        meta = updatedMeta
+        const vaults = this.listVaults().map((v) => (v.id === updatedMeta.id ? updatedMeta : v))
+        this.writeVaults(vaults)
+      }
     }
 
     const localData = this.readData(meta.id)

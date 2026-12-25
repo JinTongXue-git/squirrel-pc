@@ -1,5 +1,8 @@
 import http from 'node:http'
 import type { AddressInfo } from 'node:net'
+import { BUILTIN_LOGO_CATALOG } from '../shared/builtinLogosMeta'
+import type { AvatarProcessInput } from '../shared/types'
+import { applyAvatarProcess } from './avatar'
 import { AppError, type VaultService } from './service'
 
 const PREFERRED_PORT = 38470
@@ -54,6 +57,67 @@ function readBody(req: http.IncomingMessage): Promise<Record<string, unknown>> {
   })
 }
 
+function readRawBuffer(req: http.IncomingMessage, maxBytes: number): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = []
+    let size = 0
+    req.on('data', (chunk: Buffer) => {
+      size += chunk.length
+      if (size > maxBytes) {
+        reject(new AppError('invalid_args', '请求体过大', 413))
+        req.destroy()
+        return
+      }
+      chunks.push(chunk)
+    })
+    req.on('end', () => resolve(Buffer.concat(chunks)))
+    req.on('error', (err) => reject(err))
+  })
+}
+
+async function handleAvatarApi(
+  service: VaultService,
+  query: URLSearchParams,
+  req: http.IncomingMessage,
+): Promise<AvatarProcessInput> {
+  const numParam = (k: string): number | undefined => {
+    const v = query.get(k)
+    if (v === null || v === '') return undefined
+    const n = Number(v)
+    return Number.isFinite(n) ? n : undefined
+  }
+  const input: AvatarProcessInput = {
+    imageBase64: query.get('imageBase64') ?? undefined,
+    logo: query.get('logo') ?? undefined,
+    target: (query.get('target') as 'entry' | 'vault' | undefined) ?? undefined,
+    vaultId: query.get('vaultId') ?? undefined,
+    entryId: query.get('entryId') ?? undefined,
+    idHint: query.get('id') ?? undefined,
+    sourceFilePath: query.get('sourceFilePath') ?? undefined,
+    replaceOriginalFile: query.get('replaceOriginalFile') === 'true',
+    cropX: numParam('cropX'),
+    cropY: numParam('cropY'),
+    cropSize: numParam('cropSize'),
+  }
+  const rawBuf = await readRawBuffer(req, 30 * 1024 * 1024)
+  if (rawBuf.length > 0) {
+    const ct = (req.headers['content-type'] || '').toLowerCase()
+    if (ct.includes('json') || rawBuf[0] === 0x7b) {
+      let parsed: Record<string, unknown>
+      try {
+        parsed = JSON.parse(rawBuf.toString('utf8')) as Record<string, unknown>
+      } catch {
+        throw new AppError('invalid_args', '请求体不是合法 JSON')
+      }
+      Object.assign(input, parsed)
+    } else {
+      // 原始二进制图片 body：直接按图片处理
+      input.imageBase64 = rawBuf.toString('base64')
+    }
+  }
+  return input
+}
+
 function route(
   service: VaultService,
   method: string,
@@ -70,10 +134,16 @@ function route(
     return { ok: true, name: 'squirrel-vault', version: '0.2.0', vaultCount: vaults.length }
   }
 
+  if (rest[0] === 'avatar') {
+    if (rest.length === 2 && rest[1] === 'logos' && method === 'GET') {
+      return { count: BUILTIN_LOGO_CATALOG.length, logos: BUILTIN_LOGO_CATALOG }
+    }
+  }
+
   if (rest[0] === 'vaults') {
     if (rest.length === 1) {
       if (method === 'GET') return service.listVaults()
-      if (method === 'POST') return service.createVault({ name: String(body.name ?? ''), color: body.color as string | undefined })
+      if (method === 'POST') return service.createVault({ name: String(body.name ?? ''), color: body.color as string | undefined, avatar: body.avatar as string | undefined })
     }
     const vaultId = rest[1]
     if (rest.length === 2) {
@@ -85,7 +155,7 @@ function route(
           entryCount: snap.data.entries.filter((e) => !e.deletedAt).length,
         }
       }
-      if (method === 'PATCH') return service.updateVault(vaultId, body as { name?: string; color?: string })
+      if (method === 'PATCH') return service.updateVault(vaultId, body as { name?: string; color?: string; avatar?: string })
       if (method === 'DELETE') {
         service.deleteVault(vaultId)
         return { deleted: true }
@@ -168,6 +238,15 @@ export function startApiServer(service: VaultService, onChanged: () => void): Pr
       let ok = true
       let errorCode: string | undefined
       try {
+        // 头像处理接口支持原始图片二进制 body（可达数十 MB），走专门的读取分支
+        if (url.pathname === '/api/avatar/process' && (method === 'POST' || method === 'PUT')) {
+          const avatarInput = await handleAvatarApi(service, url.searchParams, req)
+          const avatarData = applyAvatarProcess(service, avatarInput)
+          service.audit({ ts: Date.now(), method, path: url.pathname, ok: true })
+          if (avatarData.target) onChanged()
+          send(res, 200, { ok: true, data: avatarData })
+          return
+        }
         const body = method === 'POST' || method === 'PATCH' || method === 'PUT' ? await readBody(req) : {}
         const data = route(service, method, seg, url.searchParams, body)
         if (method !== 'GET') {

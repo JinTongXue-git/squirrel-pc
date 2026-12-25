@@ -10,9 +10,10 @@ import {
   type VersionSource,
 } from '../../../shared/types'
 import { Modal } from '../components/Modal'
+import { Avatar, AvatarPicker } from '../components/Avatar'
 import { WindowControls } from '../components/WindowControls'
 import { Icon } from '../icons'
-import { avatarGradient, copyText, errorMessage, fmtDate, hostOf, maskDots, timeAgo } from '../utils'
+import { copyText, errorMessage, fmtDate, hostOf, maskDots, timeAgo } from '../utils'
 
 const SOURCE_LABEL: Record<VersionSource, string> = {
   create: '创建',
@@ -32,6 +33,19 @@ interface EntryForm {
   secondaryPassword: string
   url: string
   note: string
+  avatar: string
+}
+
+function PasswordFormInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const [show, setShow] = useState(false)
+  return (
+    <div className="pw-input-wrap">
+      <input type={show ? 'text' : 'password'} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <button className="rbtn" type="button" title={show ? '隐藏密码' : '显示密码'} onClick={() => setShow((v) => !v)}>
+        <Icon name={show ? 'eyeOff' : 'eye'} size={14} />
+      </button>
+    </div>
+  )
 }
 
 export function VaultPage({
@@ -115,12 +129,31 @@ export function VaultPage({
   /* ================= 操作 ================= */
 
   const copy = async (text: string, label: string, isPassword = false) => {
-    const ok = await copyText(text)
+    if (!text) {
+      toast(`${label}为空`)
+      return
+    }
+    let ok = false
+    try {
+      ok = await window.nima.clipboardWrite(text, isPassword ? 30_000 : undefined)
+    } catch {
+      ok = await copyText(text)
+    }
     if (!ok) {
       toast('复制失败')
       return
     }
-    toast(isPassword ? `已复制${label}，30 秒后自动清除（原型提示）` : `已复制${label}`)
+    toast(isPassword ? `已复制${label}（30 秒后若未被其它内容覆盖会自动清除）` : `已复制${label}`)
+  }
+
+  const jumpUrl = async (rawUrl: string) => {
+    if (!rawUrl.trim()) return
+    try {
+      const r = await window.nima.openExternal(rawUrl)
+      if (!r.ok) toast(r.message || '无法打开该官网链接')
+    } catch (err) {
+      toast(errorMessage(err))
+    }
   }
 
   const openNewEntry = () => {
@@ -128,7 +161,7 @@ export function VaultPage({
       toast('请先新建一个分类')
       return
     }
-    setEntryForm({ categoryId: catId, title: '', account: '', password: '', secondaryPassword: '', url: '', note: '' })
+    setEntryForm({ categoryId: catId, title: '', account: '', password: '', secondaryPassword: '', url: '', note: '', avatar: '' })
   }
 
   const openEditEntry = (e: Entry) => {
@@ -141,6 +174,7 @@ export function VaultPage({
       secondaryPassword: e.secondaryPassword ?? '',
       url: e.url,
       note: e.note,
+      avatar: e.avatar ?? '',
     })
   }
 
@@ -159,6 +193,7 @@ export function VaultPage({
         secondaryPassword: entryForm.secondaryPassword.trim() || null,
         url: entryForm.url,
         note: entryForm.note,
+        avatar: entryForm.avatar,
       }
       if (entryForm.id) {
         const updated = await window.nima.updateEntry(vaultId, entryForm.id, payload)
@@ -280,9 +315,7 @@ export function VaultPage({
         {/* 左：分类 */}
         <aside className="side">
           <div className="vault-head">
-            <div className="vault-ic" style={{ background: meta.color }}>
-              {meta.name.slice(0, 1)}
-            </div>
+            <Avatar avatar={meta.avatar} title={meta.name} boxClass="vault-ic" colorBg={meta.color} label="保险库头像" />
             <div className="vault-meta">
               <b>{meta.name}</b>
               <span>
@@ -417,9 +450,7 @@ export function VaultPage({
                   type="button"
                   onClick={() => setEntryId(e.id)}
                 >
-                  <span className="it-av" style={{ background: avatarGradient(e.title) }}>
-                    {e.title.slice(0, 1).toUpperCase()}
-                  </span>
+                  <Avatar avatar={e.avatar} title={e.title} boxClass="it-av" label={`${e.title} 头像`} />
                   <span className="it-tx">
                     <b>{e.title}</b>
                     <span>{e.account || e.url || '（无账号）'}</span>
@@ -436,9 +467,7 @@ export function VaultPage({
           {current ? (
             <>
               <div className="d-head">
-                <div className="d-av" style={{ background: avatarGradient(current.title) }}>
-                  {current.title.slice(0, 1).toUpperCase()}
-                </div>
+                <Avatar avatar={current.avatar} title={current.title} boxClass="d-av" label={`${current.title} 详情头像`} />
                 <div className="d-title">
                   <h2>{current.title}</h2>
                   <p>
@@ -460,8 +489,15 @@ export function VaultPage({
                 <div className="row">
                   <span className="lab">账号</span>
                   <span className="val mono">{current.account || '—'}</span>
-                  <button className="rbtn" type="button" title="复制账号" onClick={() => void copy(current.account, '账号')}>
-                    <Icon name="copy" size={15} />
+                  <button
+                    className="rbtn rbtn-pill"
+                    type="button"
+                    title="复制账号"
+                    data-testid="copy-account"
+                    onClick={() => void copy(current.account, '账号')}
+                  >
+                    <Icon name="copy" size={12} />
+                    复制
                   </button>
                 </div>
                 <div className="row">
@@ -469,62 +505,85 @@ export function VaultPage({
                   <span className={`val mono${showPw ? '' : ' dots'}`}>
                     {showPw ? current.password || '—' : maskDots(current.password)}
                   </span>
-                  <button className="rbtn" type="button" title="显示 / 隐藏" onClick={() => setShowPw((v) => !v)}>
+                  <button className="rbtn" type="button" title="显示 / 隐藏密码" data-testid="toggle-password" onClick={() => setShowPw((v) => !v)}>
                     <Icon name={showPw ? 'eyeOff' : 'eye'} size={15} />
                   </button>
-                  <button className="rbtn" type="button" title="复制密码" onClick={() => void copy(current.password, '密码', true)}>
-                    <Icon name="copy" size={15} />
+                  <button
+                    className="rbtn rbtn-pill"
+                    type="button"
+                    title="复制密码"
+                    data-testid="copy-password"
+                    onClick={() => void copy(current.password, '密码', true)}
+                  >
+                    <Icon name="copy" size={12} />
+                    复制
+                  </button>
+                </div>
+                <div className="row">
+                  <span className="lab">二级密码</span>
+                  <span className={`val mono${showPw2 ? '' : ' dots'}`}>
+                    {current.secondaryPassword ? (showPw2 ? current.secondaryPassword : '•'.repeat(Math.max(6, current.secondaryPassword.length))) : '—'}
+                  </span>
+                  {current.secondaryPassword ? (
+                    <button className="rbtn" type="button" title="显示 / 隐藏二级密码" data-testid="toggle-password2" onClick={() => setShowPw2((v) => !v)}>
+                      <Icon name={showPw2 ? 'eyeOff' : 'eye'} size={15} />
+                    </button>
+                  ) : null}
+                  <button
+                    className="rbtn rbtn-pill"
+                    type="button"
+                    title="复制二级密码"
+                    data-testid="copy-secondary"
+                    onClick={() => void copy(current.secondaryPassword ?? '', '二级密码', true)}
+                  >
+                    <Icon name="copy" size={12} />
+                    复制
                   </button>
                 </div>
                 <div className="row">
                   <span className="lab">官网</span>
-                  <span className="val">
-                    {current.url ? (
-                      <a href={current.url} target="_blank" rel="noopener noreferrer">
-                        {hostOf(current.url)}
-                      </a>
-                    ) : (
-                      '—'
-                    )}
+                  <span className="val" title={current.url || undefined}>
+                    {current.url ? hostOf(current.url) : '—'}
                   </span>
-                  {current.url ? (
-                    <button
-                      className="rbtn"
-                      type="button"
-                      title="打开官网"
-                      onClick={() => window.open(current.url, '_blank', 'noopener,noreferrer')}
-                    >
-                      <Icon name="external" size={15} />
-                    </button>
-                  ) : null}
+                  <button
+                    className="rbtn rbtn-pill"
+                    type="button"
+                    title="复制官网链接"
+                    data-testid="copy-url"
+                    onClick={() => void copy(current.url, '官网链接')}
+                  >
+                    <Icon name="copy" size={12} />
+                    复制
+                  </button>
+                  <button
+                    className="rbtn rbtn-pill primary-pill"
+                    type="button"
+                    title="在浏览器中打开官网"
+                    data-testid="jump-url"
+                    onClick={() => void jumpUrl(current.url)}
+                  >
+                    <Icon name="external" size={12} />
+                    跳转
+                  </button>
                 </div>
-                {current.secondaryPassword ? (
-                  <div className="row">
-                    <span className="lab">二级密码</span>
-                    <span className={`val mono${showPw2 ? '' : ' dots'}`}>
-                      {showPw2 ? current.secondaryPassword : '•'.repeat(Math.max(6, current.secondaryPassword.length))}
-                    </span>
-                    <button className="rbtn" type="button" title="显示 / 隐藏" onClick={() => setShowPw2((v) => !v)}>
-                      <Icon name={showPw2 ? 'eyeOff' : 'eye'} size={15} />
-                    </button>
-                    <button
-                      className="rbtn"
-                      type="button"
-                      title="复制二级密码"
-                      onClick={() => void copy(current.secondaryPassword ?? '', '二级密码', true)}
-                    >
-                      <Icon name="copy" size={15} />
-                    </button>
-                  </div>
-                ) : null}
               </div>
 
-              {current.note ? (
-                <div className="card note">
+              <div className="card note">
+                <div className="note-head">
                   <div className="lab">备注</div>
-                  <p>{current.note}</p>
+                  <button
+                    className="rbtn rbtn-pill"
+                    type="button"
+                    title="复制备注"
+                    data-testid="copy-note"
+                    onClick={() => void copy(current.note, '备注')}
+                  >
+                    <Icon name="copy" size={12} />
+                    复制
+                  </button>
                 </div>
-              ) : null}
+                <p>{current.note || '（无备注）'}</p>
+              </div>
 
               <div className="card hist">
                 <div className="hist-head">
@@ -579,7 +638,7 @@ export function VaultPage({
       </div>
 
       {/* 新建 / 编辑密码项 */}
-      <Modal open={Boolean(entryForm)} onClose={() => setEntryForm(null)} width={460}>
+      <Modal open={Boolean(entryForm)} onClose={() => setEntryForm(null)} width={500}>
         {entryForm ? (
           <>
             <div className="sheet-head">
@@ -588,7 +647,13 @@ export function VaultPage({
                 <Icon name="close" size={13} />
               </button>
             </div>
-            <div className="form">
+            <div className="form form-scroll">
+              <AvatarPicker
+                value={entryForm.avatar}
+                onChange={(next) => setEntryForm({ ...entryForm, avatar: next })}
+                title={entryForm.title || '?'}
+                onToast={toast}
+              />
               <div className="two">
                 <label>
                   标题
@@ -622,14 +687,17 @@ export function VaultPage({
               <div className="two">
                 <label>
                   密码
-                  <input value={entryForm.password} onChange={(e) => setEntryForm({ ...entryForm, password: e.target.value })} />
+                  <PasswordFormInput
+                    value={entryForm.password}
+                    onChange={(v) => setEntryForm({ ...entryForm, password: v })}
+                  />
                 </label>
                 <label>
                   二级密码（可选）
-                  <input
+                  <PasswordFormInput
                     value={entryForm.secondaryPassword}
                     placeholder="支付密码 / 二次验证码"
-                    onChange={(e) => setEntryForm({ ...entryForm, secondaryPassword: e.target.value })}
+                    onChange={(v) => setEntryForm({ ...entryForm, secondaryPassword: v })}
                   />
                 </label>
               </div>
@@ -650,7 +718,7 @@ export function VaultPage({
               <button className="btn" type="button" onClick={() => setEntryForm(null)}>
                 取消
               </button>
-              <button className="btn primary" type="button" onClick={() => void saveEntry()}>
+              <button className="btn primary" type="button" data-testid="save-entry" onClick={() => void saveEntry()}>
                 保存
               </button>
             </div>

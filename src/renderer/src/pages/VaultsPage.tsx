@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { type ApiInfo, type Settings, type SyncAction, type SyncResult, type SyncState, VAULT_COLORS, type VaultMeta } from '../../../shared/types'
+import { Avatar, AvatarPicker } from '../components/Avatar'
 import { Modal } from '../components/Modal'
 import { SettingsModal } from '../components/SettingsModal'
 import { WindowControls } from '../components/WindowControls'
@@ -55,7 +56,7 @@ export function VaultsPage({
   const [actionVaultId, setActionVaultId] = useState('')
   const [syncing, setSyncing] = useState(false)
 
-  const [vaultModal, setVaultModal] = useState<{ mode: 'new' | 'rename'; id?: string; name: string; color: string } | null>(null)
+  const [vaultModal, setVaultModal] = useState<{ mode: 'new' | 'rename'; id?: string; name: string; color: string; avatar: string } | null>(null)
   const [delTarget, setDelTarget] = useState<VaultMeta | null>(null)
 
   useEffect(() => {
@@ -111,10 +112,10 @@ export function VaultsPage({
   }
 
   const openNewVault = () => {
-    setVaultModal({ mode: 'new', name: '', color: VAULT_COLORS[vaults.length % VAULT_COLORS.length] })
+    setVaultModal({ mode: 'new', name: '', color: VAULT_COLORS[vaults.length % VAULT_COLORS.length], avatar: '' })
   }
   const openRenameVault = (v: VaultMeta) => {
-    setVaultModal({ mode: 'rename', id: v.id, name: v.name, color: v.color })
+    setVaultModal({ mode: 'rename', id: v.id, name: v.name, color: v.color, avatar: v.avatar ?? '' })
   }
 
   const saveVault = async () => {
@@ -126,10 +127,10 @@ export function VaultsPage({
     }
     try {
       if (vaultModal.mode === 'rename' && vaultModal.id) {
-        await window.nima.updateVault(vaultModal.id, { name, color: vaultModal.color })
-        toast('已重命名')
+        await window.nima.updateVault(vaultModal.id, { name, color: vaultModal.color, avatar: vaultModal.avatar })
+        toast('已保存保险库设置')
       } else {
-        await window.nima.createVault({ name, color: vaultModal.color })
+        await window.nima.createVault({ name, color: vaultModal.color, avatar: vaultModal.avatar })
         toast(`已创建保险库「${name}」`)
       }
       setVaultModal(null)
@@ -399,7 +400,7 @@ export function VaultsPage({
         <div className="main">
           <div className="main-head">
             <div className="brand-ic">
-              <Icon name="lockFill" size={21} />
+              <Avatar avatar="logo:squirrel" title="松鼠密码" boxClass="brand-ic-inner" label="松鼠密码 Logo" />
             </div>
             <div className="head-tx">
               <b>保险库</b>
@@ -422,9 +423,7 @@ export function VaultsPage({
                     if (e.key === 'Enter') onOpenVault(v)
                   }}
                 >
-                  <div className="v-ic" style={{ background: v.color }}>
-                    {v.name.slice(0, 1)}
-                  </div>
+                  <Avatar avatar={v.avatar} title={v.name} boxClass="v-ic" colorBg={v.color} label={`${v.name} 头像`} />
                   <div className="v-tx">
                     <b>{v.name}</b>
                     <span>{timeAgo(v.updatedAt)}更新</span>
@@ -514,17 +513,24 @@ export function VaultsPage({
         </button>
       </div>
 
-      {/* 新建 / 重命名保险库 */}
-      <Modal open={Boolean(vaultModal)} onClose={() => setVaultModal(null)} width={380}>
+      {/* 新建 / 设置（重命名 + 头像 + 颜色）保险库 */}
+      <Modal open={Boolean(vaultModal)} onClose={() => setVaultModal(null)} width={460}>
         {vaultModal ? (
           <>
             <div className="sheet-head">
-              <h3>{vaultModal.mode === 'rename' ? '重命名保险库' : '新建保险库'}</h3>
+              <h3>{vaultModal.mode === 'rename' ? '设置保险库' : '新建保险库'}</h3>
               <button className="icon-btn plain" type="button" onClick={() => setVaultModal(null)}>
                 <Icon name="close" size={13} />
               </button>
             </div>
-            <div className="form">
+            <div className="form form-scroll">
+              <AvatarPicker
+                value={vaultModal.avatar}
+                onChange={(next) => setVaultModal({ ...vaultModal, avatar: next })}
+                title={vaultModal.name || '库'}
+                fallbackBg={vaultModal.color}
+                onToast={toast}
+              />
               <label>
                 保险库名称
                 <input
@@ -539,7 +545,7 @@ export function VaultsPage({
                 />
               </label>
               <label>
-                图标颜色
+                图标颜色（未选头像时的字母底色）
                 <div className="swatches">
                   {VAULT_COLORS.map((c) => (
                     <button
@@ -557,7 +563,7 @@ export function VaultsPage({
               <button className="btn" type="button" onClick={() => setVaultModal(null)}>
                 取消
               </button>
-              <button className="btn primary" type="button" onClick={() => void saveVault()}>
+              <button className="btn primary" type="button" data-testid="save-vault" onClick={() => void saveVault()}>
                 保存
               </button>
             </div>

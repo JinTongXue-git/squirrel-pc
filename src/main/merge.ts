@@ -1,11 +1,41 @@
 import type { Category, Entry, EntryVersion, VersionsData, VaultData } from '../shared/types'
 
+const MAX_AVATAR_CHARS = 60_000
+
+/** 头像只接受内置 logo:<key> 或压缩后的 data:image/(webp|jpeg|png);base64,...，并限制体积防止把未压缩原图塞进库 */
+function normalizeAvatar(raw: string | undefined): string {
+  const v = (raw ?? '').trim()
+  if (!v) return ''
+  if (v.length > MAX_AVATAR_CHARS) {
+    throw new Error('头像数据过大：请先使用头像处理接口裁剪并极限压缩（目标 ≤12KB）')
+  }
+  if (/^logo:[a-z0-9_-]{1,32}$/i.test(v)) return v
+  if (/^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(v)) {
+    const approxBytes = Math.floor(((v.length - v.indexOf(',') - 1) * 3) / 4)
+    if (approxBytes > 24 * 1024) {
+      throw new Error(`头像图片过大（约 ${Math.round(approxBytes / 1024)}KB）：请先用头像处理接口压缩到 12KB 以内`)
+    }
+    return v
+  }
+  throw new Error('头像格式不合法：仅支持内置 logo:<key> 或压缩后的 data:image/...')
+}
+
+/** 合并远端包时使用：非法头像静默忽略为 ''，不让恶意字段污染或中断同步 */
+function safeAvatar(raw: unknown): string {
+  if (typeof raw !== 'string') return ''
+  try {
+    return normalizeAvatar(raw)
+  } catch {
+    return ''
+  }
+}
+
 /** 导出包（与本地 API 导出、安卓端导出格式一致） */
 export interface VaultExportPackage {
   format: 'squirrel-vault-export'
   version: number
   exportedAt: number
-  vault: { id: string; name: string; color: string }
+  vault: { id: string; name: string; color: string; avatar?: string }
   categories: Category[]
   entries: Entry[]
   versions: VersionsData
@@ -109,12 +139,14 @@ export function mergeVaultData(local: VaultData, localVersions: VersionsData, ra
     const remoteCategoryId = categoryIdMap.get(remote.categoryId) ?? remote.categoryId
     const remoteVersions = Array.isArray(pkg.versions[remote.id]) ? pkg.versions[remote.id] : []
     const local = entries.find((e) => e.id === remote.id)
+    const remoteAvatar = safeAvatar(remote.avatar)
     if (!local) {
       entries.push({
         ...remote,
         categoryId: remoteCategoryId,
         secondaryPassword: remote.secondaryPassword ?? null,
         deletedAt: remote.deletedAt ?? null,
+        avatar: remoteAvatar,
       })
       versions[remote.id] = unionVersions(versions[remote.id] ?? [], remoteVersions, remote.id)
       added += 1
@@ -129,11 +161,15 @@ export function mergeVaultData(local: VaultData, localVersions: VersionsData, ra
       local.password = remote.password
       local.secondaryPassword = remote.secondaryPassword ?? null
       local.note = remote.note
+      local.avatar = remoteAvatar || local.avatar || ''
       local.createdAt = remote.createdAt ?? local.createdAt
       local.updatedAt = remote.updatedAt
       local.deletedAt = remote.deletedAt ?? null
       local.currentVersionId = remote.currentVersionId || local.currentVersionId
       updated += 1
+    } else if (!(local.avatar ?? '') && remoteAvatar) {
+      // 与安卓 SyncMerge 一致：本地头像为空而远端有头像时补齐，不覆盖本地非空头像
+      local.avatar = remoteAvatar
     }
   }
 
