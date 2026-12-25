@@ -71,12 +71,44 @@ function findVaultIdForEntry(service: VaultService, entryId: string): string | n
   return null
 }
 
+function validateCropParams(input: AvatarProcessInput): void {
+  for (const key of ['cropX', 'cropY', 'cropSize'] as const) {
+    const val = input[key]
+    if (val !== undefined && (typeof val !== 'number' || !Number.isFinite(val))) {
+      throw new AppError('invalid_args', `${key} 必须是有限数字`)
+    }
+  }
+  if (input.cropSize !== undefined && (input.cropSize <= 0 || input.cropSize > 1)) {
+    throw new AppError('invalid_args', 'cropSize 必须在 0（不含）到 1（含）之间')
+  }
+}
+
 /**
  * 头像统一入口（同时供渲染层 IPC 与本地 HTTP API 调用，保证 UI 与命令行行为一致）。
- * 流程：① 裁剪 → ② 极限压缩 → ③ 只使用压缩后的版本替换原图（内存中的原图引用处理完即释放，不落盘）。
+ * 流程：① 裁剪 → ② 极限压缩 → ③ 只使用压缩后的版本替换头像引用（内存中的原图引用处理完即释放，不落盘原图）。
+ * 安全红线：sourceFilePath + replaceOriginalFile（删除用户磁盘原图文件）属于高危操作，
+ * 默认一律拒绝；HTTP API 与常规 IPC 都不传 allowSourceFileReplace，因此任何接口都无法借此删除用户磁盘文件。
  */
-export function applyAvatarProcess(service: VaultService, input: AvatarProcessInput): AvatarProcessResult {
-  const logo = input.logo?.trim()
+export function applyAvatarProcess(
+  service: VaultService,
+  input: AvatarProcessInput,
+  options: { allowSourceFileReplace?: boolean } = {},
+): AvatarProcessResult {
+  if (!input || typeof input !== 'object') throw new AppError('invalid_args', '头像参数必须是对象')
+  validateCropParams(input)
+  if (input.sourceFilePath || input.replaceOriginalFile) {
+    if (!options.allowSourceFileReplace) {
+      throw new AppError(
+        'forbidden_operation',
+        '安全策略禁止通过接口读取并删除磁盘原始图片文件；请改用 imageBase64 内存压缩（原图保持不动）',
+        403,
+      )
+    }
+    if (typeof input.sourceFilePath !== 'string' || !/\.(png|jpe?g|webp|bmp|gif)$/i.test(input.sourceFilePath.trim())) {
+      throw new AppError('invalid_args', '原始文件必须是图片格式（png/jpg/jpeg/webp/bmp/gif）')
+    }
+  }
+  const logo = typeof input.logo === 'string' ? input.logo.trim() : ''
   if (logo) {
     if (!BUILTIN_LOGO_CATALOG.some((l) => l.key === logo)) {
       throw new AppError('invalid_args', `未知内置 Logo：${logo}`)
@@ -101,10 +133,14 @@ export function applyAvatarProcess(service: VaultService, input: AvatarProcessIn
     if (!fs.existsSync(srcPath) || !fs.statSync(srcPath).isFile()) {
       throw new AppError('invalid_args', `原始图片文件不存在：${srcPath}`)
     }
+    if (fs.statSync(srcPath).size > 50 * 1024 * 1024) {
+      throw new AppError('invalid_args', '原始图片文件过大（超过 50MB）')
+    }
     rawBuf = fs.readFileSync(srcPath)
     fileModeInfo.originalFileSize = rawBuf.length
   } else {
-    if (!b64) throw new AppError('invalid_args', '需要 imageBase64、sourceFilePath(+replaceOriginalFile=true) 或 logo 参数')
+    if (!b64 || typeof b64 !== 'string') throw new AppError('invalid_args', '需要 imageBase64 或 logo 参数')
+    if (b64.length > 42 * 1024 * 1024) throw new AppError('invalid_args', '图片过大（base64 超过 42MB）', 413)
     rawBuf = Buffer.from(b64, 'base64')
   }
   if (!rawBuf.length) throw new AppError('invalid_args', '图片字节为空')
@@ -158,28 +194,25 @@ export function applyAvatarProcess(service: VaultService, input: AvatarProcessIn
 }
 
 function applyTargetIfRequested(service: VaultService, avatar: string, input: AvatarProcessInput) {
-  const target = input.target
+  const target: string | undefined = input.target as string | undefined
+  if (target !== undefined && target !== '' && target !== 'vault' && target !== 'entry') {
+    throw new AppError('invalid_args', "target 只能是 'entry' 或 'vault'")
+  }
   if (target === 'vault') {
-    let vid = input.vaultId?.trim()
-    if (!vid && input.idHint?.trim()) vid = input.idHint.trim()
-    if (!vid) vid = service.listVaults()[0]?.id
-    if (!vid) throw new AppError('invalid_args', '没有可写入的保险库，请传 vaultId')
+    // 安全：绝不静默回退写入「第一个保险库」，必须显式给出目标 ID
+    const vid = (typeof input.vaultId === 'string' ? input.vaultId.trim() : '') || (typeof input.idHint === 'string' ? input.idHint.trim() : '')
+    if (!vid) throw new AppError('invalid_args', 'target=vault 时必须显式提供 vaultId（不会默认写入第一个保险库）')
+    service.getVaultMeta(vid)
     service.updateVault(vid, { avatar })
     return { target: 'vault', id: vid }
   }
   if (target === 'entry') {
-    const eid = input.entryId?.trim() || input.idHint?.trim()
-    if (!eid) {
-      // 未指定 id 时自动选目标库（或第一个库）第一个未删除密码项
-      const vid = input.vaultId?.trim() || service.listVaults()[0]?.id
-      if (!vid) throw new AppError('invalid_args', '还没有密码项可写入头像')
-      const first = service.listEntries(vid)[0]
-      if (!first) throw new AppError('invalid_args', `保险库 ${vid} 内没有密码项`)
-      service.updateEntry(vid, first.id, { avatar }, 'api')
-      return { target: 'entry', id: first.id }
-    }
-    const vid = input.vaultId?.trim() || findVaultIdForEntry(service, eid)
+    const eid = (typeof input.entryId === 'string' ? input.entryId.trim() : '') || (typeof input.idHint === 'string' ? input.idHint.trim() : '')
+    // 安全：绝不静默回退写入「第一条密码项」，必须显式给出 entryId
+    if (!eid) throw new AppError('invalid_args', 'target=entry 时必须显式提供 entryId（不会默认写入第一条密码项）')
+    const vid = (typeof input.vaultId === 'string' ? input.vaultId.trim() : '') || findVaultIdForEntry(service, eid)
     if (!vid) throw new AppError('not_found', `找不到密码项：${eid}`, 404)
+    service.getVaultMeta(vid)
     service.updateEntry(vid, eid, { avatar }, 'api')
     return { target: 'entry', id: eid }
   }

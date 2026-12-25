@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { randomInt, randomUUID } from 'node:crypto'
+import { isSafeId } from '../shared/validation'
 import type { VaultService } from './service'
 import type { MergeSummary, VaultExportPackage } from './merge'
 import type {
@@ -21,6 +22,8 @@ export type { SyncAction, SyncDevice, SyncPeer, SyncPhase, SyncSessionView, Sync
 export const DISCOVERY_PORT = 38471
 export const TRANSFER_PORT = 38472
 export const PROTO_VERSION = 1
+/** 单帧与未换行残留缓冲的最大字节数上限（32MB 足够容纳带头像的完整保险库导出包，同时杜绝无限堆积撑爆内存） */
+export const MAX_FRAME_BYTES = 32 * 1024 * 1024
 
 /** 找本机 adb.exe：环境变量 → 常见 Android SDK 安装位置 */
 function findAdb(): string | null {
@@ -56,14 +59,30 @@ interface SocketSession {
   peer: SyncPeer
   pairCode: string
   socket: net.Socket
-  buffer: string
+  /** 未处理行的分段缓冲（零拷贝 subarray 段列表，只有命中完整行时才合并一次，杜绝每片都全量 concat 造成 O(n^2) 内存分配） */
+  lineParts: Buffer[]
+  /** lineParts 当前总字节数（未换行残留字节数，超 32MB 立即断连） */
+  lineBytes: number
+  /** 已完成配对确认（发起方收到 accepted=true，或接收方用户点了接受） */
+  paired?: boolean
   summary?: MergeSummary
   message?: string
   action?: SyncAction
+  /** 本机侧使用的库 ID（receive 时为本机合并目标库） */
   vaultId?: string
+  /** 对端 action 帧里明确请求的源库 ID */
+  sourceVaultId?: string
   /** 这次操作是不是由本机点击「同步」按钮发起的（任意一方都能发起，不再看 initiator/responder） */
   chooser?: boolean
   timer?: NodeJS.Timeout | null
+}
+
+function safeText(v: unknown, fallback: string, maxLen = 80): string {
+  return typeof v === 'string' && v.trim() ? v.trim().slice(0, maxLen) : fallback
+}
+
+function normModel(v: string): string {
+  return v.trim().toLowerCase().replace(/\s+/g, '')
 }
 
 /** 把对方回报的 summary 字段规整成固定结构，缺字段按 0 处理 */
@@ -101,6 +120,8 @@ function ipv4BroadcastTargets(): { localIp: string; bcast: string; via: 'wifi' |
 /** 局域网发现（UDP 38471）+ 配对码连接 + 导出包传输（TCP 38472），只跑在主进程 */
 export class SyncService {
   private readonly devices = new Map<string, SyncDevice>()
+  /** 非规范标识 → 规范设备标识的别名映射（例如把手机的 WiFi deviceId 归并到 usb_<serial>） */
+  private readonly deviceAliases = new Map<string, string>()
   private udp: dgram.Socket | null = null
   private server: net.Server | null = null
   private session: SocketSession | null = null
@@ -125,8 +146,80 @@ export class SyncService {
     this.model = `${os.type()} ${os.arch()}`
   }
 
+  /** 把同一台手机的 USB 横条与 WiFi 卡片合并为一张卡（优先 USB 直连），绝不重复显示两台 */
+  private viewDevices(): SyncDevice[] {
+    const all = [...this.devices.values()]
+    const usbList = all.filter((d) => d.via === 'usb')
+    const otherList = all.filter((d) => d.via !== 'usb')
+
+    const countModel = (list: SyncDevice[]) => {
+      const m = new Map<string, number>()
+      for (const d of list) {
+        const k = normModel(d.model)
+        if (k) m.set(k, (m.get(k) ?? 0) + 1)
+      }
+      return m
+    }
+    const usbModelCounts = countModel(usbList)
+    const otherModelCounts = countModel(otherList)
+    const mergedWifiIds = new Set<string>()
+    void mergedWifiIds
+    const result: SyncDevice[] = usbList.map((u) => ({ ...u }))
+
+    for (const w of otherList) {
+      let targetUsb: SyncDevice | undefined
+      // 1. 握手精确绑定的别名优先
+      for (const u of result) {
+        if (this.deviceAliases.get(w.deviceId) === u.deviceId || (w.altDeviceIds ?? []).includes(u.deviceId)) {
+          targetUsb = u
+          break
+        }
+      }
+      // 2. 无歧义的同型号 1:1 匹配（同名同型号，且该型号 USB 与网络各只有一台，避免两台同款手机误合并）
+      if (!targetUsb) {
+        const mk = normModel(w.model)
+        if (mk && (usbModelCounts.get(mk) ?? 0) === 1 && (otherModelCounts.get(mk) ?? 0) === 1) {
+          const candidate = result.find((u) => normModel(u.model) === mk)
+          if (candidate && (candidate.deviceName === w.deviceName || candidate.platform === w.platform)) {
+            targetUsb = candidate
+          }
+        }
+      }
+      if (targetUsb) {
+        mergedWifiIds.add(w.deviceId)
+        targetUsb.altDeviceIds = Array.from(new Set([...(targetUsb.altDeviceIds ?? []), w.deviceId]))
+        targetUsb.alsoOnWifi = true
+        targetUsb.lastSeen = Math.max(targetUsb.lastSeen, w.lastSeen)
+        if (!this.deviceAliases.has(w.deviceId)) this.deviceAliases.set(w.deviceId, targetUsb.deviceId)
+      } else {
+        result.push({ ...w })
+      }
+    }
+    void mergedWifiIds
+    return result.sort((a, b) => a.deviceName.localeCompare(b.deviceName))
+  }
+
+  /** 把任意传入的 deviceId（含已收拢的别名）解析到当前实际可连接的 this.devices 键 */
+  private resolveConnectableId(deviceId: string): string | null {
+    if (!deviceId || typeof deviceId !== 'string') return null
+    const candidates: string[] = [deviceId]
+    let cur = deviceId
+    for (let hop = 0; hop < 5 && this.deviceAliases.has(cur); hop++) {
+      cur = this.deviceAliases.get(cur)!
+      candidates.unshift(cur)
+    }
+    // 若传入的是 USB 规范 ID 但 USB 已断开，回退到它的任一在线别名（WiFi）
+    for (const [alias, canonical] of this.deviceAliases) {
+      if (canonical === cur) candidates.push(alias)
+    }
+    for (const c of candidates) {
+      if (this.devices.has(c)) return c
+    }
+    return null
+  }
+
   getState(): SyncState {
-    const devices = [...this.devices.values()].sort((a, b) => a.deviceName.localeCompare(b.deviceName))
+    const devices = this.viewDevices()
     const s = this.session
     const session: SyncSessionView | null = s
       ? {
@@ -274,19 +367,21 @@ export class SyncService {
     try {
       const msg = JSON.parse(text) as Record<string, unknown>
       if (!msg || msg.type !== 'squirrel-discovery') return
+      if (typeof msg.deviceId !== 'string' || !isSafeId(msg.deviceId)) return
       if (msg.deviceId === this.deviceId) return
       if (Number(msg.protoVersion) !== PROTO_VERSION) return
-      const deviceId = String(msg.deviceId ?? '')
-      if (!deviceId) return
+      const deviceId = msg.deviceId
       const via: 'wifi' | 'usb' = msg.via === 'usb' ? 'usb' : 'wifi'
       const prev = this.devices.get(deviceId)
+      const rawPort = typeof msg.port === 'number' ? msg.port : Number(msg.port)
+      const port = Number.isInteger(rawPort) && rawPort >= 1024 && rawPort <= 65535 ? rawPort : TRANSFER_PORT
       const device: SyncDevice = {
         deviceId,
-        deviceName: String(msg.deviceName ?? '未知设备'),
+        deviceName: safeText(msg.deviceName, '未知设备', 60),
         platform: msg.platform === 'android' ? 'android' : 'pc',
-        model: String(msg.model ?? ''),
-        version: String(msg.version ?? ''),
-        port: Number(msg.port) || TRANSFER_PORT,
+        model: safeText(msg.model, '', 60),
+        version: safeText(msg.version, '', 32),
+        port,
         via: prev && prev.via === 'usb' ? 'usb' : via,
         host,
         lastSeen: Date.now(),
@@ -461,7 +556,8 @@ export class SyncService {
       peer: { deviceId: '', deviceName: '未知设备', platform: '', model: '', via: '' },
       pairCode: '',
       socket,
-      buffer: '',
+      lineParts: [],
+      lineBytes: 0,
     }
     this.session = sess
     this.attachSocket(sess)
@@ -470,7 +566,8 @@ export class SyncService {
   }
 
   connect(deviceId: string): { ok: boolean; message?: string } {
-    const device = this.devices.get(deviceId)
+    const resolvedId = this.resolveConnectableId(deviceId)
+    const device = resolvedId ? this.devices.get(resolvedId) : undefined
     if (!device) return { ok: false, message: '设备已离线，请重新扫描' }
     const active = this.session && this.session.phase !== 'done' && this.session.phase !== 'error'
     if (active) return { ok: false, message: '当前正在连接或传输中' }
@@ -492,7 +589,8 @@ export class SyncService {
       },
       pairCode: String(randomInt(0, 1000000)).padStart(6, '0'),
       socket,
-      buffer: '',
+      lineParts: [],
+      lineBytes: 0,
     }
     this.session = sess
     this.attachSocket(sess)
@@ -503,7 +601,7 @@ export class SyncService {
 
   private attachSocket(sess: SocketSession): void {
     const socket = sess.socket
-    socket.setEncoding('utf8')
+    const LF = 0x0a
     socket.on('connect', () => {
       if (this.session !== sess) return
       if (sess.role !== 'initiator') return
@@ -522,16 +620,39 @@ export class SyncService {
       this.setSessionTimer(sess, 120_000, '等待对方确认配对码超时')
       this.publish()
     })
-    socket.on('data', (chunk: string) => {
+    socket.on('data', (chunk: Buffer) => {
       if (this.session !== sess) return
-      sess.buffer += chunk
-      let idx = sess.buffer.indexOf('\n')
+      // 上限门禁前置到入队之前：lineBytes + chunk 超限直接断连，不为攻击流量分配额外缓冲
+      if (sess.lineBytes + chunk.length > MAX_FRAME_BYTES) {
+        try {
+          this.writeJson(socket, { type: 'error', message: '数据帧超出大小限制' })
+        } catch {
+          // 忽略
+        }
+        this.fail('对方发送的数据超出单帧大小上限，已断开连接')
+        sess.lineParts = []
+        sess.lineBytes = 0
+        return
+      }
+      // O(n) 时间 + O(n) 内存 + 追加零拷贝：只在当前新 chunk 内找 \n（0x0A 不会出现在 UTF-8 多字节序列内部），段用 subarray 引用
+      let segStart = 0
+      let idx = chunk.indexOf(LF, segStart)
       while (idx >= 0) {
-        const line = sess.buffer.slice(0, idx).trim()
-        sess.buffer = sess.buffer.slice(idx + 1)
+        const seg = chunk.subarray(segStart, idx)
+        sess.lineParts.push(seg)
+        sess.lineBytes += seg.length
+        const lineBuf = sess.lineParts.length === 1 ? sess.lineParts[0] : Buffer.concat(sess.lineParts, sess.lineBytes)
+        sess.lineParts = []
+        sess.lineBytes = 0
+        const line = lineBuf.toString('utf8').trim()
         if (line) this.onSocketMessage(sess, line)
         if (this.session !== sess) return
-        idx = sess.buffer.indexOf('\n')
+        segStart = idx + 1
+        idx = chunk.indexOf(LF, segStart)
+      }
+      if (segStart < chunk.length) {
+        sess.lineParts.push(chunk.subarray(segStart))
+        sess.lineBytes += chunk.length - segStart
       }
     })
     socket.on('error', () => {
@@ -594,30 +715,43 @@ export class SyncService {
           this.fail('对方版本不兼容，请升级')
           return
         }
+        if (typeof msg.deviceId !== 'string' || !isSafeId(msg.deviceId) || msg.deviceId === this.deviceId) {
+          this.writeJson(sess.socket, { type: 'error', message: '非法的设备标识' })
+          this.fail('对方设备标识不合法')
+          return
+        }
         sess.peer = {
-          deviceId: String(msg.deviceId ?? ''),
-          deviceName: String(msg.deviceName ?? '未知设备'),
-          platform: String(msg.platform ?? ''),
-          model: String(msg.model ?? ''),
+          deviceId: msg.deviceId,
+          deviceName: safeText(msg.deviceName, '未知设备', 80),
+          platform: safeText(msg.platform, '', 20),
+          model: safeText(msg.model, '', 60),
           via: msg.via === 'usb' ? 'usb' : 'wifi',
         }
         // 如果广播或 adb 已经标记了连接方式，就沿用（例如手机经 adb 反向连接时）
         const known = this.devices.get(sess.peer.deviceId)
         if (known) sess.peer.via = known.via
-        sess.pairCode = String(msg.pairCode ?? '').replace(/\D/g, '').slice(0, 6)
+        sess.pairCode = safeText(msg.pairCode, '', 12).replace(/\D/g, '').slice(0, 6)
         sess.phase = 'incoming'
         this.setSessionTimer(sess, 120_000, '配对码确认超时')
         this.publish()
         return
       }
       case 'pair': {
-        if (sess.role !== 'initiator') return
+        if (sess.role !== 'initiator' || sess.phase !== 'waiting-peer') return
         if (sess.timer) {
           clearTimeout(sess.timer)
           sess.timer = null
         }
         if (msg.accepted === true) {
+          sess.paired = true
           sess.phase = 'connected'
+          this.setSessionTimer(sess, 60_000, '等待选择操作超时')
+          // USB 连接对端在 pair 里带回真实 deviceId，建立 WiFi ↔ USB 精确别名绑定
+          if (typeof msg.deviceId === 'string' && isSafeId(msg.deviceId) && msg.deviceId !== this.deviceId) {
+            if (sess.peer.deviceId.startsWith('usb_') || sess.peer.via === 'usb') {
+              this.deviceAliases.set(msg.deviceId, sess.peer.deviceId)
+            }
+          }
           this.publish()
         } else {
           this.fail('对方拒绝了连接')
@@ -635,12 +769,14 @@ export class SyncService {
           if (!action) return
           sess.chooser = false
           sess.action = action
+          sess.sourceVaultId = typeof msg.vaultId === 'string' && isSafeId(msg.vaultId) ? msg.vaultId : undefined
           sess.phase = 'transferring'
           this.setSessionTimer(sess, 60_000, '传输超时')
           this.publish()
           if (action === 'receive') {
             const vaults = [...this.service.listVaults()].sort((a, b) => b.updatedAt - a.updatedAt)
-            const first = vaults[0]
+            const requested = sess.sourceVaultId ? vaults.find((v) => v.id === sess.sourceVaultId) : undefined
+            const first = requested ?? vaults[0]
             if (!first) {
               this.writeJson(sess.socket, { type: 'result', ok: false, error: '电脑上还没有保险库' })
               this.fail('电脑上还没有保险库')
@@ -652,9 +788,31 @@ export class SyncService {
         }
         return
       case 'vault': {
+        // 安全门禁：只有完成配对、已协商同步动作并进入 transferring，且传输方向合法时才允许导入 vault 帧。
+        // incoming（用户还没点接受配对）、waiting-peer、未协商 action 的 connected 阶段一律拒绝写入！
+        const allowedDirection =
+          sess.action !== undefined &&
+          ((sess.chooser === false && (sess.action === 'send' || sess.action === 'sync')) ||
+            (sess.chooser === true && sess.action === 'receive'))
+        if (sess.phase !== 'transferring' || !sess.action || !sess.peer.deviceId || !allowedDirection) {
+          this.writeJson(sess.socket, {
+            type: 'error',
+            code: 'invalid_session_state',
+            message: '当前会话未处于已配对的同步传输阶段，拒绝接收保险库数据',
+          })
+          this.fail('已拦截越权的数据写入（需先完成配对确认并协商同步操作）')
+          return
+        }
         // 接收对方发来的导出包：对方选 send/sync 时推过来，或对方选 receive 时按它的请求发过来
         try {
-          const res = this.service.importVaultPackage(msg.vault)
+          const localTarget =
+            sess.chooser === true &&
+            sess.action === 'receive' &&
+            sess.vaultId &&
+            this.service.listVaults().some((v) => v.id === sess.vaultId)
+              ? sess.vaultId
+              : undefined
+          const res = this.service.importVaultPackage(msg.vault, localTarget)
           sess.summary = res.summary
           this.deps.onChange()
           if (sess.action === 'sync' && sess.chooser === false) {
@@ -677,6 +835,7 @@ export class SyncService {
         return
       }
       case 'result': {
+        if (sess.phase !== 'transferring') return
         if (msg.ok === false) {
           this.fail(String(msg.error ?? '传输失败'))
           return
@@ -738,6 +897,7 @@ export class SyncService {
       via: sess.peer.via || 'wifi',
     })
     sess.phase = 'connected'
+    sess.paired = true
     this.setSessionTimer(sess, 60_000, '等待对方选择操作超时')
     this.publish()
     return { ok: true }
@@ -756,12 +916,19 @@ export class SyncService {
     if (!sess || sess.phase !== 'connected') {
       return { ok: false, message: '当前没有已建立的连接' }
     }
+    if (action !== 'send' && action !== 'receive' && action !== 'sync') {
+      return { ok: false, message: '不支持的同步操作' }
+    }
     let pkg: VaultExportPackage | null = null
     if (action === 'send' || action === 'sync') {
       if (!vaultId || !this.service.listVaults().some((v) => v.id === vaultId)) {
         return { ok: false, message: '请选择要使用的保险库' }
       }
       pkg = this.service.exportVault(vaultId) as VaultExportPackage
+      sess.vaultId = vaultId
+    } else {
+      // receive：记住本机用户选中的目标库，收到对端包后合并进它（不改动线上 action 帧字段，保持与手机端协议兼容）
+      sess.vaultId = vaultId && this.service.listVaults().some((v) => v.id === vaultId) ? vaultId : undefined
     }
     if (sess.timer) {
       clearTimeout(sess.timer)
@@ -772,7 +939,7 @@ export class SyncService {
     sess.phase = 'transferring'
     this.setSessionTimer(sess, 60_000, '传输超时')
     this.publish()
-    this.writeJson(sess.socket, { type: 'action', action, vaultId })
+    this.writeJson(sess.socket, { type: 'action', action, vaultId: action === 'receive' ? undefined : vaultId })
     if (pkg) this.writeJson(sess.socket, { type: 'vault', vault: pkg })
     return { ok: true }
   }

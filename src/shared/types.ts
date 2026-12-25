@@ -10,6 +10,8 @@ export interface VaultMeta {
   updatedAt: number
   /** 内置 Logo 为 "logo:<key>"，上传头像为极限压缩后的 "data:image/..." */
   avatar?: string
+  /** 运行时附加的未删除密码项数量（仅 listVaultSummaries 返回，不写入 vaults.json） */
+  entryCount?: number
 }
 
 export interface Category {
@@ -139,6 +141,8 @@ export interface VaultSnapshot {
   meta: VaultMeta
   data: VaultData
   versions: VersionsData
+  /** 发生自动数据恢复时的一次性提示文案 */
+  notice?: string
 }
 
 export interface ApiInfo {
@@ -170,6 +174,10 @@ export interface SyncDeviceInfo {
   via: 'wifi' | 'usb'
   host: string
   lastSeen: number
+  /** 同一物理设备合并去重后被收拢的其它连接标识（例如 WiFi deviceId） */
+  altDeviceIds?: string[]
+  /** 该设备同时也在 WiFi 上可见 */
+  alsoOnWifi?: boolean
 }
 
 export interface SyncPeerView {
@@ -233,13 +241,17 @@ export interface NimaApi {
   deleteVault(id: string): Promise<void>
 
   getVault(vaultId: string): Promise<VaultSnapshot>
-  createCategory(vaultId: string, input: { name: string }): Promise<Category>
+  createCategory(vaultId: string, input: { name: string; sortOrder?: number }): Promise<Category>
   updateCategory(vaultId: string, id: string, patch: { name?: string; sortOrder?: number }): Promise<Category>
   deleteCategory(vaultId: string, id: string, opts: { moveEntriesTo?: string; withEntries?: boolean }): Promise<void>
 
   createEntry(vaultId: string, input: EntryInput): Promise<Entry>
   updateEntry(vaultId: string, id: string, patch: EntryPatch): Promise<Entry>
   deleteEntry(vaultId: string, id: string): Promise<void>
+  listTrash(vaultId: string): Promise<Entry[]>
+  restoreTrashEntry(vaultId: string, entryId: string): Promise<Entry>
+  purgeTrashEntry(vaultId: string, entryId: string): Promise<void>
+  emptyTrash(vaultId: string): Promise<number>
   restoreVersion(vaultId: string, entryId: string, versionId: string): Promise<Entry>
 
   getSettings(): Promise<Settings>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { type ApiInfo, type Settings, type SyncAction, type SyncResult, type SyncState, VAULT_COLORS, type VaultMeta } from '../../../shared/types'
 import { Avatar, AvatarPicker } from '../components/Avatar'
-import { Modal } from '../components/Modal'
+import { Modal, hasOpenModal } from '../components/Modal'
 import { SettingsModal } from '../components/SettingsModal'
 import { WindowControls } from '../components/WindowControls'
 import { Icon } from '../icons'
@@ -114,6 +114,25 @@ export function VaultsPage({
   const openNewVault = () => {
     setVaultModal({ mode: 'new', name: '', color: VAULT_COLORS[vaults.length % VAULT_COLORS.length], avatar: '' })
   }
+
+  // 快捷键：Ctrl+N 新建保险库；Esc 收起附近设备抽屉（弹层打开时 Esc 由 Modal 自己处理并关闭最上层弹层）
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (hasOpenModal()) return
+        setDrawerOpen(false)
+        setPeek(false)
+        return
+      }
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'n') {
+        if (hasOpenModal()) return
+        e.preventDefault()
+        openNewVault()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const openRenameVault = (v: VaultMeta) => {
     setVaultModal({ mode: 'rename', id: v.id, name: v.name, color: v.color, avatar: v.avatar ?? '' })
   }
@@ -176,7 +195,8 @@ export function VaultsPage({
   }
 
   const chooseAction = (action: SyncAction) => {
-    const vaultId = action === 'receive' ? undefined : actionVaultId
+    // send 传本机要导出的源库；receive 传本机下拉框选中的目标库（合并进它，避免静默串到另一个库）
+    const vaultId = actionVaultId || undefined
     void runSync(() => window.nima.syncAction(action, vaultId), '无法开始传输')
   }
 
@@ -207,7 +227,7 @@ export function VaultsPage({
                 <div className="usb-bar" key={d.deviceId}>
                   <span className="usb-tag">USB</span>
                   <span className="usb-name">{d.deviceName}</span>
-                  <span className="usb-sub">数据线直连</span>
+                  <span className="usb-sub">{d.alsoOnWifi ? '数据线直连 · WiFi 已合并' : '数据线直连'}</span>
                   <button
                     className="usb-connect"
                     type="button"
@@ -416,17 +436,24 @@ export function VaultsPage({
                 <div
                   key={v.id}
                   className="vault-card"
+                  data-vault-id={v.id}
                   role="button"
                   tabIndex={0}
                   onClick={() => onOpenVault(v)}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') onOpenVault(v)
+                    if (e.target !== e.currentTarget) return
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onOpenVault(v)
+                    }
                   }}
                 >
                   <Avatar avatar={v.avatar} title={v.name} boxClass="v-ic" colorBg={v.color} label={`${v.name} 头像`} />
                   <div className="v-tx">
                     <b>{v.name}</b>
-                    <span>{timeAgo(v.updatedAt)}更新</span>
+                    <span>
+                      {v.entryCount ?? 0} 个密码项 · {timeAgo(v.updatedAt)}更新
+                    </span>
                   </div>
                   <div className="v-ops">
                     <button
@@ -519,7 +546,7 @@ export function VaultsPage({
           <>
             <div className="sheet-head">
               <h3>{vaultModal.mode === 'rename' ? '设置保险库' : '新建保险库'}</h3>
-              <button className="icon-btn plain" type="button" onClick={() => setVaultModal(null)}>
+              <button className="icon-btn plain" type="button" title="关闭" aria-label="关闭" onClick={() => setVaultModal(null)}>
                 <Icon name="close" size={13} />
               </button>
             </div>
@@ -547,12 +574,14 @@ export function VaultsPage({
               <label>
                 图标颜色（未选头像时的字母底色）
                 <div className="swatches">
-                  {VAULT_COLORS.map((c) => (
+                  {VAULT_COLORS.map((c, ci) => (
                     <button
                       key={c}
                       type="button"
                       className={`swatch${vaultModal.color === c ? ' on' : ''}`}
                       style={{ background: c }}
+                      title={`配色 ${ci + 1}`}
+                      aria-label={`配色 ${ci + 1}`}
                       onClick={() => setVaultModal({ ...vaultModal, color: c })}
                     />
                   ))}
@@ -575,14 +604,14 @@ export function VaultsPage({
       <Modal open={Boolean(delTarget)} onClose={() => setDelTarget(null)} width={360}>
         <div className="sheet-head">
           <h3>删除保险库</h3>
-          <button className="icon-btn plain" type="button" onClick={() => setDelTarget(null)}>
+          <button className="icon-btn plain" type="button" title="关闭" aria-label="关闭" onClick={() => setDelTarget(null)}>
             <Icon name="close" size={13} />
           </button>
         </div>
         <div className="del-text">
           确定删除保险库 <b>{delTarget?.name}</b> 吗？
           <br />
-          里面的所有密码项会一起删除，且无法恢复。
+          里面的 {delTarget?.entryCount ?? 0} 个密码项会一起删除，且无法恢复。
         </div>
         <div className="sheet-foot">
           <button className="btn" type="button" onClick={() => setDelTarget(null)}>
@@ -598,7 +627,7 @@ export function VaultsPage({
       <Modal open={helpOpen} onClose={() => setHelpOpen(false)}>
         <div className="sheet-head">
           <h3>附近的设备</h3>
-          <button className="icon-btn plain" type="button" onClick={() => setHelpOpen(false)}>
+          <button className="icon-btn plain" type="button" title="关闭" aria-label="关闭" onClick={() => setHelpOpen(false)}>
             <Icon name="close" size={13} />
           </button>
         </div>

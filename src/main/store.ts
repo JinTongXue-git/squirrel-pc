@@ -1,6 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { randomBytes } from 'node:crypto'
 import type { Settings } from '../shared/types'
+import { assertSafeId } from '../shared/validation'
+import { AppError } from './errors'
 
 export const DEFAULT_SETTINGS: Settings = {
   background: 'aurora',
@@ -10,7 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
 }
 
 /**
- * 本地明文 JSON 存储：
+ * 本地明文 JSON 存储（用户拍板设计：明文 JSON 不加密）：
  *   <dir>/settings.json
  *   <dir>/vaults.json                      保险库索引
  *   <dir>/vaults/<id>/vault.json           分类 + 条目
@@ -22,7 +25,7 @@ export class Store {
   readonly dir: string
 
   constructor(dir: string) {
-    this.dir = dir
+    this.dir = path.resolve(dir)
   }
 
   get vaultsFile(): string {
@@ -37,8 +40,15 @@ export class Store {
     return path.join(this.dir, 'audit', 'api.jsonl')
   }
 
+  /** 校验保险库目录必须严格落在 <dir>/vaults/<单段安全ID> 内，任何 ../../ 或斜杠越界直接拒绝 */
   vaultDir(id: string): string {
-    return path.join(this.dir, 'vaults', id)
+    const safe = assertSafeId(id, '保险库 ID')
+    const base = path.resolve(this.dir, 'vaults')
+    const target = path.resolve(base, safe)
+    if (path.relative(base, target) !== safe) {
+      throw new AppError('invalid_args', '非法保险库路径（禁止越界）')
+    }
+    return target
   }
 
   vaultFile(id: string): string {
@@ -68,30 +78,76 @@ export class Store {
     }
   }
 
-  /** 原子写：先写临时文件再 rename */
+  /** 严格读取 JSON：区分「文件不存在」和「文件存在但损坏」 */
+  readJsonStrict(file: string): { exists: boolean; ok: boolean; value?: unknown } {
+    if (!fs.existsSync(file)) return { exists: false, ok: false }
+    try {
+      return { exists: true, ok: true, value: JSON.parse(fs.readFileSync(file, 'utf8')) }
+    } catch {
+      return { exists: true, ok: false }
+    }
+  }
+
+  /**
+   * 隔离损坏文件：把坏文件改名为 <file>.corrupted-<timestamp> 留在原位目录，绝不删除或静默覆盖原字节。
+   */
+  quarantineFile(file: string): string {
+    const stamp = Date.now()
+    let dest = `${file}.corrupted-${stamp}`
+    let n = 1
+    while (fs.existsSync(dest)) {
+      dest = `${file}.corrupted-${stamp}-${n++}`
+    }
+    try {
+      fs.renameSync(file, dest)
+    } catch {
+      // 改名失败时退化为复制保留证据，不删除原文件
+      fs.copyFileSync(file, dest)
+    }
+    return dest
+  }
+
+  /** 原子写：先写临时文件再 rename（临时文件名带随机后缀，防并发互相覆盖 .tmp） */
   writeJson(file: string, data: unknown): void {
     fs.mkdirSync(path.dirname(file), { recursive: true })
-    const tmp = `${file}.tmp`
+    const tmp = `${file}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`
     fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8')
     fs.renameSync(tmp, file)
   }
 
-  /** 写前把旧文件复制进 backups/，同名文件只保留最近 20 份 */
+  /** 写前把旧文件复制进 backups/，同名文件只保留最近 20 份（文件名加随机尾缀避免同毫秒覆盖） */
   backup(vaultId: string, file: string): void {
     if (!fs.existsSync(file)) return
     const dir = this.backupsDir(vaultId)
     fs.mkdirSync(dir, { recursive: true })
     const base = path.basename(file).replace(/\.json$/, '')
-    const stamp = `${base}-${Date.now()}.json`
+    const stamp = `${base}-${Date.now()}-${randomBytes(3).toString('hex')}.json`
     fs.copyFileSync(file, path.join(dir, stamp))
-    const all = fs
+    const kind: 'vault' | 'versions' = base === 'versions' ? 'versions' : 'vault'
+    const all = this.listBackups(vaultId, kind).map((p) => path.basename(p))
+    while (all.length > 20) {
+      const oldest = all.pop()
+      if (oldest) fs.rmSync(path.join(dir, oldest), { force: true })
+    }
+  }
+
+  /** 按修改时间从新到旧返回某类备份（vault 或 versions）的绝对路径列表 */
+  listBackups(vaultId: string, base: 'vault' | 'versions'): string[] {
+    const dir = this.backupsDir(vaultId)
+    if (!fs.existsSync(dir)) return []
+    return fs
       .readdirSync(dir)
       .filter((f) => f.startsWith(`${base}-`) && f.endsWith('.json'))
-      .sort()
-    while (all.length > 20) {
-      const old = all.shift()
-      if (old) fs.rmSync(path.join(dir, old), { force: true })
-    }
+      .map((f) => {
+        const p = path.join(dir, f)
+        try {
+          return { p, mtime: fs.statSync(p).mtimeMs }
+        } catch {
+          return { p, mtime: 0 }
+        }
+      })
+      .sort((a, b) => b.mtime - a.mtime)
+      .map((x) => x.p)
   }
 
   appendAudit(line: Record<string, unknown>): void {
@@ -104,6 +160,11 @@ export class Store {
   }
 
   removeVaultDir(id: string): void {
-    fs.rmSync(this.vaultDir(id), { recursive: true, force: true })
+    const dir = this.vaultDir(id)
+    const base = path.resolve(this.dir, 'vaults')
+    if (path.relative(base, dir) !== path.basename(dir) || path.basename(dir).length === 0) {
+      throw new AppError('invalid_args', '拒绝删除非保险库目录')
+    }
+    fs.rmSync(dir, { recursive: true, force: true })
   }
 }

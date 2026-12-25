@@ -25,6 +25,7 @@ export function SettingsModal({
 }) {
   const [pwEditing, setPwEditing] = useState(false)
   const [pwDraft, setPwDraft] = useState('')
+  const [pwShow, setPwShow] = useState(false)
 
   const pickBackground = async (key: BackgroundMode) => {
     if (key === 'video') {
@@ -66,7 +67,7 @@ export function SettingsModal({
     <Modal open={open} onClose={onClose} width={460}>
       <div className="sheet-head">
         <h3>设置</h3>
-        <button className="icon-btn plain" type="button" onClick={onClose}>
+        <button className="icon-btn plain" type="button" title="关闭" aria-label="关闭" onClick={onClose}>
           <Icon name="close" size={13} />
         </button>
       </div>
@@ -105,16 +106,26 @@ export function SettingsModal({
         <div className="form" style={{ marginTop: 8 }}>
           <label>
             设置进入密码
-            <input
-              type="text"
-              value={pwDraft}
-              autoFocus
-              placeholder="输入一个简单密码，例如 1234"
-              onChange={(e) => setPwDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') void confirmEntryPassword()
-              }}
-            />
+            <div className="pw-input-wrap">
+              <input
+                type={pwShow ? 'text' : 'password'}
+                value={pwDraft}
+                autoFocus
+                placeholder="输入一个简单密码，例如 1234"
+                onChange={(e) => setPwDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') void confirmEntryPassword()
+                }}
+              />
+              <button
+                className="rbtn"
+                type="button"
+                title={pwShow ? '隐藏密码' : '显示密码'}
+                onClick={() => setPwShow((v) => !v)}
+              >
+                <Icon name={pwShow ? 'eyeOff' : 'eye'} size={14} />
+              </button>
+            </div>
           </label>
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
             <button className="btn" type="button" onClick={() => setPwEditing(false)}>

@@ -8,7 +8,7 @@ const nima = {
   deleteVault: (id: string) => ipcRenderer.invoke('vaults:delete', id),
 
   getVault: (vaultId: string) => ipcRenderer.invoke('vault:get', vaultId),
-  createCategory: (vaultId: string, input: { name: string }) => ipcRenderer.invoke('category:create', vaultId, input),
+  createCategory: (vaultId: string, input: { name: string; sortOrder?: number }) => ipcRenderer.invoke('category:create', vaultId, input),
   updateCategory: (vaultId: string, id: string, patch: { name?: string; sortOrder?: number }) =>
     ipcRenderer.invoke('category:update', vaultId, id, patch),
   deleteCategory: (vaultId: string, id: string, opts: { moveEntriesTo?: string; withEntries?: boolean }) =>
@@ -17,6 +17,10 @@ const nima = {
   createEntry: (vaultId: string, input: unknown) => ipcRenderer.invoke('entry:create', vaultId, input),
   updateEntry: (vaultId: string, id: string, patch: unknown) => ipcRenderer.invoke('entry:update', vaultId, id, patch),
   deleteEntry: (vaultId: string, id: string) => ipcRenderer.invoke('entry:delete', vaultId, id),
+  listTrash: (vaultId: string) => ipcRenderer.invoke('trash:list', vaultId),
+  restoreTrashEntry: (vaultId: string, entryId: string) => ipcRenderer.invoke('trash:restore', vaultId, entryId),
+  purgeTrashEntry: (vaultId: string, entryId: string) => ipcRenderer.invoke('trash:purge', vaultId, entryId),
+  emptyTrash: (vaultId: string) => ipcRenderer.invoke('trash:empty', vaultId),
   restoreVersion: (vaultId: string, entryId: string, versionId: string) =>
     ipcRenderer.invoke('entry:restore-version', vaultId, entryId, versionId),
 

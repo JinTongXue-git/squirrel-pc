@@ -1370,7 +1370,7 @@ select {
   color: rgba(255, 255, 255, 0.82);
 }
 .cat-edit {
-  display: none;
+  display: grid;
   width: 22px;
   height: 22px;
   border-radius: 6px;
@@ -1381,12 +1381,16 @@ select {
   cursor: pointer;
   padding: 0;
   flex: none;
+  opacity: 0.55;
 }
-.cat:hover .cat-edit {
-  display: grid;
+.cat:hover .cat-edit,
+.cat:focus-within .cat-edit,
+.cat-edit:focus-visible {
+  opacity: 1;
 }
-.cat:hover .c-n {
-  display: none;
+.cat-edit:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 1px;
 }
 .side-btn {
   display: flex;
@@ -1757,6 +1761,60 @@ select {
 }
 .val.dots {
   letter-spacing: 2px;
+}
+.row.row-changed {
+  background: rgba(255, 196, 66, 0.14);
+  box-shadow: inset 3px 0 0 #e5a117;
+  border-radius: 8px;
+  padding: 0 6px;
+  margin: 0 -6px;
+}
+.btn.small {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+.pw-input-wrap .gen-btn {
+  width: auto;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.trash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.trash-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.trash-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.trash-tx b {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trash-tx span {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .val a {
   color: var(--blue);
