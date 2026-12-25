@@ -12,10 +12,10 @@ import type { SyncService } from './sync'
  *   GET /ping                               探活
  *   GET /state                              当前页面文字/按钮、保险库列表、同步会话与附近设备
  *   GET /screenshot                         当前窗口画面 PNG
- *   GET /click?text=发送到对方               点击包含该文字的按钮
+ *   GET /click?text=从电脑同步到手机         点击包含该文字的按钮
  *   GET /tap?x=100&y=200                    按窗口内容坐标点一下
  *   GET /act?do=syncConnect&deviceId=...     发起连接（其余动作：syncAccept / syncReject / syncCancel / syncRescan /
- *                                            syncAction&action=send|receive|sync&vaultId=...）
+ *                                            syncAction&action=send|receive|sync&vaultId=...；已连接后任意一方都能发起 action）
  * 返回值一律是 JSON（/screenshot 为 PNG）。
  */
 const DEBUG_PORT = 38474
@@ -157,12 +157,12 @@ async function handle(req: IncomingMessage, res: ServerResponse, deps: DebugBrid
 }
 
 const PAGE_STATE_JS = `(() => {
-  const drawer = document.querySelector('.scan-drawer')
   return {
     hash: location.hash,
     title: document.title,
     text: (document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 1500),
-    drawerOpen: !!drawer,
+    // 抽屉面板一直挂在 DOM 里，是否展开要看 .body 上有没有 drawer-open 类
+    drawerOpen: !!document.querySelector('.body.drawer-open'),
     buttons: [...document.querySelectorAll('button')].map((b) => (b.innerText || '').replace(/\\s+/g, ' ').trim()).filter(Boolean).slice(0, 80),
   }
 })()`

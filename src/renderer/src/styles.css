@@ -1,8 +1,9 @@
 :root {
+  /* 正文对比度优先：ink 接近墨黑，次级文字也保持 WCAG AA 以上 */
   --ink: #0f172a;
-  --ink-2: rgba(15, 23, 42, 0.64);
-  --ink-3: rgba(15, 23, 42, 0.44);
-  --hair: rgba(15, 23, 42, 0.075);
+  --ink-2: rgba(15, 23, 42, 0.72);
+  --ink-3: rgba(15, 23, 42, 0.54);
+  --hair: rgba(15, 23, 42, 0.08);
   --blue: #2f7bff;
   --blue-2: #5aa0ff;
   --green: #22c55e;
@@ -26,7 +27,7 @@ body,
 body {
   margin: 0;
   overflow: hidden;
-  background: #0a0d24;
+  background: #f3f6fb;
   font: 13px/1.5 var(--sans);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -55,24 +56,28 @@ select {
   height: 100%;
   display: none;
 }
+/*
+ * 晨雾（低饱和浅色）：高明度、低彩度，作为「底」不跟正文抢注意力。
+ * 取色参考：浅灰白画布 #F8FAFC、冷调雾蓝 #C7DFF5、近白底 + 深墨文字 #0F172A（对比度 12:1+）。
+ * 只在四角留一点极淡的雾色晕染，中心留白给内容。
+ */
 .bg[data-bg="aurora"] {
   background:
-    radial-gradient(42% 46% at 14% 20%, #3b82f6 0%, rgba(59, 130, 246, 0) 62%),
-    radial-gradient(40% 44% at 86% 12%, #9b6bff 0%, rgba(155, 107, 255, 0) 62%),
-    radial-gradient(46% 50% at 80% 88%, #ff6b8b 0%, rgba(255, 107, 139, 0) 62%),
-    radial-gradient(40% 42% at 18% 86%, #ffb454 0%, rgba(255, 180, 84, 0) 60%),
-    linear-gradient(140deg, #151a4a 0%, #3b1d8f 38%, #7a1f6a 68%, #b0472a 100%);
-  filter: saturate(1.12);
+    radial-gradient(46% 52% at 12% 14%, rgba(199, 220, 247, 0.72) 0%, rgba(199, 220, 247, 0) 68%),
+    radial-gradient(44% 50% at 88% 10%, rgba(226, 217, 245, 0.62) 0%, rgba(226, 217, 245, 0) 66%),
+    radial-gradient(50% 54% at 84% 90%, rgba(205, 233, 224, 0.58) 0%, rgba(205, 233, 224, 0) 68%),
+    radial-gradient(46% 48% at 14% 90%, rgba(249, 234, 219, 0.56) 0%, rgba(249, 234, 219, 0) 66%),
+    linear-gradient(155deg, #f8fafd 0%, #eef3fb 50%, #f4f1fa 100%);
   animation: drift 26s ease-in-out infinite alternate;
 }
 .bg[data-bg="flow"],
 .bg[data-bg="nebula"] {
-  background: #0a0d24;
+  background: #f4f7fc;
 }
 .bg[data-bg="flow"] canvas,
 .bg[data-bg="nebula"] canvas {
   display: block;
-  filter: blur(46px) saturate(1.25);
+  filter: blur(44px) saturate(1.04);
 }
 .bg[data-bg="video"] {
   background: #000;
@@ -116,9 +121,9 @@ select {
   flex-direction: column;
   overflow: hidden;
   border-radius: 12px;
-  background: rgba(244, 246, 252, 0.5);
-  -webkit-backdrop-filter: blur(46px) saturate(180%);
-  backdrop-filter: blur(46px) saturate(180%);
+  background: rgba(252, 253, 255, 0.68);
+  -webkit-backdrop-filter: blur(40px) saturate(125%);
+  backdrop-filter: blur(40px) saturate(125%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.6),
     0 0 0 1px rgba(255, 255, 255, 0.28);
@@ -805,7 +810,9 @@ select {
 }
 .sync-actions .btn {
   width: 100%;
-  height: 34px;
+  height: 38px;
+  justify-content: center;
+  font-size: 12.5px;
 }
 .sync-summary {
   display: flex;
@@ -1161,21 +1168,21 @@ select {
   color: var(--ink-2);
 }
 .th-aurora {
-  background: radial-gradient(60% 80% at 20% 20%, #3b82f6, transparent 70%),
-    radial-gradient(60% 70% at 85% 20%, #9b6bff, transparent 70%),
-    radial-gradient(70% 80% at 80% 90%, #ff6b8b, transparent 70%),
-    radial-gradient(60% 70% at 15% 90%, #ffb454, transparent 70%), #2b1a6e;
+  background: radial-gradient(60% 70% at 15% 15%, #c7dcf7, transparent 72%),
+    radial-gradient(55% 65% at 88% 12%, #e2d9f5, transparent 72%),
+    radial-gradient(60% 70% at 82% 90%, #cde9e0, transparent 72%),
+    radial-gradient(55% 60% at 15% 90%, #f9eadb, transparent 72%), #f2f6fc;
 }
 .th-flow {
-  background: radial-gradient(55% 65% at 25% 30%, #3b82f6, transparent 70%),
-    radial-gradient(55% 65% at 75% 25%, #a855f7, transparent 70%),
-    radial-gradient(65% 70% at 70% 85%, #fb7185, transparent 70%),
-    radial-gradient(50% 60% at 20% 85%, #22d3ee, transparent 70%), #0b1030;
+  background: radial-gradient(55% 65% at 25% 30%, #d6e4f7, transparent 72%),
+    radial-gradient(55% 65% at 75% 25%, #e7dcf3, transparent 72%),
+    radial-gradient(65% 70% at 70% 85%, #f6e3db, transparent 72%),
+    radial-gradient(50% 60% at 20% 85%, #d6ece4, transparent 72%), #f6f9fd;
 }
 .th-nebula {
-  background: radial-gradient(55% 65% at 25% 35%, #10b981, transparent 70%),
-    radial-gradient(55% 65% at 80% 25%, #6366f1, transparent 70%),
-    radial-gradient(65% 70% at 65% 85%, #ec4899, transparent 70%), #050816;
+  background: radial-gradient(55% 65% at 25% 35%, #d1e4f6, transparent 72%),
+    radial-gradient(55% 65% at 80% 25%, #e1e0f5, transparent 72%),
+    radial-gradient(65% 70% at 65% 85%, #d5ede9, transparent 72%), #f5f8fc;
 }
 .th-video {
   background: linear-gradient(140deg, #111827, #1f2937);

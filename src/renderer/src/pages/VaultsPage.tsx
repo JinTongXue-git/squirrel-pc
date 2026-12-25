@@ -82,6 +82,18 @@ export function VaultsPage({
     }
   }, [incomingPhase])
 
+  // 附近一旦检测到设备（出现新设备）就自动弹出抽屉；用户手动关掉后不反复打扰，仍可随时点侧边按钮打开
+  const seenDeviceIds = useRef<Set<string>>(new Set())
+  useEffect(() => {
+    const ids = sync.devices.map((d) => d.deviceId)
+    const hasNewDevice = ids.some((id) => !seenDeviceIds.current.has(id))
+    seenDeviceIds.current = new Set(ids)
+    if (hasNewDevice && !sync.session) {
+      setDrawerOpen(true)
+      setPeek(false)
+    }
+  }, [sync.devices, sync.session])
+
   // 默认选中第一个保险库
   useEffect(() => {
     if (vaults.length === 0) return
@@ -280,24 +292,6 @@ export function VaultsPage({
     }
 
     if (phase === 'connected') {
-      if (session.role !== 'initiator') {
-        return (
-          <div className="pair">
-            <div className="who">
-              已连接 <b>{peerName}</b>
-            </div>
-            <div className="wait">
-              <i />
-              等待对方选择：发送到电脑 / 从电脑接收 / 双向同步…
-            </div>
-            <div className="ops">
-              <button className="btn" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
-                断开连接
-              </button>
-            </div>
-          </div>
-        )
-      }
       return (
         <div className="pair sync-ops">
           <div className="who">
@@ -321,18 +315,10 @@ export function VaultsPage({
               disabled={!actionVaultId || syncing}
               onClick={() => chooseAction('send')}
             >
-              发送到对方
+              从电脑同步到手机
             </button>
             <button className="btn" type="button" disabled={syncing} onClick={() => chooseAction('receive')}>
-              从对方接收
-            </button>
-            <button
-              className="btn"
-              type="button"
-              disabled={!actionVaultId || syncing}
-              onClick={() => chooseAction('sync')}
-            >
-              双向同步
+              从手机同步到电脑
             </button>
           </div>
           <div className="ops">
@@ -625,11 +611,11 @@ export function VaultsPage({
           </div>
           <div className="help-item">
             <b>传输</b>
-            <p>连接后可以导入、导出或双向同步，数据是明文 JSON，只在这条一对一连接里传输。</p>
+            <p>连上之后只有两个按钮：「从电脑同步到手机」「从手机同步到电脑」，点哪边就从哪边同步。数据只在这条一对一连接里传输。</p>
           </div>
           <div className="help-item">
             <b>入口</b>
-            <p>右侧面板默认收起：鼠标靠近窗口右边缘会探出「扫描附近设备」标签，点击即可展开。</p>
+            <p>一旦检测到附近设备，右侧面板会自动弹出；收起来之后，鼠标靠近窗口右边缘会探出「扫描附近设备」标签，点击可再次打开。</p>
           </div>
           <div className="help-item">
             <b>本地 API</b>

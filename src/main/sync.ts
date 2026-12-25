@@ -61,6 +61,8 @@ interface SocketSession {
   message?: string
   action?: SyncAction
   vaultId?: string
+  /** 这次操作是不是由本机点击「同步」按钮发起的（任意一方都能发起，不再看 initiator/responder） */
+  chooser?: boolean
   timer?: NodeJS.Timeout | null
 }
 
@@ -626,10 +628,12 @@ export class SyncService {
         this.fail('对方正忙，稍后再试')
         return
       case 'action':
-        if (sess.role !== 'responder' || sess.phase !== 'connected') return
+        // 已连接后任意一方都可以选操作：发起 connection 的一方不再垄断「点按钮」的权利
+        if (sess.phase !== 'connected') return
         {
           const action = msg.action === 'send' || msg.action === 'receive' || msg.action === 'sync' ? msg.action : null
           if (!action) return
+          sess.chooser = false
           sess.action = action
           sess.phase = 'transferring'
           this.setSessionTimer(sess, 60_000, '传输超时')
@@ -648,12 +652,12 @@ export class SyncService {
         }
         return
       case 'vault': {
-        // 接收对方发来的导出包：responder 的 send/sync，或 initiator 的 receive
+        // 接收对方发来的导出包：对方选 send/sync 时推过来，或对方选 receive 时按它的请求发过来
         try {
           const res = this.service.importVaultPackage(msg.vault)
           sess.summary = res.summary
           this.deps.onChange()
-          if (sess.role === 'responder' && sess.action === 'sync') {
+          if (sess.action === 'sync' && sess.chooser === false) {
             const merged = this.service.exportVault(res.vaultId)
             this.writeJson(sess.socket, { type: 'result', ok: true, summary: res.summary, vault: merged })
           } else {
@@ -677,7 +681,7 @@ export class SyncService {
           this.fail(String(msg.error ?? '传输失败'))
           return
         }
-        if (sess.role === 'initiator' && sess.action === 'sync' && msg.vault) {
+        if (sess.chooser === true && sess.action === 'sync' && msg.vault) {
           try {
             const res = this.service.importVaultPackage(msg.vault)
             // 双向同步的发起方：本机导入统计 + 对方回报的导入统计，合起来才是「这次同步总共新增/更新了多少条」
@@ -748,7 +752,8 @@ export class SyncService {
 
   chooseAction(action: SyncAction, vaultId?: string): { ok: boolean; message?: string } {
     const sess = this.session
-    if (!sess || sess.role !== 'initiator' || sess.phase !== 'connected') {
+    // 不管本机是发起方还是接受方，只要已连接就能点两个「从电脑同步到手机 / 从手机同步到电脑」按钮
+    if (!sess || sess.phase !== 'connected') {
       return { ok: false, message: '当前没有已建立的连接' }
     }
     let pkg: VaultExportPackage | null = null
@@ -762,6 +767,7 @@ export class SyncService {
       clearTimeout(sess.timer)
       sess.timer = null
     }
+    sess.chooser = true
     sess.action = action
     sess.phase = 'transferring'
     this.setSessionTimer(sess, 60_000, '传输超时')
