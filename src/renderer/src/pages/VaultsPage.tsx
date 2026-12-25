@@ -1,10 +1,33 @@
-import { useRef, useState } from 'react'
-import { type ApiInfo, type Settings, VAULT_COLORS, type VaultMeta } from '../../../shared/types'
+import { useEffect, useRef, useState } from 'react'
+import { type ApiInfo, type Settings, type SyncAction, type SyncResult, type SyncState, VAULT_COLORS, type VaultMeta } from '../../../shared/types'
 import { Modal } from '../components/Modal'
 import { SettingsModal } from '../components/SettingsModal'
 import { WindowControls } from '../components/WindowControls'
 import { Icon } from '../icons'
 import { errorMessage, timeAgo } from '../utils'
+
+function formatPairCode(code: string): string {
+  const digits = code.replace(/\D/g, '')
+  return digits.length === 6 ? `${digits.slice(0, 3)} ${digits.slice(3)}` : digits
+}
+
+/** 当前连接方式的横条：数据线直连 与 同一 WiFi 两种不同样式 */
+function LinkBar({ via }: { via: string }) {
+  if (via === 'usb') {
+    return (
+      <div className="link-bar usb">
+        <span className="lb-tag">USB</span>
+        <span>数据线直连 · 不走网络</span>
+      </div>
+    )
+  }
+  return (
+    <div className="link-bar wifi">
+      <i />
+      <span>同一 WiFi · 局域网直连</span>
+    </div>
+  )
+}
 
 export function VaultsPage({
   vaults,
@@ -25,13 +48,45 @@ export function VaultsPage({
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [peek, setPeek] = useState(false)
-  const [pairOpen, setPairOpen] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [sync, setSync] = useState<SyncState>({ devices: [], session: null })
+  const [actionVaultId, setActionVaultId] = useState('')
+  const [syncing, setSyncing] = useState(false)
 
   const [vaultModal, setVaultModal] = useState<{ mode: 'new' | 'rename'; id?: string; name: string; color: string } | null>(null)
   const [delTarget, setDelTarget] = useState<VaultMeta | null>(null)
+
+  useEffect(() => {
+    let alive = true
+    void window.nima
+      .getSyncState()
+      .then((state) => {
+        if (alive) setSync(state)
+      })
+      .catch(() => {})
+    const off = window.nima.onSyncState((state) => setSync(state))
+    return () => {
+      alive = false
+      off()
+    }
+  }, [])
+
+  // 有设备请求配对时自动展开右侧抽屉
+  const incomingPhase = sync.session?.phase === 'incoming'
+  useEffect(() => {
+    if (incomingPhase) {
+      setDrawerOpen(true)
+      setPeek(false)
+    }
+  }, [incomingPhase])
+
+  // 默认选中第一个保险库
+  useEffect(() => {
+    if (vaults.length === 0) return
+    if (!vaults.some((v) => v.id === actionVaultId)) setActionVaultId(vaults[0].id)
+  }, [vaults, actionVaultId])
 
   const leaveTimer = useRef<number | null>(null)
   const peekOn = () => {
@@ -87,10 +142,263 @@ export function VaultsPage({
   const refreshDevices = () => {
     if (refreshing) return
     setRefreshing(true)
+    void window.nima.syncRescan().catch(() => {})
     window.setTimeout(() => {
       setRefreshing(false)
       toast('已重新扫描附近设备')
     }, 800)
+  }
+
+  const runSync = async (fn: () => Promise<SyncResult>, fallbackMessage?: string) => {
+    if (syncing) return
+    setSyncing(true)
+    try {
+      const res = await fn()
+      if (res && res.ok === false) toast(res.message || fallbackMessage || '操作失败')
+    } catch (err) {
+      toast(errorMessage(err))
+    } finally {
+      setSyncing(false)
+    }
+  }
+
+  const chooseAction = (action: SyncAction) => {
+    const vaultId = action === 'receive' ? undefined : actionVaultId
+    void runSync(() => window.nima.syncAction(action, vaultId), '无法开始传输')
+  }
+
+  const session = sync.session
+  const peerName = session?.peer.deviceName || '对方设备'
+
+  const renderDrawerBody = () => {
+    if (!session) {
+      if (sync.devices.length === 0) {
+        return (
+          <div className="dev-list">
+            <div className="dev-empty">
+              <b>正在搜索附近设备…</b>
+              <span>手机和电脑连同一个 WiFi，约 2 秒内会互相出现。</span>
+              <span>不在同一个 WiFi 时，用数据线连上手机并打开「USB 调试」，会自动出现在下面（USB 横条）。</span>
+              <span>手机端需要安装松鼠，并停留在「保险库」列表页。</span>
+            </div>
+          </div>
+        )
+      }
+      const usbDevices = sync.devices.filter((d) => d.via === 'usb')
+      const netDevices = sync.devices.filter((d) => d.via !== 'usb')
+      return (
+        <div className="dev-list">
+          {usbDevices.length > 0 ? (
+            <div className="usb-group">
+              {usbDevices.map((d) => (
+                <div className="usb-bar" key={d.deviceId}>
+                  <span className="usb-tag">USB</span>
+                  <span className="usb-name">{d.deviceName}</span>
+                  <span className="usb-sub">数据线直连</span>
+                  <button
+                    className="usb-connect"
+                    type="button"
+                    disabled={syncing}
+                    onClick={() => void runSync(() => window.nima.syncConnect(d.deviceId), '无法连接')}
+                  >
+                    连接
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {netDevices.map((d) => (
+            <div className="dev-card" key={d.deviceId}>
+              <div
+                className="dev-ic"
+                style={d.platform === 'pc' ? { background: 'linear-gradient(150deg, #60a5fa, #2563eb)' } : undefined}
+              >
+                <Icon name={d.platform === 'android' ? 'phone' : 'shield'} size={19} />
+              </div>
+              <div className="dev-meta">
+                <b>{d.deviceName}</b>
+                <span>
+                  <i />
+                  {d.platform === 'android' ? 'Android' : '电脑'} · 同一 WiFi
+                </span>
+              </div>
+              <button
+                className="connect"
+                type="button"
+                disabled={syncing}
+                onClick={() => void runSync(() => window.nima.syncConnect(d.deviceId), '无法连接')}
+              >
+                连接
+              </button>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    const phase = session.phase
+
+    if (phase === 'connecting' || phase === 'waiting-peer') {
+      return (
+        <div className="pair">
+          <div className="who">
+            正在连接 <b>{peerName}</b>
+          </div>
+          <div className="code">{formatPairCode(session.pairCode)}</div>
+          <div className="wait">
+            <i />
+            {phase === 'connecting' ? '正在建立连接…' : `等待${peerName}确认配对码…`}
+          </div>
+          <div className="ops">
+            <button className="btn" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
+              取消连接
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    if (phase === 'incoming') {
+      return (
+        <div className="pair">
+          <div className="who">
+            <b>{peerName}</b> 请求连接
+          </div>
+          <div className="code">{formatPairCode(session.pairCode)}</div>
+          <div className="wait">请核对上方配对码与对方屏幕上的是否一致</div>
+          <div className="ops">
+            <button className="btn" type="button" disabled={syncing} onClick={() => void runSync(() => window.nima.syncReject())}>
+              拒绝
+            </button>
+            <button className="btn primary" type="button" disabled={syncing} onClick={() => void runSync(() => window.nima.syncAccept())}>
+              接受
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    if (phase === 'connected') {
+      if (session.role !== 'initiator') {
+        return (
+          <div className="pair">
+            <div className="who">
+              已连接 <b>{peerName}</b>
+            </div>
+            <div className="wait">
+              <i />
+              等待对方选择：发送到电脑 / 从电脑接收 / 双向同步…
+            </div>
+            <div className="ops">
+              <button className="btn" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
+                断开连接
+              </button>
+            </div>
+          </div>
+        )
+      }
+      return (
+        <div className="pair sync-ops">
+          <div className="who">
+            已连接 <b>{peerName}</b>
+          </div>
+          <label className="sync-pick">
+            电脑上的保险库
+            <select value={actionVaultId} onChange={(e) => setActionVaultId(e.target.value)} disabled={vaults.length === 0}>
+              {vaults.length === 0 ? <option value="">（还没有保险库）</option> : null}
+              {vaults.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="sync-actions">
+            <button
+              className="btn primary"
+              type="button"
+              disabled={!actionVaultId || syncing}
+              onClick={() => chooseAction('send')}
+            >
+              发送到对方
+            </button>
+            <button className="btn" type="button" disabled={syncing} onClick={() => chooseAction('receive')}>
+              从对方接收
+            </button>
+            <button
+              className="btn"
+              type="button"
+              disabled={!actionVaultId || syncing}
+              onClick={() => chooseAction('sync')}
+            >
+              双向同步
+            </button>
+          </div>
+          <div className="ops">
+            <button className="btn" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
+              断开连接
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    if (phase === 'transferring') {
+      return (
+        <div className="pair">
+          <div className="who">
+            正在与 <b>{peerName}</b> 传输
+          </div>
+          <div className="wait">
+            <i />
+            正在传输并合并数据，请稍候…
+          </div>
+        </div>
+      )
+    }
+
+    if (phase === 'done') {
+      const summary = session.summary ?? { added: 0, updated: 0, categories: 0 }
+      return (
+        <div className="pair">
+          <div className="who">
+            与 <b>{peerName}</b> 同步完成
+          </div>
+          <div className="sync-summary">
+            <div>
+              <b>{summary.added}</b>
+              <span>新增条目</span>
+            </div>
+            <div>
+              <b>{summary.updated}</b>
+              <span>更新条目</span>
+            </div>
+            <div>
+              <b>{summary.categories}</b>
+              <span>分类总数</span>
+            </div>
+          </div>
+          <div className="ops">
+            <button className="btn primary" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
+              完成
+            </button>
+          </div>
+        </div>
+      )
+    }
+
+    return (
+      <div className="pair">
+        <div className="who">连接未完成</div>
+        <div className="sync-err">{session.message || '传输失败，请重试'}</div>
+        <div className="ops">
+          <button className="btn" type="button" onClick={() => void runSync(() => window.nima.syncCancel())}>
+            关闭
+          </button>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -206,41 +514,8 @@ export function VaultsPage({
             </button>
           </div>
 
-          {pairOpen ? (
-            <div className="pair">
-              <div className="who">
-                正在连接 <b>小米 25060RK16C</b>
-              </div>
-              <div className="code">482 913</div>
-              <div className="wait">
-                <i />
-                等待手机端确认配对码…
-              </div>
-              <div className="ops">
-                <button className="btn" type="button" onClick={() => setPairOpen(false)}>
-                  取消连接
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="dev-list">
-              <div className="dev-card">
-                <div className="dev-ic">
-                  <Icon name="phone" size={19} />
-                </div>
-                <div className="dev-meta">
-                  <b>小米 25060RK16C</b>
-                  <span>
-                    <i />
-                    Android
-                  </span>
-                </div>
-                <button className="connect" type="button" onClick={() => setPairOpen(true)}>
-                  连接
-                </button>
-              </div>
-            </div>
-          )}
+          {session ? <LinkBar via={session.peer.via} /> : null}
+          {renderDrawerBody()}
 
           <div className="drawer-foot">只走局域网或 USB，不经过服务器。</div>
         </aside>

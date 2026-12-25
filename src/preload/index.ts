@@ -24,6 +24,21 @@ const nima = {
   pickVideo: () => ipcRenderer.invoke('video:pick'),
   getApiInfo: () => ipcRenderer.invoke('api:info'),
 
+  getSyncState: () => ipcRenderer.invoke('sync:state'),
+  syncConnect: (deviceId: string) => ipcRenderer.invoke('sync:connect', deviceId),
+  syncAccept: () => ipcRenderer.invoke('sync:accept'),
+  syncReject: () => ipcRenderer.invoke('sync:reject'),
+  syncAction: (action: string, vaultId?: string) => ipcRenderer.invoke('sync:action', action, vaultId),
+  syncCancel: () => ipcRenderer.invoke('sync:cancel'),
+  syncRescan: () => ipcRenderer.invoke('sync:rescan'),
+  onSyncState: (callback: (state: unknown) => void) => {
+    const listener = (_event: unknown, state: unknown) => callback(state)
+    ipcRenderer.on('nima:sync-state', listener)
+    return () => {
+      ipcRenderer.removeListener('nima:sync-state', listener)
+    }
+  },
+
   winMinimize: () => ipcRenderer.send('win:minimize'),
   winToggleMaximize: () => ipcRenderer.send('win:toggle-maximize'),
   winClose: () => ipcRenderer.send('win:close'),

@@ -6,6 +6,7 @@ import { startApiServer, type ApiServer } from './api'
 import { registerIpc } from './ipc'
 import { VaultService } from './service'
 import { Store } from './store'
+import { SyncService } from './sync'
 import { createMainWindow } from './window'
 
 // 自定义协议：把本地视频文件安全地喂给渲染进程（dev 的 http 页面不能直接读 file://）
@@ -27,10 +28,19 @@ const userDataArg = process.argv.find((a) => a.startsWith('--user-data-dir='))
 app.setPath('userData', userDataArg ? userDataArg.slice('--user-data-dir='.length) : resolveDataDir())
 
 let apiServer: ApiServer | null = null
+let syncService: SyncService | null = null
 
 function broadcastChanged(): void {
   for (const win of BrowserWindow.getAllWindows()) {
     win.webContents.send('nima:changed')
+  }
+}
+
+function broadcastSyncState(): void {
+  if (!syncService) return
+  const state = syncService.getState()
+  for (const win of BrowserWindow.getAllWindows()) {
+    win.webContents.send('nima:sync-state', state)
   }
 }
 
@@ -67,6 +77,13 @@ if (!gotLock) {
       console.error('本地 API 启动失败：', err)
     }
 
+    syncService = new SyncService(service, {
+      onChange: broadcastChanged,
+      onState: () => broadcastSyncState(),
+      version: app.getVersion(),
+    })
+    await syncService.start()
+
     registerIpc(service, {
       getApiInfo: () => ({
         port: apiServer?.port ?? 0,
@@ -84,9 +101,16 @@ if (!gotLock) {
         if (result.canceled || !result.filePaths[0]) return null
         return result.filePaths[0]
       },
+      sync: syncService,
     })
 
     createMainWindow()
+
+    // 调试挂载点：只有带环境变量 SQUIRREL_DEBUG_API=1 启动时才加载调试接口（状态/截图/点击），正常运行不加载
+    const debugSync = syncService
+    if (process.env.SQUIRREL_DEBUG_API === '1' && debugSync) {
+      void import('./debug-bridge').then((m) => m.startDebugBridge({ service, sync: debugSync }))
+    }
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createMainWindow()
@@ -98,6 +122,7 @@ if (!gotLock) {
   })
 
   app.on('before-quit', () => {
+    syncService?.stop()
     void apiServer?.close()
   })
 }

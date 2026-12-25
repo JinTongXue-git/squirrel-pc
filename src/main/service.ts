@@ -17,6 +17,7 @@ import {
   type VersionsData,
 } from '../shared/types'
 import { DEFAULT_SETTINGS, type Store } from './store'
+import { mergeVaultData, validatePackage, type MergeSummary } from './merge'
 
 export class AppError extends Error {
   constructor(
@@ -521,5 +522,36 @@ export class VaultService {
       entries: snapshot.data.entries,
       versions: snapshot.versions,
     }
+  }
+
+  /** 导入（合并）对方发来的导出包：按保险库 id 找本地库，没有就按包里的信息新建；返回目标保险库 id 与合并统计 */
+  importVaultPackage(pkg: unknown): { vaultId: string; summary: MergeSummary } {
+    const checked = validatePackage(pkg)
+    let meta = this.listVaults().find((v) => v.id === checked.vault.id)
+    if (!meta) {
+      const now = Date.now()
+      const name = String(checked.vault.name ?? '').trim().slice(0, 20) || '来自手机的保险库'
+      const rawColor = String(checked.vault.color ?? '')
+      meta = {
+        id: checked.vault.id,
+        name,
+        color: rawColor.includes('linear-gradient') ? rawColor : VAULT_COLORS[this.listVaults().length % VAULT_COLORS.length],
+        createdAt: now,
+        updatedAt: now,
+      }
+      const vaults = this.listVaults()
+      vaults.push(meta)
+      this.writeVaults(vaults)
+      this.store.writeJson(this.store.vaultFile(meta.id), { categories: [], entries: [] } satisfies VaultData)
+      this.store.writeJson(this.store.versionsFile(meta.id), {} satisfies VersionsData)
+    }
+
+    const localData = this.readData(meta.id)
+    const localVersions = this.readVersions(meta.id)
+    const merged = mergeVaultData(localData, localVersions, checked)
+    this.writeData(meta.id, merged.data)
+    this.writeVersions(meta.id, merged.versions)
+    this.touchVault(meta.id)
+    return { vaultId: meta.id, summary: merged.summary }
   }
 }

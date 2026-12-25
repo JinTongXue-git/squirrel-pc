@@ -1,12 +1,14 @@
 import { app, BrowserWindow, ipcMain } from 'electron'
-import type { ApiInfo, EntryInput, EntryPatch, Settings } from '../shared/types'
+import type { ApiInfo, EntryInput, EntryPatch, Settings, SyncAction } from '../shared/types'
 import type { VaultService } from './service'
+import type { SyncService } from './sync'
 import { toggleMaximize } from './window'
 
 export interface IpcDeps {
   getApiInfo: () => ApiInfo
   broadcastChanged: () => void
   pickVideo: () => Promise<string | null>
+  sync: SyncService
 }
 
 export function registerIpc(service: VaultService, deps: IpcDeps): void {
@@ -52,6 +54,15 @@ export function registerIpc(service: VaultService, deps: IpcDeps): void {
   })
   handle('video:pick', () => deps.pickVideo())
   handle('api:info', () => deps.getApiInfo())
+
+  /* 附近设备与同步 */
+  handle('sync:state', () => deps.sync.getState())
+  handle('sync:connect', (deviceId: string) => deps.sync.connect(deviceId))
+  handle('sync:accept', () => deps.sync.acceptPair())
+  handle('sync:reject', () => deps.sync.rejectPair())
+  handle('sync:action', (action: SyncAction, vaultId?: string) => deps.sync.chooseAction(action, vaultId))
+  handle('sync:cancel', () => deps.sync.cancel())
+  handle('sync:rescan', () => deps.sync.rescan())
 
   /* 窗口控制 */
   ipcMain.on('win:minimize', (event) => BrowserWindow.fromWebContents(event.sender)?.minimize())

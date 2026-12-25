@@ -95,6 +95,64 @@ export interface ApiInfo {
   running: boolean
 }
 
+/* ================= 附近设备与同步 ================= */
+
+export type SyncAction = 'send' | 'receive' | 'sync'
+
+export type SyncPhase =
+  | 'connecting'
+  | 'waiting-peer'
+  | 'incoming'
+  | 'connected'
+  | 'transferring'
+  | 'done'
+  | 'error'
+
+export interface SyncDeviceInfo {
+  deviceId: string
+  deviceName: string
+  platform: 'pc' | 'android'
+  model: string
+  version: string
+  port: number
+  via: 'wifi' | 'usb'
+  host: string
+  lastSeen: number
+}
+
+export interface SyncPeerView {
+  deviceId: string
+  deviceName: string
+  platform: string
+  model: string
+  via: string
+}
+
+export interface SyncSummary {
+  added: number
+  updated: number
+  categories: number
+}
+
+export interface SyncSessionView {
+  role: 'initiator' | 'responder'
+  phase: SyncPhase
+  peer: SyncPeerView
+  pairCode: string
+  summary?: SyncSummary
+  message?: string
+}
+
+export interface SyncState {
+  devices: SyncDeviceInfo[]
+  session: SyncSessionView | null
+}
+
+export interface SyncResult {
+  ok: boolean
+  message?: string
+}
+
 export const VAULT_COLORS = [
   'linear-gradient(150deg,#5aa0ff,#2f6bff 58%,#5b4bff)',
   'linear-gradient(140deg,#818cf8,#6366f1)',
@@ -136,6 +194,16 @@ export interface NimaApi {
   saveSettings(patch: Partial<Settings>): Promise<Settings>
   pickVideo(): Promise<string | null>
   getApiInfo(): Promise<ApiInfo>
+
+  /* 附近设备与同步 */
+  getSyncState(): Promise<SyncState>
+  syncConnect(deviceId: string): Promise<SyncResult>
+  syncAccept(): Promise<SyncResult>
+  syncReject(): Promise<SyncResult>
+  syncAction(action: SyncAction, vaultId?: string): Promise<SyncResult>
+  syncCancel(): Promise<SyncResult>
+  syncRescan(): Promise<void>
+  onSyncState(callback: (state: SyncState) => void): () => void
 
   winMinimize(): void
   winToggleMaximize(): void
